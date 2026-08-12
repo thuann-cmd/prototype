@@ -1,0 +1,8 @@
+/* AK3 — AccountKit Design System v2.0
+   Global CSS entry point. Consumers link ONLY this file.
+   This file is @import lines only — all rules live in the imported files. */
+
+@import './tokens/fig-tokens.css';   /* Figma Variables: colors + numeric tokens, light + dark modes */
+@import './tokens/brand.css';        /* Brand ramp (--brand-*) — single re-theme point; default violet */
+@import './tokens/typography.css';   /* Fonts, type scale, text-style classes */
+@import './tokens/foundations.css';  /* Radius, spacing, elevation, focus, gradient */

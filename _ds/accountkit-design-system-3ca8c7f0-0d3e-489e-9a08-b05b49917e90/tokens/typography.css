@@ -1,0 +1,62 @@
+/* AK3 Design System — Typography
+   Source of truth: uploads/textStyles.json ("AccountKit | Design System 2.0").
+   Single family — Inter. Three tiers: Heading (Bold/Semibold), Title (Medium), Body (Regular).
+   Letter-spacing 0 across the board. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Font family — the system is single-family Inter. Legacy aliases kept for
+     backward compatibility all resolve to Inter. */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-accent: var(--font-sans);
+  --font-micro: var(--font-sans);
+  --font-display: var(--font-sans);
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Type scale — verbatim from textStyles.json (px). Line-heights are tier defaults. */
+  --text-heading-xxl-size: 30px;  --text-heading-xxl-lh: 1.2;   /* Heading/XXLarge · Bold */
+  --text-heading-xl-size: 20px;   --text-heading-xl-lh: 1.3;    /* Heading/XLarge · Semibold */
+  --text-heading-lg-size: 18px;   --text-heading-lg-lh: 1.35;   /* Heading/Large · Semibold */
+  --text-heading-md-size: 16px;   --text-heading-md-lh: 1.4;    /* Heading/Medium · Semibold */
+  --text-heading-sm-size: 14px;   --text-heading-sm-lh: 1.4;    /* Heading/Small · Semibold */
+  --text-heading-xs-size: 12px;   --text-heading-xs-lh: 1.4;    /* Heading/XSmall · Semibold */
+  --text-title-lg-size: 16px;     --text-title-lg-lh: 1.4;      /* Title/Large · Medium */
+  --text-title-md-size: 14px;     --text-title-md-lh: 1.4;      /* Title/Medium · Medium */
+  --text-title-sm-size: 12px;     --text-title-sm-lh: 16px;     /* Title/Small · Medium */
+  --text-body-md-size: 14px;      --text-body-md-lh: 1.5;       /* Body/Medium · Regular */
+  --text-body-sm-size: 12px;      --text-body-sm-lh: 1.5;       /* Body/Small · Regular */
+  --text-body-xs-size: 10px;      --text-body-xs-lh: 1.45;      /* Body/XSmall · Regular */
+}
+
+/* ── Canonical text-style classes (match textStyles.json names) ───────────── */
+.ak-heading-xxl { font-family: var(--font-sans); font-weight: var(--weight-bold);     font-size: var(--text-heading-xxl-size); line-height: var(--text-heading-xxl-lh); letter-spacing: 0; color: var(--text-primary); }
+.ak-heading-xl  { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-xl-size);  line-height: var(--text-heading-xl-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-heading-lg  { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-lg-size);  line-height: var(--text-heading-lg-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-heading-md  { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-md-size);  line-height: var(--text-heading-md-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-heading-sm  { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-sm-size);  line-height: var(--text-heading-sm-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-heading-xs  { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-xs-size);  line-height: var(--text-heading-xs-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-title-lg    { font-family: var(--font-sans); font-weight: var(--weight-medium);   font-size: var(--text-title-lg-size);    line-height: var(--text-title-lg-lh);    letter-spacing: 0; color: var(--text-primary); }
+.ak-title-md    { font-family: var(--font-sans); font-weight: var(--weight-medium);   font-size: var(--text-title-md-size);    line-height: var(--text-title-md-lh);    letter-spacing: 0; color: var(--text-primary); }
+.ak-title-sm    { font-family: var(--font-sans); font-weight: var(--weight-medium);   font-size: var(--text-title-sm-size);    line-height: var(--text-title-sm-lh);    letter-spacing: 0; color: var(--text-primary); }
+.ak-body-md     { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-md-size);     line-height: var(--text-body-md-lh);     letter-spacing: 0; color: var(--text-secondary); }
+.ak-body-sm     { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-sm-size);     line-height: var(--text-body-sm-lh);     letter-spacing: 0; color: var(--text-secondary); }
+.ak-body-xs     { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-xs-size);     line-height: var(--text-body-xs-lh);     letter-spacing: 0; color: var(--text-tertiary); }
+
+/* ── Backward-compatible aliases (older class names → nearest new style) ──── */
+.ak-display  { font-family: var(--font-sans); font-weight: var(--weight-bold);     font-size: var(--text-heading-xxl-size); line-height: var(--text-heading-xxl-lh); letter-spacing: 0; color: var(--text-primary); }
+.ak-h1       { font-family: var(--font-sans); font-weight: var(--weight-bold);     font-size: var(--text-heading-xxl-size); line-height: var(--text-heading-xxl-lh); letter-spacing: 0; color: var(--text-primary); }
+.ak-h2       { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-xl-size);  line-height: var(--text-heading-xl-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-h3       { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-lg-size);  line-height: var(--text-heading-lg-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-accent   { font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-heading-xl-size);  line-height: var(--text-heading-xl-lh);  letter-spacing: 0; color: var(--text-primary); }
+.ak-title    { font-family: var(--font-sans); font-weight: var(--weight-medium);   font-size: var(--text-title-lg-size);    line-height: var(--text-title-lg-lh);    letter-spacing: 0; color: var(--text-primary); }
+.ak-body-lg  { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-title-lg-size);    line-height: var(--text-body-md-lh);     letter-spacing: 0; color: var(--text-primary); }
+.ak-body     { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-md-size);     line-height: var(--text-body-md-lh);     letter-spacing: 0; color: var(--text-secondary); }
+.ak-label    { font-family: var(--font-sans); font-weight: var(--weight-medium);   font-size: var(--text-title-md-size);    line-height: var(--text-title-md-lh);    letter-spacing: 0; color: var(--text-primary); }
+.ak-small    { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-sm-size);     line-height: var(--text-body-sm-lh);     letter-spacing: 0; color: var(--text-tertiary); }
+.ak-caption  { font-family: var(--font-sans); font-weight: var(--weight-regular);  font-size: var(--text-body-xs-size);     line-height: var(--text-body-xs-lh);     letter-spacing: 0; color: var(--text-tertiary); }

@@ -1,0 +1,30 @@
+/* AccountKit base resets & document defaults.
+   Applied lightly — this is a design system, not a page framework. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font: var(--text-body-lg);
+  color: var(--text-primary);
+  background: var(--background-primary);
+}
+
+/* Dense body default matching the product's data-heavy surfaces */
+.ak-body { font: var(--text-body); color: var(--text-primary); }
+.ak-muted { color: var(--text-secondary); }
+
+/* Convenience type utilities mapped to the scale */
+.ak-display-lg { font: var(--text-display-lg); color: var(--text-primary); letter-spacing: -0.02em; }
+.ak-display-md { font: var(--text-display-md); color: var(--text-primary); letter-spacing: -0.01em; }
+.ak-heading    { font: var(--text-heading); color: var(--text-primary); letter-spacing: -0.01em; }
+.ak-title      { font: var(--text-title); color: var(--text-primary); }
+.ak-subtitle   { font: var(--text-subtitle); color: var(--text-primary); }
+.ak-label      { font: var(--text-label); color: var(--text-primary); }
+.ak-caption    { font: var(--text-caption); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; }

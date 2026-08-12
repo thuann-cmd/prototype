@@ -1,0 +1,66 @@
+/* AccountKit spacing, radius, shadow & layout tokens.
+   Spacing follows a dense 4px base rhythm (the product is a data-heavy practice
+   management app). Radii are transcribed from the source: controls 8px, cards
+   12–16px, content areas 24px, feature cards 32px. Shadows are soft, low-spread
+   and neutral-tinted — the UI leans on borders more than elevation. */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-12: 64px;
+  --space-16: 96px;
+
+  /* Named layout spacing (from Figma float variables) */
+  --spacing-responsive: 24px;
+  --spacing-medium: 144px;
+  --spacing-large: 304px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 5px;    /* icon tiles */
+  --radius-md: 8px;    /* buttons, inputs, badges, tags */
+  --radius-lg: 12px;   /* cards, dropdowns */
+  --radius-xl: 16px;   /* large cards, media */
+  --radius-2xl: 24px;  /* content areas */
+  --radius-3xl: 32px;  /* feature panels */
+  --radius-full: 9999px;
+
+  /* Control heights */
+  --control-height-sm: 32px;
+  --control-height-md: 42px;   /* default button / field height */
+  --control-height-lg: 48px;
+
+  /* Border widths */
+  --border-width: 1px;
+  --border-width-control: 1.5px;   /* linear buttons, focus rings */
+
+  /* Elevation (neutral, soft) */
+  --shadow-xs: 0 1px 2px rgba(3,7,18,0.06);
+  --shadow-sm: 0 1px 3px rgba(3,7,18,0.08), 0 1px 2px rgba(3,7,18,0.04);
+  --shadow-md: 0 4px 12px rgba(3,7,18,0.08), 0 2px 4px rgba(3,7,18,0.04);
+  --shadow-lg: 0 12px 32px rgba(3,7,18,0.12), 0 4px 8px rgba(3,7,18,0.06);
+  --shadow-modal: 0 24px 64px rgba(3,7,18,0.24);
+  --shadow-dropdown: 0 8px 24px rgba(3,7,18,0.12), 0 2px 6px rgba(3,7,18,0.06);
+
+  /* Modal / dropdown geometry (from Figma float variables) */
+  --modal-blur-amount: 24px;
+  --modal-width-small: 448px;
+  --modal-width-medium: 680px;
+  --dropdown-width-small: 240px;
+  --dropdown-width-medium: 320px;
+  --dropdown-width-large: 360px;
+  --dropdown-width-xlarge: 784px;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px var(--violet-100);
+}

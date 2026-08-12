@@ -1,0 +1,43 @@
+/* AccountKit type scale.
+   Derived from the font-usage inventory in the source file: Inter is the single
+   product typeface, used across a compact, dense scale with tight (100%) line
+   heights on labels/controls and 1.5 line height on running body copy. Semibold
+   (600) is the workhorse weight for UI; Bold (700) is reserved for headings and
+   numeric badges. Sizes are transcribed verbatim (e.g. 13/18/30/48) — not snapped
+   to a grid. */
+
+:root {
+  /* Display / headings (Inter Bold) */
+  --text-display-lg: 700 48px/58px var(--font-sans);   /* page titles */
+  --text-display-md: 700 30px/38px var(--font-sans);   /* section titles */
+  --text-heading:    700 24px/32px var(--font-sans);   /* subsection titles */
+  --text-title:      600 20px/28px var(--font-sans);   /* card / modal titles */
+  --text-subtitle:   600 18px/26px var(--font-sans);
+
+  /* UI text (Inter Semibold / Medium / Regular) */
+  --text-label-lg:   600 16px/100% var(--font-sans);   /* large control label */
+  --text-label:      600 14px/100% var(--font-sans);   /* default control label / button */
+  --text-label-sm:   600 12px/100% var(--font-sans);   /* small control / tag */
+  --text-body-lg:    400 16px/24px var(--font-sans);   /* running body */
+  --text-body:       400 14px/20px var(--font-sans);   /* dense body / table cell */
+  --text-body-sm:    400 12px/16px var(--font-sans);   /* helper / meta */
+  --text-caption:    500 10px/14px var(--font-sans);   /* overline / tiny meta */
+  --text-badge:      700 8px/100% var(--font-sans);    /* numeric counter */
+
+  /* Font sizes as standalone tokens (for when only size is needed) */
+  --size-display-lg: 48px;
+  --size-display-md: 30px;
+  --size-heading: 24px;
+  --size-title: 20px;
+  --size-subtitle: 18px;
+  --size-label-lg: 16px;
+  --size-label: 14px;
+  --size-label-sm: 12px;
+  --size-caption: 10px;
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}

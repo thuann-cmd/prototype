@@ -1,0 +1,12 @@
+/* ============================================================
+   AccountKit 3.0 — Design System
+   Global CSS entry point. Consumers link this one file.
+   Keep this as a list of @import lines only.
+   ============================================================ */
+
+@import './tokens/fonts.css';
+@import './tokens/fig-tokens.css';      /* Figma Variables: 331 tokens, light + dark modes */
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/base.css';
+@import './components/ak.css';

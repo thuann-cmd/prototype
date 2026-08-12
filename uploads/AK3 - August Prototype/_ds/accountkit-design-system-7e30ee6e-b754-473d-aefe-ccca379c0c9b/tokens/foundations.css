@@ -1,0 +1,40 @@
+/* AK3 Design System — Layout foundations
+   Radius/elevation/spacing helpers. Control & field radius (8) and content-area
+   radius (24) are transcribed from source; the intermediate steps and the spacing
+   scale are systematised helpers (noted in readme "Intentional additions"). */
+
+:root {
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;    /* buttons, fields, tags */
+  --radius-lg: 12px;   /* cards, dropdowns */
+  --radius-xl: 16px;   /* modals */
+  --radius-2xl: 24px;  /* content area (--content-area-radius) */
+  --radius-full: 9999px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Elevation — soft neutral shadows tuned to the gray-950 base */
+  --shadow-xs: 0 1px 2px rgba(3,7,18,0.06);
+  --shadow-sm: 0 1px 3px rgba(3,7,18,0.08), 0 1px 2px rgba(3,7,18,0.06);
+  --shadow-md: 0 4px 12px rgba(3,7,18,0.08), 0 2px 4px rgba(3,7,18,0.04);
+  --shadow-lg: 0 12px 32px rgba(3,7,18,0.12), 0 4px 8px rgba(3,7,18,0.06);
+  --shadow-modal: 0 24px 64px rgba(3,7,18,0.24);
+
+  /* Focus ring — brand */
+  --focus-ring: 0 0 0 3px rgba(127,34,254,0.24);
+
+  /* Signature brand gradient (violet → teal), observed on custom icons & accents */
+  --gradient-brand: linear-gradient(180deg, var(--brand-500) 0%, var(--teal-400) 100%);
+}

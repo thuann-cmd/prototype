@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+a{color:var(--violet-600);text-decoration:none} a:hover{color:var(--purple-500);text-decoration:underline}
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{ storeView }}" hint-placeholder-val="{{ true }}">
+<div style="height:100vh;width:100%;display:flex;flex-direction:column;background:var(--gradient-brand);box-sizing:border-box;overflow:hidden;font-family:var(--font-sans);">
+  <div style="position:relative;width:100%;flex:none;">
+    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.TopBar" variant="transparent" user-name="{{ meName }}" on-logo-click="{{ goHub }}" hint-size="100%,64px"></x-import>
+    <sc-if value="{{ showReadOnly }}" hint-placeholder-val="{{ false }}">
+      <span title="Only a practice admin can authorise or revoke integrations" style="position:absolute;right:288px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:white;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;z-index:5;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"></circle></svg>Read only</span>
+    </sc-if>
+  </div>
+  <div style="flex:1;display:flex;min-height:0;padding:0 8px 8px 8px;box-sizing:border-box;">
+    <div style="position:relative;display:flex;align-items:flex-start;">
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.SideNav" collapsed="{{ navCollapsed }}" groups="{{ navGroups }}" active-item="Marketplace" dropdown="{{ true }}" on-select="{{ navTo }}" hint-size="280px,100%"></x-import>
+        <button onClick="{{ toggleNav }}" title="{{ navToggleTitle }}" style="position:absolute;bottom:16px;left:16px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;font-size:15px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;" style-hover="background:rgba(255,255,255,.22);">{{ navToggleGlyph }}</button>
+      </div>
+    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AppContent" hint-size="100%,100%" style="min-width:0;">
+
+      <sc-if value="{{ browseMode }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px;width:100%;flex:1;min-width:0;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Marketplace</div>
+            <div style="font-size:14px;color:var(--gray-600);text-wrap:pretty;">Integrations built against the AccountKit API. Enable one and it works for your whole org.</div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;">
+            <dc-import name="PageActionBar" views="{{ pabViews }}" available-views="{{ pabAvailableViews }}" people="{{ pabPeople }}" on-select-view="{{ pabSelectView }}" on-create-view="{{ pabCreateView }}" on-add-existing-view="{{ pabAddExisting }}" on-save-view="{{ pabSaveView }}" on-discard-view="{{ pabDiscardView }}" on-rename-view="{{ pabRenameView }}" on-duplicate-view="{{ pabDuplicateView }}" on-set-view-public="{{ pabSetPublic }}" on-share-with-person="{{ pabShareWithPerson }}" on-copy-share-link="{{ pabCopyShareLink }}" on-unfavourite-view="{{ pabUnfavourite }}" on-delete-view="{{ pabDeleteView }}" style="flex:1 1 280px;min-width:0;" hint-size="280px,36px"></dc-import>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0;">
+              <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
+                <input value="{{ q }}" onChange="{{ setQEvt }}" placeholder="Search integrations" style="height:36px;flex:0 1 220px;width:220px;min-width:120px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+              </sc-if>
+              <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ mSearchOpen }}" hint-placeholder-val="{{ false }}">
+                  <input value="{{ q }}" onChange="{{ setQEvt }}" placeholder="Search" style="height:36px;width:140px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+                </sc-if>
+                <button onClick="{{ toggleMSearch }}" title="Search" style="height:36px;width:36px;flex:none;display:flex;align-items:center;justify-content:center;background:white;border:1px solid var(--gray-200);border-radius:8px;color:var(--gray-600);cursor:pointer;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="MagnifyingGlassSearch" size="16" hint-size="16px,16px"></x-import></button>
+              </sc-if>
+              <div data-dd="1" style="position:relative;flex:none;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ toggleFilterPanel }}" hint-size="auto,36px"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="Filter1Sort" size="16" hint-size="16px,16px"></x-import>Filter</span></x-import>
+                <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
+                  <span style="position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--violet-600);color:white;border:2px solid white;border-radius:999px;font-size:10px;font-weight:700;line-height:1;padding:0 4px;pointer-events:none;">{{ activeFilterCount }}</span>
+                </sc-if>
+              </div>
+              <div data-dd="1" style="position:relative;flex:none;">
+                <button onClick="{{ toggleOverflow }}" title="More" style="height:36px;width:36px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;font-size:16px;color:var(--gray-500);cursor:pointer;">⋮</button>
+                <sc-if value="{{ overflowOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;right:0;top:42px;z-index:20;min-width:180px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                    <button onClick="{{ printPage }}" style="text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--gray-700);cursor:pointer;">Print</button>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <sc-if value="{{ filterRowVisible }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+              <sc-for list="{{ filterChips }}" as="fc" hint-placeholder-count="1">
+                <div data-dd="1" style="position:relative;flex:none;">
+                  <button onClick="{{ fc.toggle }}" style="height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border:none;border-radius:8px;background:var(--gray-100);font-family:inherit;font-size:13px;color:var(--gray-950);cursor:pointer;" style-hover="background:var(--gray-200);">
+                    <span style="display:flex;color:var(--gray-700);">{{ fc.icon }}</span>
+                    <span style="color:var(--gray-600);font-weight:500;">{{ fc.label }}</span>
+                    <sc-if value="{{ fc.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:16px;height:16px;box-sizing:border-box;border-radius:999px;background:var(--teal-400);color:var(--gray-950);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;">{{ fc.count }}</span></sc-if>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--gray-600);transform:{{ fc.chevFlip }};"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </button>
+                  <sc-if value="{{ fc.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;left:0;top:42px;z-index:30;min-width:210px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:14px;display:flex;flex-direction:column;gap:14px;">
+                      <div style="font-size:13px;font-weight:600;color:var(--gray-700);">{{ fc.label }}</div>
+                      <sc-for list="{{ fc.options }}" as="fo" hint-placeholder-count="3">
+                        <div style="display:flex;">{{ fo.box }}</div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <div data-dd="1" style="position:relative;flex:none;">
+                <button onClick="{{ toggleFieldMenu }}" style="height:36px;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--gray-200);border-radius:8px;background:white;font:inherit;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer;">+ Filter</button>
+                <sc-if value="{{ fieldMenuOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;left:0;top:42px;z-index:30;width:230px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:2px;">
+                    <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-200);border-radius:8px;padding:7px 10px;margin-bottom:4px;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="MagnifyingGlassSearch" size="16" hint-size="16px,16px"></x-import>
+                      <input value="{{ fieldQuery }}" onChange="{{ setFieldQueryEvt }}" placeholder="Click / to search" style="border:none;outline:none;font:inherit;font-size:13px;color:var(--gray-950);width:100%;background:transparent;">
+                    </div>
+                    <sc-for list="{{ filterFields }}" as="ff" hint-placeholder-count="4">
+                      <button onClick="{{ ff.onClick }}" style="{{ ff.style }}"><span style="display:flex;align-items:center;gap:8px;">{{ ff.icon }}{{ ff.label }}</span></button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+              <button onClick="{{ resetFilters }}" style="background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:500;color:var(--gray-500);cursor:pointer;">Reset</button>
+            </div>
+            </sc-if>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;">
+            <sc-for list="{{ filteredListings }}" as="it" hint-placeholder-count="6">
+              <div onClick="{{ it.open }}" style="position:relative;border:1px solid var(--gray-200);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;background:white;" style-hover="border-color:var(--violet-300);box-shadow:var(--shadow-sm);">
+                <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;top:14px;right:14px;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ it.badgeColor }}" type="{{ it.badgeType }}" hint-size="auto,24px">{{ it.badgeLabel }}</x-import>
+                  </div>
+                </sc-if>
+                <div style="display:flex;align-items:flex-start;gap:12px;">
+                  <sc-if value="{{ it.hasLogo }}" hint-placeholder-val="{{ true }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
+                  </sc-if>
+                  <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
+                    <div style="font-size:12px;color:var(--gray-500);">by {{ it.partner }}</div>
+                    <sc-if value="{{ it.hasRating }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-700);">
+                        <span style="color:#F59E0B;font-size:14px;">★</span>
+                        <span style="font-weight:600;color:var(--gray-950);">{{ it.rating }}</span>
+                        <span style="color:var(--gray-500);">({{ it.reviewCount }} reviews)</span>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                    <sc-for list="{{ it.catItems }}" as="cat2" hint-placeholder-count="1">
+                      <span onClick="{{ cat2.add }}" title="Filter by this category" style="font-size:11px;font-weight:600;color:var(--violet-600);background:var(--violet-50);border-radius:999px;padding:2px 9px;white-space:nowrap;cursor:pointer;">{{ cat2.label }}</span>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="font-size:13px;color:var(--gray-600);text-wrap:pretty;line-height:1.5;">{{ it.tagline }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                  <sc-for list="{{ it.certItems }}" as="ct" hint-placeholder-count="2">
+                    <span onClick="{{ ct.add }}" title="Filter by this tag" style="display:inline-flex;cursor:pointer;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="light-gray" size="sm" hint-size="auto,20px">{{ ct.label }}</x-import>
+                    </span>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.EmptyState" title="Nothing matches" description="Try a different search or filter." hint-size="100%,160px"></x-import>
+          </sc-if>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--gray-100);padding-top:12px;">
+            <span style="font-size:13px;color:var(--gray-500);">{{ resultCount }}</span>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <button disabled="{{ true }}" style="height:28px;min-width:28px;padding:0 6px;border:1px solid var(--gray-200);border-radius:6px;background:white;color:var(--gray-400);font-family:inherit;font-size:13px;cursor:default;">‹</button>
+              <button style="height:28px;min-width:28px;padding:0 6px;border:none;border-radius:6px;background:var(--violet-600);color:white;font-family:inherit;font-size:13px;font-weight:600;cursor:default;">1</button>
+              <button disabled="{{ true }}" style="height:28px;min-width:28px;padding:0 6px;border:1px solid var(--gray-200);border-radius:6px;background:white;color:var(--gray-400);font-family:inherit;font-size:13px;cursor:default;">›</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ detailMode }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:24px;max-width:920px;">
+          <button onClick="{{ backToBrowse }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--violet-600);cursor:pointer;text-align:left;width:fit-content;">← Back to Marketplace</button>
+          <sc-if value="{{ dBanner }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:10px;background:var(--amber-50,#FFFBEB);border:1px solid var(--amber-200,#FDE68A);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--gray-950);text-wrap:pretty;">
+              <span style="width:8px;height:8px;border-radius:999px;background:var(--amber-500,#F59E0B);flex:none;"></span>
+              {{ dBannerText }}
+            </div>
+          </sc-if>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <sc-if value="{{ dHasLogo }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ dLogo }}" size="{{ 64 }}" rounded="{{ true }}" background="{{ true }}" hint-size="64px,64px"></x-import>
+            </sc-if>
+            <sc-if value="{{ dNoLogo }}" hint-placeholder-val="{{ false }}">
+              <div style="width:64px;height:64px;border-radius:14px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none;">{{ dInitial }}</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:22px;font-weight:600;color:var(--gray-950);">{{ dName }}</div>
+              </div>
+              <div style="font-size:13px;color:var(--gray-500);">{{ dCategory }} · by {{ dPartner }}</div>
+              <sc-if value="{{ dHasRating }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-700);">
+                  <span style="color:#F59E0B;font-size:14px;">★</span>
+                  <span style="font-weight:600;color:var(--gray-950);">{{ dRating }}</span>
+                  <span style="color:var(--gray-500);">({{ dReviewCount }} reviews)</span>
+                </div>
+              </sc-if>
+            </div>
+            <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+              <sc-if value="{{ dHasBadge }}" hint-placeholder-val="{{ false }}">
+                
+              </sc-if>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <sc-if value="{{ dShowAddedTag }}" hint-placeholder-val="{{ false }}">
+                  <button disabled="{{ true }}" style="height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--gray-200);background:var(--gray-50);color:var(--gray-500);font-family:inherit;font-size:14px;font-weight:600;cursor:default;">Added</button>
+                </sc-if>
+                <sc-if value="{{ dShowRevoke }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="destructive" size="lg" on-click="{{ openRevoke }}" dc-props="{{ dRevokeBtnProps }}" hint-size="auto,40px">Revoke</x-import>
+                </sc-if>
+                <sc-if value="{{ dShowSecondary }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="lg" on-click="{{ dSecondaryClick }}" hint-size="auto,40px">{{ dSecondaryLabel }}</x-import>
+                </sc-if>
+                <sc-if value="{{ dShowPrimary }}" hint-placeholder-val="{{ false }}">
+                  <span title="{{ dPrimaryTooltip }}" style="display:inline-flex;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="lg" disabled="{{ dPrimaryDisabled }}" on-click="{{ dPrimaryClick }}" hint-size="auto,40px">{{ dPrimaryLabel }}</x-import>
+                  </span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ dShowTextAction }}" hint-placeholder-val="{{ false }}">
+                
+              </sc-if>
+              <sc-if value="{{ dRegisterLine }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:13px;color:var(--gray-600);">{{ dRegisterLine }}</span>
+              </sc-if>
+              <sc-if value="{{ dReadOnlyNote }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:13px;color:var(--gray-500);">{{ dReadOnlyNote }}</span>
+              </sc-if>
+            </div>
+          </div>
+          <div style="font-size:14px;color:var(--gray-700);line-height:1.6;text-wrap:pretty;max-width:720px;">{{ dDesc }}</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:16px;align-items:start;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Card" title="Security &amp; data" hint-size="100%,240px">
+              <div style="display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:14px;">
+                <div style="color:var(--gray-500);">Data stored in</div><div style="color:var(--gray-950);">{{ dDataLocation }}</div>
+                <div style="color:var(--gray-500);">ISO 27001</div><div style="color:var(--gray-950);">{{ dIso }}</div>
+                <div style="color:var(--gray-500);">SOC 2</div><div style="color:var(--gray-950);">{{ dSoc }}</div>
+                <div style="color:var(--gray-500);">Provided by</div><div style="color:var(--gray-950);">{{ dProvidedBy }}</div>
+              </div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Requested scopes</div>
+                <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                    <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                    <sc-if value="{{ sc.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;background:var(--amber-100,#FEF3C7);color:var(--amber-700,#B45309);border-radius:999px;padding:2px 8px;">New</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </x-import>
+          </div>
+          <sc-if value="{{ dHasReviews }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Reviews</div>
+              <sc-for list="{{ dReviews }}" as="rv" hint-placeholder-count="2">
+                <div style="border:1px solid var(--gray-100);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="color:#F59E0B;font-size:13px;">{{ rv.stars }}</span>
+                    <span style="font-size:13px;font-weight:600;color:var(--gray-950);">{{ rv.author }}</span>
+                  </div>
+                  <div style="font-size:14px;color:var(--gray-700);line-height:1.5;">{{ rv.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ addOpen }}" on-close="{{ closeAdd }}" title="{{ addTitle }}" size="medium" hint-size="0,0">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">We'll create a Draft entry in your Vendor register for <b>{{ dName }}</b>. No data access is granted until the vendor is approved and you authorise it.</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data it will request once authorised</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
+                <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeAdd }}" hint-size="auto,32px">Cancel</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmAdd }}" hint-size="auto,32px">Add to register</x-import>
+          </div>
+        </div>
+      </x-import>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ authOpen }}" on-close="{{ closeAuth }}" title="{{ authTitle }}" size="medium" hint-size="0,0">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;"><b>{{ dName }}</b> will be able to access the data listed below on behalf of your practice.</div>
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">This vendor is Current in your Vendor register. Access starts as soon as you authorise.</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data this vendor can access</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
+                <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-700);cursor:pointer;">
+            <input type="checkbox" checked="{{ authAck }}" onChange="{{ toggleAuthAck }}" style="width:16px;height:16px;margin-top:1px;accent-color:var(--violet-600);flex:none;">
+            <span style="text-wrap:pretty;">{{ ackLabel }}</span>
+          </label>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeAuth }}" hint-size="auto,32px">Cancel</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" disabled="{{ authDisabled }}" on-click="{{ confirmAuthorise }}" hint-size="auto,32px">Confirm</x-import>
+          </div>
+        </div>
+      </x-import>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ reauthOpen }}" on-close="{{ closeReauth }}" title="{{ reauthTitle }}" size="medium" hint-size="0,0">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;"><b>{{ dName }}</b> is requesting access to data it did not have before. Review the changes and re-authorise to keep it working.</div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data this vendor can access</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
+                <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                <sc-if value="{{ sc.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;background:var(--amber-100,#FEF3C7);color:var(--amber-700,#B45309);border-radius:999px;padding:2px 8px;margin-left:auto;">New</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-700);cursor:pointer;">
+            <input type="checkbox" checked="{{ reauthAck }}" onChange="{{ toggleReauthAck }}" style="width:16px;height:16px;margin-top:1px;accent-color:var(--violet-600);flex:none;">
+            <span style="text-wrap:pretty;">{{ ackLabel }}</span>
+          </label>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeReauth }}" hint-size="auto,32px">Cancel</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" disabled="{{ reauthDisabled }}" on-click="{{ confirmReauthorise }}" hint-size="auto,32px">Re-authorise</x-import>
+          </div>
+        </div>
+      </x-import>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ requestOpen }}" on-close="{{ closeRequest }}" title="{{ requestTitle }}" size="medium" hint-size="0,0">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">We'll notify your practice admins. They decide whether to authorise this app.</div>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeRequest }}" hint-size="auto,32px">Cancel</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmRequest }}" hint-size="auto,32px">Send request</x-import>
+          </div>
+        </div>
+      </x-import>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ revokeOpen }}" on-close="{{ closeRevoke }}" title="{{ revokeTitle }}" size="medium" hint-size="0,0">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;line-height:1.5;"><b>{{ dName }}</b> will lose access to your practice data immediately. Anyone using it will be signed out. The vendor stays in your Vendor register and its onboarding status is unchanged.</div>
+          <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-700);cursor:pointer;">
+            <input type="checkbox" checked="{{ revokeAck }}" onChange="{{ toggleRevokeAck }}" style="width:16px;height:16px;margin-top:1px;accent-color:var(--violet-600);flex:none;">
+            <span style="text-wrap:pretty;">I understand and want to revoke access.</span>
+          </label>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeRevoke }}" hint-size="auto,32px">Cancel</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="destructive" size="md" disabled="{{ revokeDisabled }}" on-click="{{ confirmRevoke }}" hint-size="auto,32px">Confirm revoke</x-import>
+          </div>
+        </div>
+      </x-import>
+
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;display:flex;align-items:center;gap:12px;">{{ toast }}<sc-if value="{{ toastLink }}" hint-placeholder-val="{{ false }}"><a href="{{ toastLinkHref }}" style="color:var(--teal-400);font-weight:600;white-space:nowrap;">{{ toastLink }}</a></sc-if></div>
+      </sc-if>
+    </x-import>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ publicView }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;width:100%;background:white;font-family:var(--font-sans);box-sizing:border-box;overflow:auto;height:100vh;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--gray-100);position:sticky;top:0;background:white;z-index:10;">
+    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AccountKitLogoHorizontal" type="full" hint-size="160px,32px"></x-import>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span style="font-size:13px;color:var(--gray-500);">You're viewing the public page — no sign-in needed</span>
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="lg" on-click="{{ goStore }}" hint-size="auto,40px">Sign in</x-import>
+    </div>
+  </div>
+  <div style="background:var(--gradient-brand);color:white;padding:64px 40px;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:36px;font-weight:700;letter-spacing:-0.02em;max-width:640px;text-wrap:pretty;">Apps that work where your practice works</div>
+      <div style="font-size:16px;opacity:.9;max-width:560px;line-height:1.6;text-wrap:pretty;">Partners build against the AccountKit API once and reach every practice on the platform. Browse what's live today.</div>
+    </div>
+  </div>
+  <div style="width:100%;box-sizing:border-box;padding:32px 40px 64px;display:flex;flex-direction:column;gap:20px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <sc-for list="{{ categoryChips }}" as="c" hint-placeholder-count="3">
+        <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+      <sc-for list="{{ filteredListings }}" as="it" hint-placeholder-count="6">
+        <div style="border:1px solid var(--gray-200);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;background:white;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <sc-if value="{{ it.hasLogo }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
+            </sc-if>
+            <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
+              <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
+              <div style="font-size:12px;color:var(--gray-500);">by {{ it.partner }}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <sc-for list="{{ it.categories }}" as="cat2" hint-placeholder-count="1">
+                <span style="font-size:11px;font-weight:600;color:var(--violet-600);background:var(--violet-50);border-radius:999px;padding:2px 9px;">{{ cat2 }}</span>
+              </sc-for>
+            </div>
+            <sc-if value="{{ it.hasRating }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gray-600);">
+                <span style="color:#F59E0B;">★</span><span style="font-weight:600;color:var(--gray-950);">{{ it.rating }}</span>
+              </div>
+            </sc-if>
+          </div>
+          <div style="font-size:13px;color:var(--gray-600);text-wrap:pretty;line-height:1.5;">{{ it.tagline }}</div>
+          <div style="margin-top:auto;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ goStore }}" hint-size="auto,32px">Sign in to enable</x-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top:1px solid var(--gray-100);padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="font-size:14px;color:var(--gray-600);">Building something accountants need? Integrate once, reach every practice.</div>
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="primary" size="lg" on-click="{{ partnerToast }}" hint-size="auto,40px">Become a partner</x-import>
+    </div>
+  </div>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;display:flex;align-items:center;gap:12px;">{{ toast }}<sc-if value="{{ toastLink }}" hint-placeholder-val="{{ false }}"><a href="{{ toastLinkHref }}" style="color:var(--teal-400);font-weight:600;white-space:nowrap;">{{ toastLink }}</a></sc-if></div>
+  </sc-if>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;practice_admin&quot;,&quot;approver&quot;,&quot;vendor_owner&quot;,&quot;team_member&quot;],&quot;default&quot;:&quot;practice_admin&quot;,&quot;tsType&quot;:&quot;\&quot;practice_admin\&quot; | \&quot;approver\&quot; | \&quot;vendor_owner\&quot; | \&quot;team_member\&quot;&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startOnPublicPage&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { navCollapsed: false,
+      role: this.normRole((typeof localStorage !== "undefined" && localStorage.getItem("ak_vr_role")) || props.role || "practice_admin"),
+      view: props.startOnPublicPage ? "public" : "store",
+      q: "", qInput: "", cat: "All", selId: null, filterPanelOpen: false, catTagSel: [], builtBySel: "", approvedSel: "", filterChipOpen: null, fieldMenuOpen: false, fieldQuery: "", fieldsOn: {},
+      customViews: [], favourites: ["All"], activeView: "All", mSearchOpen: false, overflowOpen: false, winW: 1200,
+      addOpen: false, authOpen: false, reauthOpen: false, requestOpen: false, revokeOpen: false, authAck: false, reauthAck: false, revokeAck: false,
+      toast: null, toastLink: null, toastLinkHref: "",
+      listings: [
+        { id: 1, name: "AK E-signing", logo: "akesigning", partner: "AccountKit Pty Ltd", category: "E-signing", categories: ["E-signing", "Documents"], rating: 4.6, reviewCount: 3,
+          tagline: "Send documents from your DMS for signing and have signed copies file themselves back.",
+          desc: "AK E-signing is built by AccountKit. Pick documents straight from the DMS, choose the client entity and recipients, and send — signed copies and the signing certificate file back into the document store automatically.",
+          dataLocation: "Sydney, Australia (AWS ap-southeast-2)", iso: "Certified (2025)", soc: "Type II report available",
+          scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
+          reviews: [
+            { author: "Priya N., Practice Manager", rating: 5, text: "Cut our signing turnaround from days to hours. The auto file-back into the DMS is the best part." },
+            { author: "Mark H., Partner", rating: 4, text: "Works well for standard engagement letters. Would like bulk-send for large client batches." },
+            { author: "Sam L., Senior Accountant", rating: 5, text: "Straightforward to set up and clients find it easy to use." },
+          ] },
+        { id: 2, name: "SignFlow", logo: null, partner: "SignFlow Technologies", category: "E-signing", categories: ["E-signing", "Documents"], vendorStatus: "not_in_register", connection: "none", rating: 4.3, reviewCount: 2,
+          tagline: "Cloud e-signing built for professional services — send, track and store signed documents from anywhere.",
+          desc: "SignFlow is a third-party e-signing partner integrated with the AccountKit API. Send documents for signature, track status in real time, and pull signed copies back into your document store.",
+          dataLocation: "United States (AWS us-east-1)", iso: "In progress", soc: "Type I report available",
+          scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
+          reviews: [
+            { author: "Aisha K., Office Manager", rating: 4, text: "Solid signing experience for clients. Support has been responsive when we've had questions." },
+            { author: "Tom R., Bookkeeper", rating: 4, text: "Does the job — tracking who's signed is the feature we use most." },
+          ] },
+      ],
+    };
+  }
+  normRole(r) { return { admin: "practice_admin", member: "team_member" }[r] || r || "practice_admin"; }
+  // A view is a saved combination of filters (the four-part shape is kept so it matches the register's view object).
+  mkDefaultConfig() { return { filters: { catTagSel: [], builtBySel: "", approvedSel: "", fieldsOn: {} }, columns: null, sort: null, group: null }; }
+  mkCapture() {
+    const s = this.state;
+    return { filters: { catTagSel: s.catTagSel.slice(), builtBySel: s.builtBySel, approvedSel: s.approvedSel, fieldsOn: Object.assign({}, s.fieldsOn) }, columns: null, sort: null, group: null };
+  }
+  mkApply(cfg, extra) {
+    const f = cfg.filters;
+    this.setState(Object.assign({ catTagSel: f.catTagSel.slice(), builtBySel: f.builtBySel, approvedSel: f.approvedSel, fieldsOn: Object.assign({}, f.fieldsOn), q: "", qInput: "", filterChipOpen: null }, extra || {}));
+  }
+  mkNorm(c) {
+    const fo = {};
+    Object.keys(c.filters.fieldsOn || {}).forEach((k) => { if (c.filters.fieldsOn[k]) fo[k] = true; });
+    return JSON.stringify({ t: c.filters.catTagSel.slice().sort(), b: c.filters.builtBySel, a: c.filters.approvedSel, fo });
+  }
+  mkEq(a, b) { return this.mkNorm(a) === this.mkNorm(b); }
+  mkSeedViews() {
+    const built = (v) => ({ filters: { catTagSel: [], builtBySel: v, approvedSel: "", fieldsOn: { built: true } }, columns: null, sort: null, group: null });
+    return [
+      { id: "All", label: "All", system: true, locked: true, config: this.mkDefaultConfig() },
+      { id: "built", label: "Built by AccountKit", system: true, config: built("AccountKit") },
+      { id: "partners", label: "Partners", system: true, config: built("Partner") },
+    ];
+  }
+  mkViewDefs() { return this.mkSeedViews().concat(this.state.customViews); }
+  certsOfL(l) { return [l.iso && l.iso !== "—" ? "ISO 27001" : null, l.soc && l.soc !== "—" && l.soc !== "In progress" ? "SOC 2" : null, l.dataLocation && l.dataLocation.includes("Australia") ? "AU data" : null].filter(Boolean); }
+  mkMatches(l, f) {
+    const tags = (l.categories || [l.category]).concat(this.certsOfL(l));
+    if (f.catTagSel.length && !f.catTagSel.some((t) => tags.indexOf(t) > -1)) return false;
+    if (f.builtBySel === "AccountKit" && l.partner !== "AccountKit Pty Ltd") return false;
+    if (f.builtBySel === "Partner" && l.partner === "AccountKit Pty Ltd") return false;
+    const approved = (l.vendorStatus || "not_in_register") === "current";
+    if (f.approvedSel === "Approved" && !approved) return false;
+    if (f.approvedSel === "Not approved" && approved) return false;
+    return true;
+  }
+  akeSignKey() { return "ak_shared_akesigning_v2"; }
+  vendorDraftsKey() { return "ak_shared_vendor_adds_v1"; }
+  pushVendorDraft(listing) {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(this.vendorDraftsKey())) || {}; } catch (e) {}
+    map[listing.name] = {
+      name: listing.name, type: "Software", partner: listing.partner || "", category: listing.category || "",
+      web: listing.web || "", description: listing.tagline || listing.desc || "", dataLocation: listing.dataLocation || "",
+      iso: listing.iso || "", soc: listing.soc || "", uptime: listing.uptime || "",
+    };
+    try { localStorage.setItem(this.vendorDraftsKey(), JSON.stringify(map)); } catch (e) {}
+  }
+  loadAkeSign() { try { return JSON.parse(localStorage.getItem(this.akeSignKey())); } catch (e) { return null; } }
+  saveAkeSign(patch) {
+    const cur = this.loadAkeSign() || { status: "Current", connection: "none", pendingScopes: [], reauthRequired: false, authorised: null, nextReview: null, anchor: null, cadence: "Annual" };
+    const next = Object.assign({}, cur, patch, { updatedAt: Date.now() });
+    try { localStorage.setItem(this.akeSignKey(), JSON.stringify(next)); } catch (e) {}
+    this.setState({ akeSignShared: next });
+  }
+  mapSharedToListing(shared) {
+    if (!shared) return { vendorStatus: "current", connection: "none" };
+    const statusMap = { Draft: "draft", "Pending approval": "pending_approval", Current: "current", Suspended: "suspended", Legacy: "legacy" };
+    const vendorStatus = statusMap[shared.status] || "not_in_register";
+    let connection = "none";
+    if (shared.connection === "active") connection = (shared.reauthRequired || (shared.pendingScopes || []).length) ? "scope_change_pending" : "active";
+    return { vendorStatus, connection };
+  }
+  personaFor(role) { return { practice_admin: "Sam Lee", approver: "Priya Nair", vendor_owner: "Cuong Tran", team_member: "Trinh Vo" }[role] || "Sam Lee"; }
+  matrix(l) {
+    const vs = (l && l.vendorStatus) || "not_in_register", cn = (l && l.connection) || "none";
+    const m = { vs, cn, badge: null, sub: "", banner: false };
+    if (vs === "draft") { m.badge = ["Draft", "orange", "soft"]; m.sub = "In your Vendor register — Draft · not yet authorised"; }
+    else if (vs === "pending_approval") { m.badge = ["Pending approval", "blue", "soft"]; m.sub = "In your Vendor register — Pending approval · not yet authorised"; }
+    else if (vs === "current") {
+      if (cn === "active") { m.badge = ["Added", "green", "soft"]; m.sub = "In your Vendor register — Current · connected"; }
+      else if (cn === "scope_change_pending") { m.badge = ["Re-authorisation required", "amber", "soft"]; m.banner = true; m.sub = "In your Vendor register — Current · connected"; }
+      else { if (!(l && l.partner === "AccountKit Pty Ltd")) m.badge = ["Approved", "blue", "outline"]; m.sub = "In your Vendor register — Current · not connected"; }
+    }
+    else if (vs === "suspended") { m.badge = ["Suspended", "red", "soft"]; m.sub = "In your Vendor register — Suspended"; }
+    else if (vs === "legacy") { m.badge = ["Removed", "gray", "soft"]; m.sub = "Offboarded on " + (l.offboardedOn || "30 June 2026"); }
+    return m;
+  }
+  componentDidMount() {
+    this._propRole = this.props.role != null ? this.normRole(this.props.role) : null;
+    if (this._propRole && this._propRole !== this.state.role) { try { localStorage.setItem("ak_vr_role", this._propRole); } catch (e) {} this.setState({ role: this._propRole }); }
+    this._onStorage = (ev) => { if (ev.key === "ak_vr_role" && ev.newValue && this.normRole(ev.newValue) !== this.state.role) this.setState({ role: this.normRole(ev.newValue) }); };
+    window.addEventListener("storage", this._onStorage);
+    this._onDocDown = (e) => { if (e.target && e.target.closest && e.target.closest("[data-dd]")) return; if (this.state.filterChipOpen || this.state.fieldMenuOpen || this.state.overflowOpen) this.setState({ filterChipOpen: null, fieldMenuOpen: false, overflowOpen: false }); };
+    document.addEventListener("mousedown", this._onDocDown);
+    this._onWinResize = () => { if (window.innerWidth !== this.state.winW) this.setState({ winW: window.innerWidth }); };
+    window.addEventListener("resize", this._onWinResize);
+    this.setState({ winW: window.innerWidth });
+    const sharedAke = this.loadAkeSign();
+    if (sharedAke) this.setState({ akeSignShared: sharedAke });
+    else this.saveAkeSign({});
+    this._onStorageAke = (ev) => { if (ev.key === this.akeSignKey() && ev.newValue) { try { this.setState({ akeSignShared: JSON.parse(ev.newValue) }); } catch (e) {} } };
+    window.addEventListener("storage", this._onStorageAke);
+  }
+  componentWillUnmount() { window.removeEventListener("storage", this._onStorage); window.removeEventListener("storage", this._onStorageAke); window.removeEventListener("resize", this._onWinResize); document.removeEventListener("mousedown", this._onDocDown); }
+  componentDidUpdate() {
+    // The toolbar (Tweaks) role prop is the source of truth: adopt any change it makes.
+    if (this.props.role != null) {
+      const pr = this.normRole(this.props.role);
+      if (pr !== this._propRole) {
+        this._propRole = pr;
+        if (pr !== this.state.role) { try { localStorage.setItem("ak_vr_role", pr); } catch (e) {} this.setState({ role: pr, addOpen: false, authOpen: false, reauthOpen: false, requestOpen: false, revokeOpen: false }); }
+      }
+    }
+  }
+  showToast(msg, link, href) {
+    this.setState({ toast: msg, toastLink: link || null, toastLinkHref: href || "" });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null, toastLink: null }), 5200);
+  }
+  patchSel(patch) { this.setState((st) => ({ listings: st.listings.map((l) => (l.id === st.selId ? Object.assign({}, l, patch) : l)) })); }
+  renderVals() {
+    const s = this.state;
+    const role = this.normRole(s.role);
+    const isAdmin = role === "practice_admin";
+    const isTeamRole = role === "team_member";
+    const liveListings = s.listings.map((l) => l.id === 1 ? Object.assign({}, l, this.mapSharedToListing(s.akeSignShared)) : l);
+    const sel = liveListings.find((l) => l.id === s.selId) || {};
+    const M = this.matrix(sel);
+    const cats = ["All", "Built by AccountKit", "Partners"];
+    const catsOf = (l) => l.categories || [l.category];
+    const certsOf = (l) => this.certsOfL(l);
+    const curF = this.mkCapture().filters;
+    const pubOK = (l) => s.cat === "All" || (s.cat === "Built by AccountKit" ? l.partner === "AccountKit Pty Ltd" : l.partner !== "AccountKit Pty Ltd");
+    const filtered = liveListings.filter((l) => (s.view === "public" ? pubOK(l) : this.mkMatches(l, curF))
+      && (!s.q || (l.name + " " + l.tagline).toLowerCase().includes(s.q.toLowerCase())));
+    const hasActive = [curF.catTagSel.length > 0, !!curF.builtBySel, !!curF.approvedSel].some(Boolean);
+    const addCatTag = (t) => this.setState((st) => ({ catTagSel: st.catTagSel.indexOf(t) > -1 ? st.catTagSel : st.catTagSel.concat([t]), fieldsOn: Object.assign({}, st.fieldsOn, { cat: true }) }));
+    const el = React.createElement;
+    const DS = window.AccountKitDesignSystem_3ca8c7 || {};
+    const chip = (on) => ({ border: "1px solid " + (on ? "var(--violet-600)" : "var(--gray-200)"), borderRadius: 999, padding: "7px 14px", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer", background: on ? "var(--violet-50)" : "white", color: on ? "var(--violet-600)" : "var(--gray-600)" });
+    const registerHref = "Vendor Register.dc.html?vendor=" + encodeURIComponent(sel.name || "");
+    const goRegister = () => { window.location.href = registerHref; };
+    // detail action model
+    let primary = null, secondaryBtn = null, textAction = null, showRevoke = false;
+    if (sel.id != null) {
+      if (isTeamRole) {
+        if (sel.requested) primary = { label: "Request sent", disabled: true, tooltip: "A practice admin still needs to approve or reject this request." };
+        else primary = { label: "Request to add", onClick: () => this.setState({ requestOpen: true }) };
+      }
+      else if (isAdmin) {
+        if (M.vs === "not_in_register" || M.vs === "legacy") primary = { label: "Add", onClick: () => this.setState({ addOpen: true }) };
+        else if (M.vs === "draft") { primary = { label: "Finish due diligence", onClick: goRegister }; textAction = { label: "Remove from register", onClick: () => { this.patchSel({ vendorStatus: "not_in_register", connection: "none" }); this.showToast(sel.name + " removed from your Vendor register"); } }; }
+        else if (M.vs === "pending_approval") { primary = { label: "Awaiting approval", disabled: true, tooltip: "An approver must approve this vendor before you can authorise it." }; secondaryBtn = { label: "View in Vendor register", onClick: goRegister }; }
+        else if (M.vs === "current") {
+          if (M.cn === "none") primary = { label: "Add", onClick: () => this.setState({ authOpen: true, authAck: false }) };
+          else if (M.cn === "active") showRevoke = true;
+          else { primary = { label: "Re-authorise", onClick: () => this.setState({ reauthOpen: true, reauthAck: false }) }; showRevoke = true; }
+        }
+        else if (M.vs === "suspended") { primary = { label: "Authorise", disabled: true, tooltip: "This vendor is suspended. Reinstate it in the Vendor register first." }; showRevoke = M.cn === "active"; }
+      }
+    }
+    return {
+      navCollapsed: s.navCollapsed,
+      toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
+      navToggleTitle: s.navCollapsed ? "Expand menu" : "Collapse menu",
+      navToggleGlyph: s.navCollapsed ? "\u00BB" : "\u00AB",
+      navGroups: [
+        { label: "Workspaces", icon: "UserGroupTeamClubMemberFriendsCommunity", items: [{ label: "People" }, { label: "Documents" }] },
+        { label: "Prototypes", icon: "TestTube2TestLabFilter", items: [{ label: "Vendor register" }, { label: "Marketplace" }, { label: "E-signing app" }] },
+      ],
+      navTo: (item) => {
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html" };
+        if (map[item]) window.location.href = map[item];
+      },
+      goHub: () => (window.location.href = "AppShell.dc.html"),
+      storeView: s.view === "store", publicView: s.view === "public",
+      goStore: () => this.setState({ view: "store" }),
+      browseMode: s.selId === null, detailMode: s.selId !== null,
+      meName: this.personaFor(role),
+      showReadOnly: !isAdmin && !isTeamRole,
+      q: s.qInput,
+      setQEvt: (e) => { const v = e.target.value; this.setState({ qInput: v }); clearTimeout(this._qt); this._qt = setTimeout(() => this.setState({ q: v }), 250); },
+      categoryChips: cats.map((c) => ({ label: c, style: chip(s.cat === c), pick: () => this.setState({ cat: c }) })),
+
+      filteredListings: filtered.map((l) => {
+        const lm = l;
+        const m = this.matrix(lm);
+        return {
+          name: l.name, categories: catsOf(l), rating: l.rating, reviewCount: l.reviewCount, hasRating: l.rating != null, tagline: l.tagline,
+          hasLogo: !!l.logo, noLogo: !l.logo, logo: l.logo, initial: l.name[0], partner: l.partner,
+          hasBadge: !!m.badge, badgeLabel: m.badge ? m.badge[0] : "", badgeColor: m.badge ? m.badge[1] : "gray", badgeType: m.badge ? m.badge[2] : "soft",
+          certs: certsOf(l),
+          catItems: catsOf(l).map((c2) => ({ label: c2, add: (e) => { e.stopPropagation(); addCatTag(c2); } })),
+          certItems: certsOf(l).map((c2) => ({ label: c2, add: (e) => { e.stopPropagation(); addCatTag(c2); } })),
+          open: () => this.setState({ selId: l.id }),
+        };
+      }),
+      noResults: filtered.length === 0,
+      filterRowVisible: s.filterPanelOpen || Object.keys(s.fieldsOn).some((k) => s.fieldsOn[k]) || hasActive,
+      resultCount: "Showing " + filtered.length + " of " + s.listings.length + " apps",
+      pabViews: (() => {
+        const activeDef = this.mkViewDefs().find((v) => v.id === s.activeView);
+        const dirty = activeDef ? !this.mkEq(this.mkCapture(), activeDef.config) : false;
+        const countOf = (vd) => liveListings.filter((l) => this.mkMatches(l, vd.config.filters)).length;
+        return this.mkViewDefs().filter((v) => s.favourites.indexOf(v.id) > -1).map((v) => ({
+          id: v.id, label: v.label, badge: countOf(v), system: !!v.system, locked: !!v.locked,
+          shared: !!v.shared && !v.system, active: s.activeView === v.id, dirty: s.activeView === v.id && dirty,
+        }));
+      })(),
+      pabPeople: ["Priya Nair", "Sam Lee", "Cuong Tran", "Trinh Vo"],
+      pabAvailableViews: this.mkViewDefs().filter((v) => s.favourites.indexOf(v.id) < 0).map((v) => ({
+        id: v.id, label: v.label,
+        sub: v.system ? "System view" : v.shared ? "Public \u2014 shared with the practice" : (v.sharedWith || []).length ? "Shared with " + v.sharedWith.join(", ") : "Private",
+      })),
+      pabSetPublic: (pl) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === pl.id ? Object.assign({}, c, { shared: pl.public }) : c)) }), () => {
+        const v2 = this.state.customViews.find((c) => c.id === pl.id);
+        if (v2) this.showToast(pl.public ? "\u201C" + v2.label + "\u201D is now public \u2014 anyone in the practice can add it" : "\u201C" + v2.label + "\u201D is now private to you");
+      }),
+      pabShareWithPerson: (pl) => this.setState((st) => ({ customViews: st.customViews.map((c) => {
+        if (c.id !== pl.id) return c;
+        const sw = (c.sharedWith || []).slice();
+        const i = sw.indexOf(pl.person);
+        if (i > -1) sw.splice(i, 1); else sw.push(pl.person);
+        return Object.assign({}, c, { sharedWith: sw });
+      }) }), () => {
+        const v2 = this.state.customViews.find((c) => c.id === pl.id);
+        if (v2) this.showToast((v2.sharedWith || []).indexOf(pl.person) > -1 ? "Shared \u201C" + v2.label + "\u201D with " + pl.person + " \u2014 it will appear in their + menu" : "Stopped sharing \u201C" + v2.label + "\u201D with " + pl.person);
+      }),
+      pabCopyShareLink: (id) => {
+        const url = window.location.origin + window.location.pathname + "?view=" + encodeURIComponent(id);
+        try { navigator.clipboard.writeText(url); } catch (err) {}
+        this.showToast("Share link copied to clipboard");
+      },
+      pabSelectView: (id) => { const vd = this.mkViewDefs().find((v) => v.id === id); if (vd) this.mkApply(vd.config, { activeView: id }); },
+      pabCreateView: (name) => {
+        const id = "v" + Date.now();
+        const cfg = this.mkCapture();
+        this.setState((st) => ({ customViews: st.customViews.concat([{ id, label: name, shared: false, sharedWith: [], config: cfg }]), favourites: st.favourites.concat([id]), activeView: id }));
+        this.showToast("View \u201C" + name + "\u201D created \u2014 private to you");
+      },
+      pabAddExisting: (id) => {
+        const vd = this.mkViewDefs().find((v) => v.id === id);
+        if (!vd) return;
+        this.setState((st) => ({ favourites: st.favourites.indexOf(id) > -1 ? st.favourites : st.favourites.concat([id]) }));
+        this.mkApply(vd.config, { activeView: id });
+      },
+      pabSaveView: (id) => {
+        const cfg = this.mkCapture();
+        this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === id ? Object.assign({}, c, { config: cfg }) : c)) }));
+        this.showToast("Changes saved to this view");
+      },
+      pabDiscardView: (id) => { const vd = this.mkViewDefs().find((v) => v.id === id); if (vd) this.mkApply(vd.config); },
+      pabRenameView: (p2) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { label: p2.label }) : c)) })),
+      pabDuplicateView: (id) => {
+        const src = this.mkViewDefs().find((v) => v.id === id);
+        if (!src) return;
+        const nid = "v" + Date.now();
+        const cfg = JSON.parse(JSON.stringify(src.config));
+        this.mkApply(cfg);
+        this.setState((st) => ({ customViews: st.customViews.concat([{ id: nid, label: src.label + " copy", shared: false, sharedWith: [], config: cfg }]), favourites: st.favourites.concat([nid]), activeView: nid }));
+        this.showToast("\u201C" + src.label + " copy\u201D created \u2014 private to you");
+      },
+      pabUnfavourite: (id) => {
+        const wasActive = s.activeView === id;
+        this.setState((st) => ({ favourites: st.favourites.filter((x) => x !== id) }));
+        if (wasActive) this.mkApply(this.mkDefaultConfig(), { activeView: "All" });
+        this.showToast("View removed from the tab bar \u2014 add it back from the + menu");
+      },
+      pabDeleteView: (id) => {
+        const wasActive = s.activeView === id;
+        this.setState((st) => ({ customViews: st.customViews.filter((c) => c.id !== id), favourites: st.favourites.filter((x) => x !== id) }));
+        if (wasActive) this.mkApply(this.mkDefaultConfig(), { activeView: "All" });
+      },
+      showReset: hasActive,
+      isNarrow: s.winW < 1000,
+      notNarrow: s.winW >= 1000,
+      mSearchOpen: s.mSearchOpen,
+      toggleMSearch: () => this.setState({ mSearchOpen: !s.mSearchOpen }),
+      overflowOpen: !!s.overflowOpen,
+      toggleOverflow: () => this.setState({ overflowOpen: !s.overflowOpen, fieldMenuOpen: false }),
+      printPage: () => { this.setState({ overflowOpen: false }); window.print(); },
+      filterPanelOpen: !!s.filterPanelOpen,
+      toggleFilterPanel: () => this.setState({ filterPanelOpen: !s.filterPanelOpen }),
+      hasActiveFilters: hasActive,
+      activeFilterCount: [curF.catTagSel.length > 0, !!curF.builtBySel, !!curF.approvedSel].filter(Boolean).length,
+      fieldMenuOpen: !!s.fieldMenuOpen,
+      toggleFieldMenu: () => this.setState({ fieldMenuOpen: !s.fieldMenuOpen, filterChipOpen: null }),
+      fieldQuery: s.fieldQuery, setFieldQueryEvt: (e) => this.setState({ fieldQuery: e.target.value }),
+      filterFields: [
+        { key: "cat", label: "Category", icon: "BentoLayoutGridFlex", clear: { catTagSel: [] } },
+        { key: "built", label: "Built by", icon: "UserPeoplePersonMember", clear: { builtBySel: "" } },
+        { key: "approved", label: "Approved", icon: "ZapLightningFlashThunder", clear: { approvedSel: "" } },
+      ].filter((f) => !s.fieldQuery || f.label.toLowerCase().includes(s.fieldQuery.toLowerCase())).map((f) => ({
+        label: f.label, icon: DS.Icon ? el(DS.Icon, { name: f.icon, size: 16 }) : null,
+        onClick: () => this.setState(Object.assign({ fieldsOn: Object.assign({}, s.fieldsOn, { [f.key]: !s.fieldsOn[f.key] }), fieldMenuOpen: false }, s.fieldsOn[f.key] ? f.clear : {})),
+        style: "width:100%;text-align:left;background:" + (s.fieldsOn[f.key] ? "var(--violet-50)" : "none") + ";border:none;padding:7px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + (s.fieldsOn[f.key] ? "var(--violet-600)" : "var(--gray-700)") + ";font-weight:" + (s.fieldsOn[f.key] ? 600 : 400) + ";cursor:pointer;",
+      })),
+      fieldOnQ: !!s.fieldsOn.q,
+      filterChips: (s.fieldsOn.built ? [{
+        label: "Built by",
+        icon: DS.Icon ? el(DS.Icon, { name: "UserPeoplePersonMember", size: 14 }) : null,
+        hasCount: !!s.builtBySel, count: 1,
+        open: s.filterChipOpen === "built",
+        chevFlip: s.filterChipOpen === "built" ? "rotate(180deg)" : "none",
+        toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "built" ? null : "built" }),
+        options: [["", "All"], ["AccountKit", "Built by AccountKit"], ["Partner", "Partners"]].map((d) => ({
+          box: DS.RadioV2 ? el(DS.RadioV2, { checked: s.builtBySel === d[0], label: d[1], onChange: () => this.setState({ builtBySel: d[0] }) }) : null,
+        })),
+      }] : []).concat(s.fieldsOn.approved ? [{
+        label: "Approved",
+        icon: DS.Icon ? el(DS.Icon, { name: "ZapLightningFlashThunder", size: 14 }) : null,
+        hasCount: !!s.approvedSel, count: 1,
+        open: s.filterChipOpen === "approved",
+        chevFlip: s.filterChipOpen === "approved" ? "rotate(180deg)" : "none",
+        toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "approved" ? null : "approved" }),
+        options: [["", "All"], ["Approved", "Approved \u2014 Current in your register"], ["Not approved", "Not approved"]].map((d) => ({
+          box: DS.RadioV2 ? el(DS.RadioV2, { checked: s.approvedSel === d[0], label: d[1], onChange: () => this.setState({ approvedSel: d[0] }) }) : null,
+        })),
+      }] : []).concat(s.fieldsOn.cat ? [{
+        label: "Category",
+        icon: DS.Icon ? el(DS.Icon, { name: "BentoLayoutGridFlex", size: 14 }) : null,
+        hasCount: s.catTagSel.length > 0, count: s.catTagSel.length,
+        open: s.filterChipOpen === "cat",
+        chevFlip: s.filterChipOpen === "cat" ? "rotate(180deg)" : "none",
+        toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "cat" ? null : "cat" }),
+        options: ["E-signing", "Documents", "Communication", "ISO 27001", "SOC 2", "AU data"].map((o) => ({
+          box: DS.CheckboxV2 ? el(DS.CheckboxV2, { checked: s.catTagSel.indexOf(o) > -1, label: o, onChange: () => this.setState((st) => ({ catTagSel: st.catTagSel.indexOf(o) > -1 ? st.catTagSel.filter((x) => x !== o) : st.catTagSel.concat([o]) })) }) : null,
+        })),
+      }] : []),
+      resetFilters: () => this.setState({ catTagSel: [], builtBySel: "", approvedSel: "", filterChipOpen: null, fieldQuery: "", fieldsOn: {} }),
+      backToBrowse: () => this.setState({ selId: null }),
+      // detail
+      dName: sel.name || "", dCategory: sel.category || "", dPartner: sel.partner || "",
+      dProvidedBy: sel.partner === "AccountKit Pty Ltd" ? "AccountKit — first-party app" : "The partner — shown as declared",
+      dHasLogo: !!sel.logo, dNoLogo: sel.id != null && !sel.logo, dLogo: sel.logo, dInitial: sel.name ? sel.name[0] : "",
+      dDesc: sel.desc, dDataLocation: sel.dataLocation, dIso: sel.iso, dSoc: sel.soc,
+      dScopes: sel.scopes || [],
+      dHasBadge: !!M.badge && M.cn !== "active", dShowAddedTag: M.cn === "active", dBadgeLabel: M.badge ? M.badge[0] : "", dBadgeColor: M.badge ? M.badge[1] : "gray", dBadgeType: M.badge ? M.badge[2] : "soft",
+      dBanner: !!M.banner, dBannerText: sel.name + " has changed the data it can access. Re-authorise to keep using it.",
+      dRegisterLine: "",
+      dReadOnlyNote: !isAdmin && !isTeamRole && sel.id != null ? "Read-only — only a practice admin can authorise or revoke integrations." : "",
+      dShowPrimary: !!primary, dPrimaryLabel: primary ? primary.label : "", dPrimaryDisabled: !!(primary && primary.disabled), dPrimaryTooltip: (primary && primary.tooltip) || "", dPrimaryClick: (primary && primary.onClick) || (() => {}),
+      dShowSecondary: !!secondaryBtn, dSecondaryLabel: secondaryBtn ? secondaryBtn.label : "", dSecondaryClick: (secondaryBtn && secondaryBtn.onClick) || (() => {}),
+      dShowTextAction: !!textAction, dTextActionLabel: textAction ? textAction.label : "", dTextActionClick: (textAction && textAction.onClick) || (() => {}),
+      dShowRevoke: showRevoke,
+      dRevokeBtnProps: { style: { border: "1px solid var(--red-600)" } },
+      dRating: sel.rating, dReviewCount: sel.reviewCount, dHasRating: sel.rating != null,
+      dReviews: (sel.reviews || []).map((r) => ({ ...r, stars: "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating) })),
+      dHasReviews: !!(sel.reviews && sel.reviews.length),
+      ackLabel: "I confirm the practice is authorised to share this data with " + (sel.name || "this vendor") + ".",
+      // add to register
+      addOpen: !!s.addOpen, addTitle: "Add " + (sel.name || "") + " to your Vendor register",
+      closeAdd: () => this.setState({ addOpen: false }),
+      confirmAdd: () => {
+        if (sel.id === 1) this.saveAkeSign({ status: "Draft", connection: "none", pendingScopes: [], reauthRequired: false });
+        else { this.patchSel({ vendorStatus: "draft", connection: "none" }); this.pushVendorDraft(sel); }
+        this.patchSel({ requested: false });
+        this.setState({ addOpen: false });
+        this.showToast(sel.name + " added to your Vendor register as a Draft", "Finish due diligence", registerHref);
+      },
+      // authorise (state D)
+      authOpen: !!s.authOpen, authTitle: "Authorise " + (sel.name || ""),
+      authAck: !!s.authAck, toggleAuthAck: () => this.setState({ authAck: !s.authAck }), authDisabled: !s.authAck,
+      closeAuth: () => this.setState({ authOpen: false }),
+      confirmAuthorise: () => {
+        if (!s.authAck) return;
+        if (sel.id === 1) this.saveAkeSign({ connection: "active" });
+        else this.patchSel({ connection: "active" });
+        this.patchSel({ requested: false });
+        this.setState({ authOpen: false, authAck: false });
+        this.showToast(sel.name + " is now enabled for your practice");
+      },
+      // re-authorise (state F)
+      reauthOpen: !!s.reauthOpen, reauthTitle: "Re-authorise " + (sel.name || ""),
+      reauthAck: !!s.reauthAck, toggleReauthAck: () => this.setState({ reauthAck: !s.reauthAck }), reauthDisabled: !s.reauthAck,
+      closeReauth: () => this.setState({ reauthOpen: false }),
+      confirmReauthorise: () => {
+        if (!s.reauthAck) return;
+        if (sel.id === 1) this.saveAkeSign({ connection: "active", pendingScopes: [], reauthRequired: false });
+        else this.patchSel({ connection: "active" });
+        this.patchSel({ scopes: (sel.scopes || []).map((sc) => Object.assign({}, sc, { isNew: false })) });
+        this.setState({ reauthOpen: false, reauthAck: false });
+        this.showToast(sel.name + " re-authorised");
+      },
+      // request access (team_member)
+      requestOpen: !!s.requestOpen, requestTitle: (M.vs === "not_in_register" || M.vs === "legacy") ? "Ask a practice admin to add " + (sel.name || "") + "?" : "Ask a practice admin to enable " + (sel.name || "") + "?",
+      closeRequest: () => this.setState({ requestOpen: false }),
+      confirmRequest: () => { this.patchSel({ requested: true }); this.setState({ requestOpen: false }); this.showToast("Request sent to your practice admins"); },
+      // revoke
+      revokeOpen: !!s.revokeOpen,
+      revokeTitle: "Revoke access for " + (sel.name || "") + "?",
+      revokeAck: !!s.revokeAck, toggleRevokeAck: () => this.setState({ revokeAck: !s.revokeAck }), revokeDisabled: !s.revokeAck,
+      openRevoke: () => this.setState({ revokeOpen: true, revokeAck: false }),
+      closeRevoke: () => this.setState({ revokeOpen: false }),
+      confirmRevoke: () => {
+        if (!s.revokeAck) return;
+        if (sel.id === 1) this.saveAkeSign({ connection: "revoked" });
+        else this.patchSel({ connection: "none" });
+        this.setState({ revokeOpen: false, revokeAck: false });
+        this.showToast("Access revoked — " + sel.name + " is no longer connected");
+      },
+      partnerToast: () => this.showToast("Partner registration is curated for now — we'll be in touch"),
+      toast: s.toast, toastLink: s.toastLink, toastLinkHref: s.toastLinkHref,
+    };
+  }
+}
+</script>
+</body>
+</html>

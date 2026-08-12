@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/tokens/brand.css">
+  <link rel="stylesheet" href="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/tokens/foundations.css">
+  <link rel="stylesheet" href="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/styles.css">
+  <script src="_ds/accountkit-design-system-3ca8c7f0-0d3e-489e-9a08-b05b49917e90/_ds_bundle.js"></script>
+</helmet>
+<div style="display:flex;align-items:center;gap:4px;overflow-x:auto;flex-wrap:nowrap;min-width:0;">
+  <sc-for list="{{ viewItems }}" as="vw" hint-placeholder-count="1">
+    <div style="display:flex;align-items:center;flex:none;border-radius:8px;background:{{ vw.bg }};">
+      <button onClick="{{ vw.onClick }}" onContextMenu="{{ vw.onMenu }}" title="{{ vw.title }}" style="{{ vw.style }}">
+        <sc-if value="{{ vw.shared }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+        {{ vw.label }}
+        <sc-if value="{{ vw.dirty }}" hint-placeholder-val="{{ false }}"><span title="Modified — unsaved changes" style="width:6px;height:6px;border-radius:999px;background:var(--amber-500);flex:none;"></span></sc-if>
+      </button>
+      <sc-if value="{{ vw.hasMenu }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ vw.onMenuBtn }}" title="View options" style="{{ vw.chevStyle }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </sc-if>
+    </div>
+  </sc-for>
+  <div data-pab-menu="1" style="flex:none;">
+    <button onClick="{{ toggleAdd }}" title="New view" style="height:32px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;font-size:16px;color:var(--gray-500);cursor:pointer;" style-hover="background:var(--gray-100);">+</button>
+  </div>
+  <sc-if value="{{ hasOverflow }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="flex:none;">
+      <button onClick="{{ toggleMore }}" title="More views" style="{{ overflowBtnStyle }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ overflowOpenFlag }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="{{ overflowMenuStyle }}">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:2px 10px 4px;">More views</div>
+      <sc-for list="{{ overflowItems }}" as="ov" hint-placeholder-count="2">
+        <button onClick="{{ ov.onClick }}" style="{{ ov.style }}">
+          <sc-if value="{{ ov.shared }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="flex:none;color:var(--gray-400);"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ ov.label }}</span>
+          <sc-if value="{{ ov.dirty }}" hint-placeholder-val="{{ false }}"><span title="Modified" style="width:6px;height:6px;border-radius:999px;background:var(--amber-500);flex:none;"></span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ addOpenFlag }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="{{ addMenuStyle }}">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">Create view</div>
+      <div style="font-size:12px;color:var(--gray-500);padding:0 10px 6px;line-height:1.4;">Saves the current filters, columns, sort and grouping as a new private view.</div>
+      <div style="display:flex;align-items:center;gap:6px;padding:2px 4px 4px;">
+        <input value="{{ newName }}" onChange="{{ setNewNameEvt }}" placeholder="View name" style="height:32px;flex:1;min-width:0;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
+        <button onClick="{{ createView }}" disabled="{{ createDisabled }}" style="{{ createBtnStyle }}">Save</button>
+      </div>
+      <sc-if value="{{ hasAvailable }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top:1px solid var(--gray-100);margin-top:6px;padding-top:6px;display:flex;flex-direction:column;gap:2px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">Add existing view</div>
+          <sc-for list="{{ availableItems }}" as="av" hint-placeholder-count="1">
+            <button onClick="{{ av.onClick }}" style="{{ av.style }}">
+              <span style="display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ av.label }}</span>
+                <sc-if value="{{ av.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:var(--gray-500);">{{ av.sub }}</span></sc-if>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ shareOpenFlag }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="{{ shareStyle }}">
+      <div style="font-size:13px;font-weight:600;color:var(--gray-950);padding:4px 10px 2px;">Share "{{ shareLabel }}"</div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding:2px 4px 4px;">
+        <button onClick="{{ sharePrivate }}" style="{{ sharePrivateStyle }}"><span style="{{ sharePrivateDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Private</span><span style="font-size:11px;color:var(--gray-500);">Only you can see this view</span></span></button>
+        <button onClick="{{ sharePublic }}" style="{{ sharePublicStyle }}"><span style="{{ sharePublicDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Public</span><span style="font-size:11px;color:var(--gray-500);">Anyone in the practice can add it</span></span></button>
+      </div>
+      <div style="border-top:1px solid var(--gray-100);margin:2px 0 6px;"></div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:0 10px 4px;">Share with a person</div>
+      <div style="display:flex;flex-direction:column;gap:1px;padding:0 4px;">
+        <sc-for list="{{ sharePeople }}" as="sp" hint-placeholder-count="3">
+          <button onClick="{{ sp.onClick }}" style="{{ sp.style }}"><span style="{{ sp.avStyle }}">{{ sp.initials }}</span><span style="flex:1;text-align:left;font-size:13px;color:var(--gray-950);">{{ sp.name }}</span><sc-if value="{{ sp.on }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--violet-600);font-weight:600;">Shared</span></sc-if></button>
+        </sc-for>
+      </div>
+      <div style="border-top:1px solid var(--gray-100);margin:6px 0;"></div>
+      <button onClick="{{ copyShareLink }}" style="display:flex;align-items:center;gap:8px;width:calc(100% - 8px);margin:0 4px 2px;background:none;border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        {{ copyLinkLabel }}
+      </button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ confirmOpenFlag }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;background:rgba(3,7,18,.4);backdrop-filter:blur(4px);">
+      <div style="width:360px;background:white;border-radius:16px;box-shadow:var(--shadow-lg);padding:20px;display:flex;flex-direction:column;gap:8px;">
+        <span style="font-size:16px;font-weight:600;color:var(--gray-950);">Delete "{{ confirmLabel }}"?</span>
+        <span style="font-size:13px;color:var(--gray-500);line-height:1.5;">This permanently deletes the view and its saved filters, columns, sort and grouping{{ confirmShareNote }}. This cannot be undone.</span>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+          <button onClick="{{ confirmCancel }}" style="height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--gray-200);background:white;color:var(--gray-700);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;">Cancel</button>
+          <button onClick="{{ confirmDelete }}" style="height:36px;padding:0 14px;border-radius:8px;border:none;background:var(--red-600);color:white;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;">Delete view</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ menuOpenFlag }}" hint-placeholder-val="{{ false }}">
+    <div data-pab-menu="1" style="{{ menuStyle }}">
+      <sc-if value="{{ renaming }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:6px;padding:4px;">
+          <input value="{{ renameVal }}" onChange="{{ setRenameEvt }}" style="height:32px;flex:1;min-width:0;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
+          <button onClick="{{ saveRename }}" style="height:32px;padding:0 10px;border-radius:8px;border:none;background:var(--violet-600);color:white;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;">Save</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notRenaming }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ menuItems }}" as="mi" hint-placeholder-count="5">
+          <sc-if value="{{ mi.isDivider }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--gray-100);margin:4px 0;"></div></sc-if>
+          <sc-if value="{{ mi.isItem }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ mi.onClick }}" disabled="{{ mi.disabled }}" title="{{ mi.title }}" style="{{ mi.style }}">{{ mi.label }}</button>
+          </sc-if>
+        </sc-for>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;700px&quot;,&quot;height&quot;:&quot;48px&quot;},&quot;views&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id:string,label:string,badge?:number,active?:boolean,system?:boolean,locked?:boolean,shared?:boolean,sharedWith?:string[],dirty?:boolean}[]&quot;},&quot;availableViews&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id:string,label:string,sub?:string}[]&quot;},&quot;people&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;onSelectView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onCreateView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(name:string)=&gt;void&quot;},&quot;onAddExistingView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onSaveView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onDiscardView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onRenameView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,label:string})=&gt;void&quot;},&quot;onDuplicateView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onSetViewPublic&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,public:boolean})=&gt;void&quot;},&quot;onShareWithPerson&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,person:string})=&gt;void&quot;},&quot;onCopyShareLink&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onUnfavouriteView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onDeleteView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;}}">
+class Component extends DCLogic {
+  state = { menuFor: null, menuX: 0, menuY: 0, renaming: false, renameVal: "", addOpen: false, addX: 0, addY: 0, newName: "", shareFor: null, shareX: 0, shareY: 0, copied: false, confirmFor: null, moreOpen: false, moreX: 0, moreY: 0 };
+  componentDidMount() {
+    this._onDown = (e) => {
+      if (e.target && e.target.closest && e.target.closest("[data-pab-menu]")) return;
+      if (this.state.menuFor || this.state.addOpen || this.state.shareFor || this.state.moreOpen) this.setState({ menuFor: null, renaming: false, addOpen: false, shareFor: null, copied: false, moreOpen: false });
+    };
+    document.addEventListener("mousedown", this._onDown);
+  }
+  componentWillUnmount() { document.removeEventListener("mousedown", this._onDown); }
+  renderVals() {
+    const s = this.state;
+    const p = this.props;
+    const views = p.views || [];
+    const cur = views.find((v) => v.id === s.menuFor) || null;
+    const noop = () => {};
+    const call = (fn, arg) => { (fn || noop)(arg); this.setState({ menuFor: null, renaming: false }); };
+    const miStyle = (disabled, danger) => "width:100%;text-align:left;background:none;border:none;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + (danger ? "var(--red-600)" : "var(--gray-700)") + ";cursor:" + (disabled ? "default" : "pointer") + ";opacity:" + (disabled ? ".4" : "1") + ";";
+    const mi = (label, onClick, disabled, danger, title) => ({ isItem: true, isDivider: false, label, onClick: disabled ? noop : onClick, disabled: !!disabled, title: title || "", style: miStyle(disabled, danger) });
+    const divider = { isItem: false, isDivider: true, label: "", onClick: noop, disabled: true, title: "", style: "" };
+    const winW = typeof window !== "undefined" ? window.innerWidth : 1200;
+    const avail = p.availableViews || [];
+    const MAX_TABS = 4;
+    let shown = views.slice(0, MAX_TABS);
+    let hidden = views.slice(MAX_TABS);
+    const activeHidden = hidden.find((v) => v.active);
+    if (activeHidden) {
+      hidden = hidden.filter((v) => v.id !== activeHidden.id);
+      hidden = shown.slice(MAX_TABS - 1).concat(hidden);
+      shown = shown.slice(0, MAX_TABS - 1).concat([activeHidden]);
+    }
+    return {
+      hasOverflow: hidden.length > 0,
+      overflowCount: hidden.length,
+      overflowOpenFlag: s.moreOpen,
+      overflowBtnStyle: "height:32px;width:28px;display:flex;align-items:center;justify-content:center;background:" + (s.moreOpen ? "var(--gray-100)" : "none") + ";border:none;border-radius:8px;color:var(--gray-500);cursor:pointer;padding:0;",
+      toggleMore: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        this.setState({ moreOpen: !s.moreOpen, moreX: Math.round(r.left), moreY: Math.round(r.bottom + 6), addOpen: false, menuFor: null, shareFor: null });
+      },
+      overflowMenuStyle: "position:fixed;left:" + Math.min(s.moreX || 0, winW - 250) + "px;top:" + (s.moreY || 0) + "px;z-index:9700;width:230px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 4px;display:flex;flex-direction:column;",
+      overflowItems: hidden.map((v) => ({
+        label: v.label,
+        shared: !!v.shared,
+        dirty: !!v.dirty,
+        onClick: () => { (p.onSelectView || noop)(v.id); this.setState({ moreOpen: false }); },
+        style: "display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer;",
+      })),
+      viewItems: shown.map((v) => {
+        const active = !!v.active;
+        return {
+          label: v.label,
+          hasBadge: v.badge != null,
+          badge: v.badge,
+          shared: !!v.shared,
+          dirty: !!v.dirty,
+          title: v.dirty ? "Modified — unsaved changes" : v.system ? "System view" : "",
+          bg: active ? "var(--violet-50)" : "transparent",
+          onClick: () => (p.onSelectView || noop)(v.id),
+          style: "height:32px;padding:0 " + (v.locked ? "12px" : "4px") + " 0 12px;border:none;border-radius:" + (v.locked ? "8px" : "8px 0 0 8px") + ";background:transparent;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;color:" + (active ? "var(--violet-600)" : "var(--gray-600)") + ";",
+          badgeStyle: "background:" + (active ? "var(--violet-600)" : "var(--gray-200)") + ";color:" + (active ? "white" : "var(--gray-700)") + ";border-radius:999px;font-size:11px;font-weight:600;padding:1px 6px;",
+          hasMenu: !v.locked,
+          chevStyle: "height:32px;width:20px;border:none;border-radius:0 8px 8px 0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:" + (active ? "var(--violet-400)" : "var(--gray-400)") + ";padding:0;",
+          onMenuBtn: (e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            this.setState({ menuFor: s.menuFor === v.id ? null : v.id, menuX: Math.round(Math.max(8, r.right - 210)), menuY: Math.round(r.bottom + 6), renaming: false, addOpen: false, shareFor: null });
+          },
+          onMenu: (e) => {
+            e.preventDefault();
+            const r = e.currentTarget.getBoundingClientRect();
+            this.setState({ menuFor: s.menuFor === v.id ? null : v.id, menuX: Math.round(r.left), menuY: Math.round(r.bottom + 6), renaming: false, addOpen: false, shareFor: null });
+          },
+        };
+      }),
+      toggleAdd: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        this.setState({ addOpen: !s.addOpen, addX: Math.round(r.left), addY: Math.round(r.bottom + 6), menuFor: null, renaming: false, newName: "" });
+      },
+      addOpenFlag: s.addOpen,
+      addMenuStyle: "position:fixed;left:" + Math.min(s.addX, winW - 280) + "px;top:" + s.addY + "px;z-index:9700;width:260px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;",
+      newName: s.newName,
+      setNewNameEvt: (e) => this.setState({ newName: e.target.value }),
+      createDisabled: !s.newName.trim(),
+      createBtnStyle: "height:32px;padding:0 10px;border-radius:8px;border:none;background:var(--violet-600);color:white;font-family:inherit;font-size:12px;font-weight:600;cursor:" + (s.newName.trim() ? "pointer" : "default") + ";opacity:" + (s.newName.trim() ? "1" : ".45") + ";",
+      createView: () => {
+        const name = s.newName.trim();
+        if (!name) return;
+        (p.onCreateView || noop)(name);
+        this.setState({ addOpen: false, newName: "" });
+      },
+      hasAvailable: avail.length > 0,
+      availableItems: avail.map((a) => ({ label: a.label, hasSub: !!a.sub, sub: a.sub || "", onClick: () => { (p.onAddExistingView || noop)(a.id); this.setState({ addOpen: false }); }, style: miStyle(false) })),
+      shareOpenFlag: !!s.shareFor,
+      shareStyle: "position:fixed;left:" + Math.min(s.shareX, winW - 300) + "px;top:" + s.shareY + "px;z-index:9700;width:280px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 4px;display:flex;flex-direction:column;",
+      shareLabel: (views.find((v) => v.id === s.shareFor) || {}).label || "",
+      sharePrivate: () => (p.onSetViewPublic || noop)({ id: s.shareFor, public: false }),
+      sharePublic: () => (p.onSetViewPublic || noop)({ id: s.shareFor, public: true }),
+      sharePrivateStyle: "display:flex;align-items:center;gap:10px;background:" + (!(views.find((v) => v.id === s.shareFor) || {}).shared ? "var(--violet-50)" : "none") + ";border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;width:100%;",
+      sharePublicStyle: "display:flex;align-items:center;gap:10px;background:" + ((views.find((v) => v.id === s.shareFor) || {}).shared ? "var(--violet-50)" : "none") + ";border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;width:100%;",
+      sharePrivateDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + (!(views.find((v) => v.id === s.shareFor) || {}).shared ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
+      sharePublicDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + ((views.find((v) => v.id === s.shareFor) || {}).shared ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
+      sharePeople: (p.people || []).map((name) => {
+        const vw2 = views.find((v) => v.id === s.shareFor) || {};
+        const on = (vw2.sharedWith || []).indexOf(name) > -1;
+        return {
+          name, on,
+          initials: name.trim().split(/\s+/).slice(0, 2).map((x) => x[0]).join("").toUpperCase(),
+          onClick: () => (p.onShareWithPerson || noop)({ id: s.shareFor, person: name }),
+          style: "display:flex;align-items:center;gap:10px;background:none;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;width:100%;",
+          avStyle: "width:26px;height:26px;flex:none;border-radius:50%;background:" + (on ? "var(--violet-600)" : "var(--gray-200)") + ";color:" + (on ? "white" : "var(--gray-700)") + ";display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;",
+        };
+      }),
+      confirmOpenFlag: !!s.confirmFor,
+      confirmLabel: (views.find((v) => v.id === s.confirmFor) || {}).label || "",
+      confirmShareNote: (() => {
+        const v3 = views.find((v) => v.id === s.confirmFor) || {};
+        return v3.shared || (v3.sharedWith || []).length ? ", and removes it for everyone it is shared with" : "";
+      })(),
+      confirmCancel: () => this.setState({ confirmFor: null }),
+      confirmDelete: () => { const id = s.confirmFor; this.setState({ confirmFor: null }); (p.onDeleteView || noop)(id); },
+      copyLinkLabel: s.copied ? "Link copied" : "Copy share link",
+      copyShareLink: () => {
+        (p.onCopyShareLink || noop)(s.shareFor);
+        this.setState({ copied: true });
+        clearTimeout(this._ct);
+        this._ct = setTimeout(() => this.setState({ copied: false }), 1600);
+      },
+      menuOpenFlag: !!cur,
+      menuStyle: "position:fixed;left:" + Math.min(s.menuX, winW - 230) + "px;top:" + s.menuY + "px;z-index:9700;width:210px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;",
+      renaming: s.renaming,
+      notRenaming: !s.renaming,
+      renameVal: s.renameVal,
+      setRenameEvt: (e) => this.setState({ renameVal: e.target.value }),
+      saveRename: () => { if (cur) (p.onRenameView || noop)({ id: cur.id, label: s.renameVal }); this.setState({ menuFor: null, renaming: false }); },
+      menuItems: cur ? (cur.dirty && cur.active ? [
+        mi("Save changes to this view", () => call(p.onSaveView, cur.id), !!cur.system, false, cur.system ? "System view — create a new view instead" : ""),
+        mi("Discard changes", () => call(p.onDiscardView, cur.id)),
+        divider,
+      ] : []).concat([
+        mi("Rename", () => this.setState({ renaming: true, renameVal: cur.label }), !!cur.system, false, cur.system ? "System view" : ""),
+        mi("Duplicate", () => call(p.onDuplicateView, cur.id)),
+        mi("Share\u2026", () => this.setState({ menuFor: null, shareFor: cur.id, shareX: s.menuX, shareY: s.menuY, copied: false }), !!cur.system, false, cur.system ? "System view" : ""),
+        mi("Unfavourite", () => call(p.onUnfavouriteView, cur.id), !!cur.locked, false, cur.locked ? "All is the fallback view — it can't be removed" : ""),
+        mi("Delete", () => this.setState({ menuFor: null, confirmFor: cur.id }), !!cur.system, true, cur.system ? "System view" : ""),
+      ]) : [],
+    };
+  }
+}
+</script>
+</body>
+</html>

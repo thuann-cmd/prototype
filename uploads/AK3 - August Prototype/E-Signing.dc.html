@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+a{color:var(--violet-600);text-decoration:none} a:hover{color:var(--purple-500);text-decoration:underline}
+body{margin:0}
+</style>
+</helmet>
+<div style="height:100vh;width:100%;display:flex;flex-direction:column;background:var(--gradient-brand);box-sizing:border-box;overflow:hidden;font-family:var(--font-sans);">
+  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.TopBar" variant="transparent" user-name="Sam Lee" integrations="{{ topIntegrations }}" on-logo-click="{{ goHub }}" hint-size="100%,64px"></x-import>
+  <div style="flex:1;display:flex;min-height:0;padding:0 8px 8px 8px;box-sizing:border-box;">
+    <div style="position:relative;display:flex;align-items:flex-start;">
+      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.SideNav" collapsed="{{ navCollapsed }}" groups="{{ navGroups }}" active-item="E-signing" dropdown="{{ true }}" on-select="{{ navTo }}" hint-size="280px,100%"></x-import>
+      <button onClick="{{ toggleNav }}" title="{{ navToggleTitle }}" style="position:absolute;bottom:16px;left:16px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;font-size:15px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;" style-hover="background:rgba(255,255,255,.22);">{{ navToggleGlyph }}</button>
+    </div>
+    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.AppContent" hint-size="100%,100%" style="min-width:0;">
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div style="width:40px;height:40px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;flex:none;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="SignatureSign" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="font-size:20px;font-weight:600;color:var(--gray-950);">E-signing</div>
+            <div style="font-size:13px;color:var(--gray-500);">Monitor all of your e-signing envelopes across the practice.</div>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ goPortal }}" hint-size="auto,32px">Settings</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ startFlow }}" hint-size="auto,32px">New signing</x-import>
+          </div>
+        </div>
+
+        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Tabs" items="{{ tabs }}" value="{{ tab }}" on-change="{{ setTab }}" hint-size="100%,40px"></x-import>
+
+        <sc-if value="{{ tabEnvelopes }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+              <sc-for list="{{ summaryTiles }}" as="t" hint-placeholder-count="4">
+                <div onClick="{{ t.select }}" style="border:1px solid {{ t.border }};background:{{ t.bg }};border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;box-sizing:border-box;" style-hover="border-color:var(--violet-300);">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="width:8px;height:8px;border-radius:50%;background:{{ t.dot }};flex:none;"></span>
+                    <span style="font-size:12px;font-weight:600;color:var(--gray-600);letter-spacing:.02em;">{{ t.label }}</span>
+                  </div>
+                  <div style="display:flex;align-items:flex-end;gap:8px;">
+                    <span style="font-size:28px;font-weight:700;color:var(--gray-950);line-height:1;">{{ t.count }}</span>
+                    <span style="font-size:12px;color:var(--gray-500);padding-bottom:2px;">{{ t.hint }}</span>
+                  </div>
+                  <div style="height:4px;border-radius:4px;background:var(--gray-100);overflow:hidden;">
+                    <div style="height:100%;width:{{ t.pct }};background:{{ t.dot }};"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1 1 260px;max-width:360px;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.SearchField" placeholder="Search envelopes, clients or senders" value="{{ query }}" on-change="{{ setQuery }}" hint-size="100%,40px"></x-import>
+              </div>
+              <sc-if value="{{ filterActive }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Tag" tone="brand" size="sm" hint-size="auto,20px">{{ filterLabel }}</x-import>
+                  <button onClick="{{ clearFilter }}" style="background:none;border:none;color:var(--gray-500);font-size:12px;cursor:pointer;padding:2px 4px;text-decoration:underline;">Clear</button>
+                </div>
+              </sc-if>
+              <div style="margin-left:auto;font-size:13px;color:var(--gray-500);">{{ resultCount }}</div>
+            </div>
+
+            <div style="border:1px solid var(--gray-200);border-radius:12px;background:white;min-width:0;max-height:560px;overflow:auto;">
+              <div style="min-width:940px;">
+                <div style="position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(240px,2.4fr) minmax(150px,1.3fr) 124px 116px 104px 104px;gap:12px;padding:10px 16px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--gray-500);text-transform:uppercase;">
+                  <div>Name</div><div>Client</div><div>Status</div><div>Sender</div><div>Created</div><div>Updated</div>
+                </div>
+                <div>
+                  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                    <div onClick="{{ r.open }}" style="display:grid;grid-template-columns:minmax(240px,2.4fr) minmax(150px,1.3fr) 124px 116px 104px 104px;gap:12px;padding:12px 16px;border-bottom:1px solid var(--gray-100);align-items:start;cursor:pointer;background:white;" style-hover="background:var(--gray-50);">
+                      <div style="display:flex;gap:10px;min-width:0;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="FilePdfDocument" size="{{ 18 }}" style="color:var(--gray-400);flex:none;margin-top:1px;" hint-size="18px,18px"></x-import>
+                        <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+                          <div style="font-size:14px;font-weight:500;color:var(--gray-950);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ r.title }}</div>
+                          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                            <sc-for list="{{ r.parties }}" as="p" hint-placeholder-count="2">
+                              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gray-600);background:var(--gray-50);border:1px solid var(--gray-200);border-radius:999px;padding:2px 8px 2px 6px;">
+                                <span style="width:7px;height:7px;border-radius:50%;background:{{ p.dot }};flex:none;"></span>{{ p.name }}
+                              </span>
+                            </sc-for>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="font-size:13px;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;">{{ r.client }}</div>
+                      <div><x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="{{ r.color }}" type="soft" hint-size="auto,24px">{{ r.status }}</x-import></div>
+                      <div style="font-size:13px;color:var(--gray-700);overflow:hidden;text-overflow:ellipsis;">{{ r.sender }}</div>
+                      <div style="font-size:12px;color:var(--gray-500);">{{ r.created }}</div>
+                      <div style="font-size:12px;color:var(--gray-500);">{{ r.updated }}</div>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:40px 16px;text-align:center;font-size:14px;color:var(--gray-500);">No envelopes match this view.</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ tabPortal }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;max-width:1000px;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Card" title="Connected provider" hint-size="100%,200px">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.IntegrationLogo" name="annature" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+                  <div style="display:flex;flex-direction:column;gap:1px;">
+                    <div style="font-size:14px;font-weight:600;color:var(--gray-950);">Annature</div>
+                    <div style="font-size:12px;color:var(--gray-500);">Default provider for the practice</div>
+                  </div>
+                  <div style="margin-left:auto;"><x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="green" type="soft" hint-size="auto,24px">Connected</x-import></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.IntegrationLogo" name="fusesign" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+                  <div style="display:flex;flex-direction:column;gap:1px;">
+                    <div style="font-size:14px;font-weight:600;color:var(--gray-950);">FuseSign</div>
+                    <div style="font-size:12px;color:var(--gray-500);">Available — selectable per envelope</div>
+                  </div>
+                  <div style="margin-left:auto;"><x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="green" type="soft" hint-size="auto,24px">Connected</x-import></div>
+                </div>
+                <div style="border-top:1px solid var(--gray-100);padding-top:12px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="primary" size="md" on-click="{{ addProvider }}" hint-size="auto,32px">Add new provider</x-import>
+                </div>
+              </div>
+            </x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Card" title="Filing &amp; reminders" hint-size="100%,200px">
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--gray-700);line-height:1.55;">
+                <div>Signed copies file to <b>Documents / {client} / {year} / Signed</b>, with the signing certificate attached.</div>
+                <div>Reminders go out at day 3 and day 7; envelopes expire after 30 days.</div>
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ mockAction }}" hint-size="auto,32px">Edit defaults</x-import>
+              </div>
+            </x-import>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ flowOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:1060px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--gray-200);">
+              <div style="width:32px;height:32px;border-radius:8px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;flex:none;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="SignatureSign" size="{{ 18 }}" hint-size="18px,18px"></x-import>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:1px;">
+                <div style="font-size:16px;font-weight:600;color:var(--gray-950);">E-signing</div>
+                <div style="font-size:12px;color:var(--gray-500);">{{ flowSubtitle }}</div>
+              </div>
+              <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+                <span style="font-size:12px;color:var(--gray-500);">{{ stepLabel }}</span>
+                <button onClick="{{ closeFlow }}" title="Close" style="background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:20px;line-height:1;padding:4px;">&#215;</button>
+              </div>
+            </div>
+
+            <div style="flex:1;min-height:0;overflow:auto;">
+
+              <sc-if value="{{ fStep0 }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;">
+                  <div style="display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--gray-100);flex-wrap:wrap;">
+                    <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="3">
+                      <button onClick="{{ c.go }}" style="background:none;border:none;padding:2px 0;font-size:13px;font-weight:{{ c.weight }};color:{{ c.color }};cursor:pointer;font-family:inherit;">{{ c.label }}</button>
+                      <span style="font-size:13px;color:var(--gray-300);">/</span>
+                    </sc-for>
+                    <div style="margin-left:auto;font-size:12px;color:var(--gray-500);">{{ pickedCount }}</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 150px 150px 90px;gap:12px;padding:8px 20px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--gray-500);text-transform:uppercase;">
+                    <div>Name</div><div>Modified by</div><div>Modified</div><div>Size</div>
+                  </div>
+                  <div>
+                    <sc-for list="{{ dmsRows }}" as="f" hint-placeholder-count="8">
+                      <div onClick="{{ f.click }}" style="display:grid;grid-template-columns:1fr 150px 150px 90px;gap:12px;padding:10px 20px;border-bottom:1px solid var(--gray-100);align-items:center;cursor:pointer;background:{{ f.bg }};" style-hover="background:var(--gray-50);">
+                        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                          <sc-if value="{{ f.isFile }}" hint-placeholder-val="{{ true }}">
+                            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.CheckboxV2" checked="{{ f.picked }}" hint-size="20px,20px"></x-import>
+                          </sc-if>
+                          <sc-if value="{{ f.isFolder }}" hint-placeholder-val="{{ false }}">
+                            <span style="width:20px;flex:none;"></span>
+                          </sc-if>
+                          <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="{{ f.icon }}" size="{{ 18 }}" style="color:{{ f.iconColor }};flex:none;" hint-size="18px,18px"></x-import>
+                          <span style="font-size:13px;font-weight:{{ f.weight }};color:var(--gray-950);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ f.name }}</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--gray-600);">{{ f.by }}</div>
+                        <div style="font-size:12px;color:var(--gray-500);">{{ f.modified }}</div>
+                        <div style="font-size:12px;color:var(--gray-500);">{{ f.size }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fStep1 }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);">
+                  <div style="padding:20px;display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--gray-200);">
+                    <div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;">
+                      <div style="font-size:13px;font-weight:500;color:var(--gray-700);">E-signing provider</div>
+                      <select value="{{ provider }}" onChange="{{ setProvider }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;background:white;color:var(--gray-950);">
+                        <option>Annature</option><option>FuseSign</option>
+                      </select>
+                      <div style="font-size:13px;font-weight:500;color:var(--gray-700);">Client entity</div>
+                      <select value="{{ entity }}" onChange="{{ setEntity }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;background:white;color:var(--gray-950);">
+                        <option>AccountKit Pty Ltd</option><option>Blackwood Family Trust</option><option>Kingfisher Super Fund</option>
+                      </select>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Selected documents</div>
+                      <sc-for list="{{ selectedDocs }}" as="d" hint-placeholder-count="2">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="FilePdfDocument" size="{{ 16 }}" style="color:var(--red-500, #ef4444);flex:none;" hint-size="16px,16px"></x-import>
+                          <span style="font-size:13px;color:var(--gray-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ d.name }}</span>
+                          <button onClick="{{ d.remove }}" style="margin-left:auto;background:none;border:none;color:var(--gray-400);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;">&#215;</button>
+                        </div>
+                      </sc-for>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Recipients</div>
+                      <div style="position:relative;">
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--gray-200);border-radius:8px;padding:6px 8px;min-height:40px;box-sizing:border-box;background:white;">
+                          <sc-for list="{{ chosenRecipients }}" as="c" hint-placeholder-count="2">
+                            <span style="display:inline-flex;align-items:center;gap:6px;background:var(--violet-50);border:1px solid var(--violet-200);border-radius:999px;padding:3px 6px 3px 8px;font-size:12px;color:var(--gray-900);">
+                              {{ c.name }}
+                              <span style="color:var(--gray-500);">{{ c.email }}</span>
+                              <button onClick="{{ c.remove }}" title="Remove" style="background:none;border:none;color:var(--gray-500);font-size:14px;line-height:1;cursor:pointer;padding:0 2px;">&#215;</button>
+                            </span>
+                          </sc-for>
+                          <input value="{{ recipQuery }}" onChange="{{ setRecipQuery }}" onKeyDown="{{ recipKeyDown }}" placeholder="{{ recipPlaceholder }}" style="flex:1 1 160px;min-width:120px;border:none;outline:none;font-family:inherit;font-size:13px;color:var(--gray-950);padding:4px 2px;background:transparent;">
+                        </div>
+                        <sc-if value="{{ suggestOpen }}" hint-placeholder-val="{{ false }}">
+                          <div style="position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:white;border:1px solid var(--gray-200);border-radius:10px;box-shadow:var(--shadow-lg);max-height:220px;overflow:auto;">
+                            <sc-for list="{{ suggestions }}" as="sg" hint-placeholder-count="3">
+                              <div onClick="{{ sg.pick }}" style="display:grid;grid-template-columns:minmax(110px,1fr) 100px minmax(0,1.3fr);gap:10px;align-items:center;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--gray-100);" style-hover="background:var(--violet-50);">
+                                <span style="font-size:13px;color:var(--gray-950);">{{ sg.name }}</span>
+                                <span style="font-size:12px;color:var(--gray-500);">{{ sg.phone }}</span>
+                                <span style="font-size:12px;color:var(--gray-500);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ sg.email }}</span>
+                              </div>
+                            </sc-for>
+                            <sc-if value="{{ canAddTyped }}" hint-placeholder-val="{{ false }}">
+                              <div onClick="{{ addTyped }}" style="padding:9px 12px;cursor:pointer;font-size:13px;color:var(--violet-600);" style-hover="background:var(--violet-50);">Add "{{ recipQuery }}" as a new recipient</div>
+                            </sc-if>
+                            <sc-if value="{{ noSuggestions }}" hint-placeholder-val="{{ false }}">
+                              <div style="padding:12px;font-size:13px;color:var(--gray-500);">No matching contacts — type a full email address to add one.</div>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Edit email</div>
+                        <div style="margin-left:auto;">
+                          <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="sm" on-click="{{ openTemplates }}" hint-size="auto,28px">Use a template</x-import>
+                        </div>
+                      </div>
+                      <div style="font-size:12px;color:var(--gray-500);">{{ templateHint }}</div>
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.TextInput" label="Subject" value="{{ subject }}" on-change="{{ setSubject }}" hint-size="100%,68px"></x-import>
+                      <textarea value="{{ message }}" onChange="{{ setMessage }}" placeholder="Enter email message" rows="5" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;color:var(--gray-950);resize:vertical;"></textarea>
+                    </div>
+                  </div>
+
+                  <div style="padding:20px;display:flex;flex-direction:column;gap:20px;background:var(--gray-50);">
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--violet-600);padding-bottom:6px;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="BellNotificationActivityAlert" size="{{ 16 }}" style="color:var(--violet-600);" hint-size="16px,16px"></x-import>
+                        <span style="font-size:14px;font-weight:600;color:var(--gray-950);">Notify users</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--gray-500);">Select how your team is notified when a signing completes.</div>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.CheckboxV2" checked="{{ notifyInApp }}" on-change="{{ toggleInApp }}" hint-size="20px,20px"></x-import>
+                        <span style="font-size:13px;color:var(--gray-800);">In-app</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.CheckboxV2" checked="{{ notifyEmail }}" on-change="{{ toggleEmail }}" hint-size="20px,20px"></x-import>
+                        <span style="font-size:13px;color:var(--gray-800);">Email</span>
+                      </div>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--violet-600);padding-bottom:6px;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="UserGroupTeamClubMemberFriendsCommunity" size="{{ 16 }}" style="color:var(--violet-600);" hint-size="16px,16px"></x-import>
+                        <span style="font-size:14px;font-weight:600;color:var(--gray-950);">Selected client</span>
+                      </div>
+                      <div style="display:grid;grid-template-columns:76px 1fr;gap:8px 12px;font-size:13px;">
+                        <div style="color:var(--gray-500);">Client</div><div style="color:var(--gray-950);">{{ entity }}</div>
+                        <div style="color:var(--gray-500);">Partner</div><div style="color:var(--gray-950);">Paula Murray</div>
+                        <div style="color:var(--gray-500);">Manager</div><div style="color:var(--gray-950);">Paul Murray</div>
+                      </div>
+                      <div style="font-size:13px;color:var(--gray-500);">Client notes</div>
+                      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--gray-700);line-height:1.5;">
+                        <li>All ATO notices for this group go direct to Paul — paul.m@murraybs.com.au</li>
+                        <li>Orchestra manages ASIC authority for shareholdings and annual reviews.</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fStep2 }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+                  <div style="font-size:14px;font-weight:600;color:var(--gray-950);">Place signing fields</div>
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start;">
+                    <div style="border:1px solid var(--gray-200);border-radius:12px;background:var(--gray-50);padding:20px;display:flex;flex-direction:column;gap:12px;">
+                      <div style="font-size:12px;color:var(--gray-500);">{{ previewDocName }} — page 4 of 4</div>
+                      <div style="background:white;border:1px solid var(--gray-200);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px;">
+                        <div style="height:8px;border-radius:4px;background:var(--gray-100);width:60%;"></div>
+                        <div style="height:8px;border-radius:4px;background:var(--gray-100);width:90%;"></div>
+                        <div style="height:8px;border-radius:4px;background:var(--gray-100);width:75%;"></div>
+                        <div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:16px;">
+                          <sc-for list="{{ fieldChips }}" as="fc" hint-placeholder-count="2">
+                            <div style="border:1.5px dashed var(--violet-400, #a78bfa);background:var(--violet-50);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;min-width:160px;">
+                              <span style="font-size:11px;font-weight:700;color:var(--violet-600);letter-spacing:.04em;text-transform:uppercase;">Signature</span>
+                              <span style="font-size:13px;color:var(--gray-800);">{{ fc.name }}</span>
+                              <span style="font-size:11px;color:var(--gray-500);">Date signed auto-filled</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Alert" tone="brand" title="Auto-placed" hint-size="100%,80px">Each signer gets a signature and date block on the last page of every document. Drag to reposition.</x-import>
+                      <div style="border:1px solid var(--gray-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+                        <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Envelope</div>
+                        <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px;">
+                          <div style="color:var(--gray-500);">Provider</div><div style="color:var(--gray-950);">{{ provider }}</div>
+                          <div style="color:var(--gray-500);">Docs</div><div style="color:var(--gray-950);">{{ docCount }}</div>
+                          <div style="color:var(--gray-500);">Signers</div><div style="color:var(--gray-950);">{{ signerCount }}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fStep3 }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+                  <div style="font-size:14px;font-weight:600;color:var(--gray-950);">Review &amp; send</div>
+                  <div style="display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:13px;border:1px solid var(--gray-200);border-radius:12px;padding:16px;">
+                    <div style="color:var(--gray-500);">Provider</div><div style="color:var(--gray-950);">{{ provider }}</div>
+                    <div style="color:var(--gray-500);">Client entity</div><div style="color:var(--gray-950);">{{ entity }}</div>
+                    <div style="color:var(--gray-500);">Documents</div><div style="color:var(--gray-950);">{{ reviewDocs }}</div>
+                    <div style="color:var(--gray-500);">Recipients</div><div style="color:var(--gray-950);">{{ reviewRecipients }}</div>
+                    <div style="color:var(--gray-500);">Email subject</div><div style="color:var(--gray-950);">{{ subject }}</div>
+                    <div style="color:var(--gray-500);">Notifications</div><div style="color:var(--gray-950);">{{ notifySummary }}</div>
+                    <div style="color:var(--gray-500);">On completion</div><div style="color:var(--gray-950);">Signed copies + certificate file to Documents / {{ entity }} / 2026 / Signed</div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fStep4 }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:32px 20px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;">
+                  <div style="width:56px;height:56px;border-radius:50%;background:var(--green-50);display:flex;align-items:center;justify-content:center;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="PageCheckSignedDocument" size="{{ 28 }}" style="color:var(--green-600, #16a34a);" hint-size="28px,28px"></x-import>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:18px;font-weight:600;color:var(--gray-950);">Sent for signing</div>
+                    <div style="font-size:13px;color:var(--gray-600);max-width:460px;text-wrap:pretty;">{{ sentSummary }} The envelope is now <b>In progress</b>. Reminders go at day 3 and day 7; signed copies file back to the DMS automatically.</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:460px;">
+                    <sc-for list="{{ sentTimeline }}" as="tl" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--gray-200);border-radius:10px;padding:10px 12px;text-align:left;">
+                        <span style="width:8px;height:8px;border-radius:50%;background:{{ tl.dot }};flex:none;"></span>
+                        <span style="font-size:13px;color:var(--gray-800);">{{ tl.label }}</span>
+                        <span style="margin-left:auto;font-size:12px;color:var(--gray-500);">{{ tl.when }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ simulateSign }}" hint-size="auto,32px">Simulate client signing</x-import>
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ simulateDecline }}" hint-size="auto,32px">Simulate decline</x-import>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--gray-200);background:white;">
+              <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ fBack }}" hint-size="auto,32px">Back</x-import>
+              </sc-if>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeFlow }}" hint-size="auto,32px">{{ closeLabel }}</x-import>
+                <sc-if value="{{ showPrimary }}" hint-placeholder-val="{{ true }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" disabled="{{ primaryDisabled }}" on-click="{{ fNext }}" hint-size="auto,32px">{{ primaryLabel }}</x-import>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9200;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:900px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--gray-200);">
+              <div style="width:32px;height:32px;border-radius:8px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;flex:none;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="SignatureSign" size="{{ 18 }}" hint-size="18px,18px"></x-import>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+                <div style="font-size:16px;font-weight:600;color:var(--gray-950);text-wrap:pretty;">{{ dTitle }}</div>
+                <div style="font-size:12px;color:var(--gray-500);">{{ dMeta }}</div>
+              </div>
+              <div style="margin-left:auto;display:flex;align-items:center;gap:10px;flex:none;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="{{ dColor }}" type="soft" hint-size="auto,24px">{{ dStatus }}</x-import>
+                <button onClick="{{ closeDetail }}" title="Close" style="background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:20px;line-height:1;padding:4px;">&#215;</button>
+              </div>
+            </div>
+
+            <div style="flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);">
+              <div style="padding:20px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--gray-200);">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Documents</div>
+                  <sc-for list="{{ dDocs }}" as="doc" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--gray-200);border-radius:10px;padding:10px 12px;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Icon" name="FilePdfDocument" size="{{ 18 }}" style="color:var(--red-500, #ef4444);flex:none;" hint-size="18px,18px"></x-import>
+                      <span style="font-size:13px;color:var(--gray-900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ doc.name }}</span>
+                      <button onClick="{{ doc.open }}" style="margin-left:auto;flex:none;white-space:nowrap;background:none;border:none;font:inherit;font-size:12px;color:var(--violet-600);cursor:pointer;padding:2px 4px;">{{ doc.action }}</button>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Recipients</div>
+                  <sc-for list="{{ dParties }}" as="p" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--gray-200);border-radius:10px;padding:10px 12px;">
+                      <span style="width:8px;height:8px;border-radius:50%;background:{{ p.dot }};flex:none;"></span>
+                      <div style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+                        <span style="font-size:13px;color:var(--gray-950);">{{ p.name }}</span>
+                        <span style="font-size:11px;color:var(--gray-500);">{{ p.email }}</span>
+                      </div>
+                      <span style="margin-left:auto;font-size:12px;color:{{ p.color }};flex:none;">{{ p.state }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Activity</div>
+                  <div style="display:flex;flex-direction:column;">
+                    <sc-for list="{{ dEvents }}" as="ev" hint-placeholder-count="3">
+                      <div style="display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start;padding:0 0 14px 0;">
+                        <span style="width:8px;height:8px;border-radius:50%;background:{{ ev.dot }};margin-top:5px;"></span>
+                        <div style="display:flex;flex-direction:column;gap:2px;">
+                          <span style="font-size:13px;color:var(--gray-900);">{{ ev.label }}</span>
+                          <span style="font-size:11px;color:var(--gray-500);">{{ ev.by }}</span>
+                        </div>
+                        <span style="font-size:11px;color:var(--gray-500);white-space:nowrap;">{{ ev.when }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+
+              <div style="padding:20px;display:flex;flex-direction:column;gap:20px;background:var(--gray-50);">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Envelope</div>
+                  <div style="display:grid;grid-template-columns:84px 1fr;gap:8px 12px;font-size:13px;">
+                    <div style="color:var(--gray-500);">Client</div><div style="color:var(--gray-950);">{{ dClient }}</div>
+                    <div style="color:var(--gray-500);">Provider</div><div style="color:var(--gray-950);">{{ dProvider }}</div>
+                    <div style="color:var(--gray-500);">Sender</div><div style="color:var(--gray-950);">{{ dSender }}</div>
+                    <div style="color:var(--gray-500);">Created</div><div style="color:var(--gray-950);">{{ dCreated }}</div>
+                    <div style="color:var(--gray-500);">Updated</div><div style="color:var(--gray-950);">{{ dUpdated }}</div>
+                    <div style="color:var(--gray-500);">Progress</div><div style="color:var(--gray-950);">{{ dProgress }}</div>
+                  </div>
+                </div>
+
+                <sc-if value="{{ dFiled }}" hint-placeholder-val="{{ false }}">
+                  <div style="border:1px solid var(--green-200);background:var(--green-50);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+                    <span style="font-size:13px;font-weight:600;color:var(--gray-950);">Filed to the DMS</span>
+                    <span style="font-size:12px;color:var(--gray-600);">{{ dFilePath }}</span>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">Actions</div>
+                  <sc-if value="{{ dInProgress }}" hint-placeholder-val="{{ true }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ dRemind }}" hint-size="auto,32px">Send reminder</x-import>
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ dResend }}" hint-size="auto,32px">Resend signing link</x-import>
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="destructive" size="md" on-click="{{ dVoid }}" hint-size="auto,32px">Void envelope</x-import>
+                    <div style="border-top:1px solid var(--gray-200);margin-top:4px;padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+                      <span style="font-size:11px;color:var(--gray-500);">Prototype shortcuts</span>
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="sm" on-click="{{ dSimSign }}" hint-size="auto,28px">Simulate all signed</x-import>
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="sm" on-click="{{ dSimDecline }}" hint-size="auto,28px">Simulate decline</x-import>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ dCompleted }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ dDownload }}" hint-size="auto,32px">Download signed pack</x-import>
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ dCertificate }}" hint-size="auto,32px">View signing certificate</x-import>
+                  </sc-if>
+                  <sc-if value="{{ dDeclined }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ dResendNew }}" hint-size="auto,32px">Start a new envelope</x-import>
+                    <div style="font-size:12px;color:var(--gray-600);text-wrap:pretty;">{{ dDeclineReason }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ templatesOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.5);z-index:9500;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:660px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--gray-200);">
+              <div style="display:flex;flex-direction:column;gap:1px;">
+                <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Email templates</div>
+                <div style="font-size:12px;color:var(--gray-500);">Pick a template to fill the subject and message. You can still edit both after.</div>
+              </div>
+              <button onClick="{{ closeTemplates }}" title="Close" style="margin-left:auto;background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:20px;line-height:1;padding:4px;">&#215;</button>
+            </div>
+            <div style="flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ templateRows }}" as="t" hint-placeholder-count="4">
+                <div onClick="{{ t.pick }}" style="border:1px solid {{ t.border }};background:{{ t.bg }};border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;" style-hover="border-color:var(--violet-300);">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:14px;font-weight:600;color:var(--gray-950);">{{ t.name }}</span>
+                    <sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Tag" tone="brand" size="sm" hint-size="auto,20px">Selected</x-import>
+                    </sc-if>
+                    <span style="margin-left:auto;font-size:11px;color:var(--gray-500);">{{ t.use }}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--gray-500);">Subject: {{ t.subject }}</div>
+                  <div style="font-size:13px;color:var(--gray-700);line-height:1.5;white-space:pre-wrap;border-left:2px solid var(--gray-200);padding-left:10px;">{{ t.preview }}</div>
+                </div>
+              </sc-for>
+              <div style="font-size:12px;color:var(--gray-500);">Merge fields available: {client}, {entity}, {recipient}, {documents}, {sender}, {due_date}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--gray-200);">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ clearTemplate }}" hint-size="auto,32px">Write from scratch</x-import>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeTemplates }}" hint-size="auto,32px">Cancel</x-import>
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" disabled="{{ applyDisabled }}" on-click="{{ applyTemplate }}" hint-size="auto,32px">Apply template</x-import>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;">{{ toast }}</div>
+      </sc-if>
+    </x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+const STATUS_META = {
+  "In progress": { color: "amber", dot: "var(--amber-500, #f59e0b)" },
+  Completed: { color: "green", dot: "var(--green-500, #22c55e)" },
+  Declined: { color: "red", dot: "var(--red-500, #ef4444)" },
+};
+
+const EMAIL_TEMPLATES = [
+  { id: "financials", name: "Financials & tax return", use: "Used 42 times",
+    subject: "{documents} — ready for your signature",
+    body: "Hi {recipient},\n\nYour {documents} for {entity} are ready for signing. Please review and sign using the secure link in this email.\n\nOnce all signatories have signed we'll lodge with the ATO and send you a copy for your records.\n\nKind regards,\n{sender}" },
+  { id: "engagement", name: "Engagement letter", use: "Used 28 times",
+    subject: "Engagement letter for {entity}",
+    body: "Hi {recipient},\n\nPlease find attached the engagement letter setting out the scope of work and fees for {entity} for the coming year.\n\nSign electronically using the link below — no printing or scanning needed.\n\nKind regards,\n{sender}" },
+  { id: "trustee", name: "Trustee resolutions / minutes",
+    use: "Used 19 times",
+    subject: "{entity} — trustee resolutions for signing",
+    body: "Hi {recipient},\n\nThe trustee resolutions for {entity} are attached for signing before 30 June. Signing before year end is required for the distributions to be effective.\n\nPlease sign by {due_date}.\n\nKind regards,\n{sender}" },
+  { id: "authority", name: "Authority to lodge (BAS / ATO forms)", use: "Used 64 times",
+    subject: "Authority to lodge — {documents}",
+    body: "Hi {recipient},\n\nWe've prepared {documents} for {client}. Please sign the authority to lodge so we can submit it to the ATO on your behalf.\n\nKind regards,\n{sender}" },
+  { id: "reminder", name: "Short reminder note", use: "Used 11 times",
+    subject: "Reminder: {documents} awaiting your signature",
+    body: "Hi {recipient},\n\nJust a quick reminder that {documents} are still awaiting your signature. The link in the original email is still active.\n\nThanks,\n{sender}" },
+];
+
+const DMS = {
+  "Tax/2026": [
+    { type: "folder", name: "Audit", by: "Paul Murray", modified: "13/06/2026 12:27" },
+    { type: "folder", name: "Bookkeeping", by: "Paul Murray", modified: "13/06/2026 12:27" },
+    { type: "folder", name: "Consulting", by: "Paul Murray", modified: "16/06/2026 12:27" },
+    { type: "folder", name: "FBT", by: "Paul Murray", modified: "13/06/2026 12:27" },
+    { type: "folder", name: "GST & BAS", by: "Paul Murray", modified: "13/06/2026 12:27" },
+    { type: "folder", name: "Tax planning", by: "Paul Murray", modified: "13/06/2026 12:27" },
+    { type: "file", name: "2026 ADDBACK - AccountKit Pty Ltd.pdf", by: "Paul Murray", modified: "01/08/2026 16:22", size: "77 KB" },
+    { type: "file", name: "2026 Financial Reports - AccountKit Pty Ltd (Signed 01-08-2026).pdf", by: "Paul Murray", modified: "01/08/2026 10:46", size: "477 KB" },
+    { type: "file", name: "2026 FINANCIALS - AccountKit Pty Ltd.pdf", by: "Paul Murray", modified: "01/08/2026 16:22", size: "1,240 KB" },
+    { type: "file", name: "2026 TAX RETURN - AccountKit Pty Ltd.pdf", by: "Paul Murray", modified: "01/08/2026 16:22", size: "135 KB" },
+    { type: "file", name: "2026 TPAR - AccountKit Pty Ltd.pdf", by: "Paul Murray", modified: "01/08/2026 18:22", size: "17 KB" },
+    { type: "file", name: "2026 TPAR - AccountKit Pty Ltd.xlsx", by: "Paul Murray", modified: "01/06/2026 18:24", size: "21 KB" },
+  ],
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      navCollapsed: false,
+      tab: "envelopes",
+      filter: null,
+      query: "",
+      flowOpen: false, fStep: 0, detailId: null,
+      folder: "Tax/2026",
+      pickedFiles: [],
+      provider: "Annature",
+      entity: "AccountKit Pty Ltd",
+      recipients: [
+        { id: 1, name: "Paul Murray", phone: "0414 890 527", email: "paul.m@murraybs.com.au", on: false },
+        { id: 2, name: "Paula Murray", phone: "0177 700 775", email: "paula.m@murraybs.com.au", on: false },
+        { id: 3, name: "Dodie Murray", phone: "0433 118 902", email: "dodie.m@murraybs.com.au", on: false },
+        { id: 4, name: "Stephanie Wedding", phone: "0402 664 118", email: "steph.w@murraybs.com.au", on: false },
+        { id: 5, name: "Hugh Kimberley", phone: "0455 210 774", email: "hugh@kimberleyinvest.com.au", on: false },
+        { id: 6, name: "Debbie Poynter", phone: "0419 337 502", email: "debbie.p@accountkit.com.au", on: false },
+      ],
+      recipQuery: "",
+      notifyInApp: true, notifyEmail: false,
+      subject: "", message: "",
+      templatesOpen: false, templateDraft: null, templateApplied: null,
+      lastSentId: null,
+      envelopes: [
+        { id: 1, title: "2026 Tax Return & Financials — AccountKit Pty Ltd", client: "AccountKit Pty Ltd", status: "Completed", sender: "Paul Murray", created: "17 Jul 2026, 10:24", updated: "17 Jul 2026, 10:44", parties: [{ name: "Paul Murray", email: "paul.m@murraybs.com.au", done: true }, { name: "Paula Murray", email: "paula.m@murraybs.com.au", done: true }] },
+        { id: 2, title: "2026 Tax Planning — Trustee Resolutions", client: "FM & PR Murray Family Trust", status: "In progress", sender: "Paul Murray", created: "24 Jul 2026, 10:22", updated: "31 Jul 2026, 13:57", parties: [{ name: "Paul Murray", email: "paul.m@murraybs.com.au", done: true }, { name: "Paula Murray", email: "paula.m@murraybs.com.au", done: false }] },
+        { id: 3, title: "2025 Financial Reports — AccountKit Pty Ltd (Amended)", client: "AccountKit Pty Ltd", status: "In progress", sender: "Paul Murray", created: "23 Jul 2026, 11:13", updated: "28 Jul 2026, 10:37", parties: [{ name: "Paul Murray", email: "paul.m@murraybs.com.au", done: false }, { name: "Paula Murray", email: "paula.m@murraybs.com.au", done: false }] },
+        { id: 4, title: "2026 Financials — The Champagne Super Fund", client: "Champagne Super Fund", status: "Completed", sender: "Debbie Poynter", created: "20 Jun 2026, 11:15", updated: "28 Jun 2026, 11:03", parties: [{ name: "Alan Reid", email: "alan.reid@champagnesf.com.au", done: true }, { name: "Gail Reid", email: "gail.reid@champagnesf.com.au", done: true }] },
+        { id: 5, title: "Div 7a Loan Agreement — Kimberley Investments PL", client: "AccountKit Pty Ltd", status: "In progress", sender: "Cuong Tran", created: "30 Jul 2026, 09:04", updated: "2 Aug 2026, 08:19", parties: [{ name: "Hugh Kimberley", email: "hugh@kimberleyinvest.com.au", done: false }] },
+        { id: 6, title: "BAS Q4 FY26 — Authority to lodge", client: "Ferngrove Cafe Pty Ltd", status: "Completed", sender: "Priya Nair", created: "12 Jul 2026, 17:31", updated: "13 Jul 2026, 10:45", parties: [{ name: "Marco Ferrante", email: "marco@ferngrovecafe.com.au", done: true }] },
+        { id: 7, title: "INTIN commencement (combined) — Stephanie Wedding", client: "Murray Business Solutions Trust", status: "Completed", sender: "Paul Murray", created: "12 Jun 2026, 17:33", updated: "23 Jun 2026, 10:45", parties: [{ name: "Stephanie Wedding", email: "steph.w@murraybs.com.au", done: true }, { name: "Paul Murray", email: "paul.m@murraybs.com.au", done: true }] },
+        { id: 8, title: "2024 Financials — Champagne Super Fund", client: "Champagne Super Fund", status: "Declined", sender: "Debbie Poynter", created: "20 May 2026, 22:54", updated: "21 May 2026, 01:27", parties: [{ name: "Alan Reid", email: "alan.reid@champagnesf.com.au", done: false }] },
+        { id: 9, title: "MRS — FBT Returns for signing", client: "Murray Business Solutions Trust", status: "In progress", sender: "Priya Nair", created: "20 May 2026, 12:21", updated: "22 May 2026, 08:40", parties: [{ name: "Dodie Murray", email: "dodie.m@murraybs.com.au", done: true }, { name: "Paul Murray", email: "paul.m@murraybs.com.au", done: false }] },
+        { id: 10, title: "2023 Financials — The Champagne Super Fund", client: "Champagne Super Fund", status: "Completed", sender: "Debbie Poynter", created: "12 Apr 2026, 11:13", updated: "22 Apr 2026, 14:30", parties: [{ name: "Alan Reid", email: "alan.reid@champagnesf.com.au", done: true }, { name: "Gail Reid", email: "gail.reid@champagnesf.com.au", done: true }] },
+        { id: 11, title: "2025 Financials — MBS Property Trust", client: "MBS Property Trust", status: "Declined", sender: "Debbie Poynter", created: "20 Mar 2026, 13:15", updated: "22 Mar 2026, 14:32", parties: [{ name: "Arike Murray", email: "arike.m@mbsproperty.com.au", done: false }, { name: "Kaapieg Marrey", email: "k.marrey@mbsproperty.com.au", done: false }] },
+        { id: 12, title: "Loan Discharge Agreement — Kimberley Investments PL", client: "AccountKit Pty Ltd", status: "Completed", sender: "Cuong Tran", created: "14 Mar 2026, 09:59", updated: "19 Mar 2026, 12:35", parties: [{ name: "Hugh Kimberley", email: "hugh@kimberleyinvest.com.au", done: true }, { name: "Paula Murray", email: "paula.m@murraybs.com.au", done: true }] },
+      ],
+      toast: null,
+    };
+  }
+  addFirstMatch() {
+    const rq = this.state.recipQuery.trim().toLowerCase();
+    if (!rq) return;
+    const match = this.state.recipients.find((r) => !r.on && (r.name + " " + r.email).toLowerCase().includes(rq));
+    if (match) {
+      this.setState((st) => ({ recipQuery: "", recipients: st.recipients.map((x) => (x.id === match.id ? Object.assign({}, x, { on: true }) : x)) }));
+    } else if (rq.includes("@")) {
+      this.addTypedRecipient();
+    }
+  }
+  addTypedRecipient() {
+    const raw = this.state.recipQuery.trim();
+    if (!raw.includes("@")) return;
+    const name = raw.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    this.setState((st) => ({
+      recipQuery: "",
+      recipients: st.recipients.concat([{ id: Date.now(), name: name, phone: "—", email: raw, on: true }]),
+    }));
+  }
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+  eventsFor(e) {
+    const base = [{ label: "Envelope created", by: e.sender, when: e.created, dot: "var(--green-500, #22c55e)" },
+      { label: "Signing invitations emailed", by: e.parties.map((p) => p.name).join(", "), when: e.created, dot: "var(--green-500, #22c55e)" }];
+    e.parties.filter((p) => p.done).forEach((p) => base.push({ label: p.name + " signed", by: "Signed electronically", when: e.updated, dot: "var(--green-500, #22c55e)" }));
+    (e.extraEvents || []).forEach((x) => base.push(x));
+    if (e.status === "Completed") {
+      base.push({ label: "All recipients signed", by: "Envelope completed", when: e.updated, dot: "var(--green-500, #22c55e)" });
+      base.push({ label: "Signed copies filed to the DMS", by: "Documents / " + e.client + " / 2026 / Signed", when: e.updated, dot: "var(--green-500, #22c55e)" });
+    } else if (e.status === "Declined") {
+      base.push({ label: e.declineReason ? "Envelope voided" : "Recipient declined to sign", by: e.declineReason || "Nothing was filed to the DMS", when: e.updated, dot: "var(--red-500, #ef4444)" });
+    } else {
+      base.push({ label: "Awaiting remaining signatures", by: e.parties.filter((p) => !p.done).map((p) => p.name).join(", "), when: "in progress", dot: "var(--amber-500, #f59e0b)" });
+    }
+    return base;
+  }
+  addEvent(id, label, by, dot, toast) {
+    this.setState((st) => ({
+      envelopes: st.envelopes.map((e) => (e.id === id ? Object.assign({}, e, {
+        updated: "just now",
+        extraEvents: (e.extraEvents || []).concat([{ label: label, by: by, when: "just now", dot: dot }]),
+      }) : e)),
+    }));
+    this.showToast(toast);
+  }
+  resolveEnvelope(id, status, reason) {
+    this.setState((st) => ({
+      flowOpen: false,
+      tab: "envelopes",
+      envelopes: st.envelopes.map((e) => (e.id === id ? Object.assign({}, e, {
+        status: status,
+        updated: "just now",
+        declineReason: reason || null,
+        parties: e.parties.map((p) => Object.assign({}, p, { done: status === "Completed" })),
+      }) : e)),
+    }));
+    this.showToast(status === "Completed" ? "Signed — copies filed back to the DMS" : "Recipient declined — the envelope is closed");
+  }
+  renderVals() {
+    const s = this.state;
+    const files = DMS[s.folder] || [];
+    const picked = files.filter((f) => f.type === "file" && s.pickedFiles.includes(f.name));
+    const activeRecipients = s.recipients.filter((r) => r.on);
+    const total = s.envelopes.length;
+    const order = ["In progress", "Completed", "Declined"];
+    const counts = {};
+    order.forEach((k) => { counts[k] = s.envelopes.filter((e) => e.status === k).length; });
+    const q = s.query.trim().toLowerCase();
+    const filtered = s.envelopes.filter((e) => {
+      if (s.filter && e.status !== s.filter) return false;
+      if (!q) return true;
+      return (e.title + " " + e.client + " " + e.sender).toLowerCase().includes(q);
+    });
+    const det = s.envelopes.find((e) => e.id === s.detailId) || null;
+    const rq = s.recipQuery.trim().toLowerCase();
+    const recipMatches = rq
+      ? s.recipients.filter((r) => !r.on && (r.name + " " + r.email).toLowerCase().includes(rq)).slice(0, 6)
+      : [];
+    const canAddTyped = !!rq && rq.includes("@") && !s.recipients.some((r) => r.email.toLowerCase() === rq);
+    const subject = s.subject || (picked.length ? picked[0].name.replace(/\.[a-z]+$/i, "") : "Documents for signing");
+    const notifySummary = [s.notifyInApp ? "In-app" : null, s.notifyEmail ? "Email" : null].filter(Boolean).join(" + ") || "None";
+    const stepTitles = ["Pick documents from the DMS", "Collect and send your client docs for e-signing", "Place signing fields", "Review & send", "Envelope sent"];
+
+    return {
+      topIntegrations: ["Annature"],
+      navCollapsed: s.navCollapsed,
+      toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
+      navToggleTitle: s.navCollapsed ? "Expand menu" : "Collapse menu",
+      navToggleGlyph: s.navCollapsed ? "\u00BB" : "\u00AB",
+      navGroups: [
+        { label: "Workspaces", icon: "UserGroupTeamClubMemberFriendsCommunity", items: [{ label: "People" }, { label: "Documents" }, { label: "E-signing" }] },
+        { label: "Integrations", icon: "PuzzlePlugin", items: [{ label: "Marketplace" }] },
+        { label: "Practice settings", icon: "SettingsGear3Preferences", items: [{ label: "Vendor register" }] },
+      ],
+      navTo: (item) => {
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing": "E-Signing.dc.html" };
+        if (map[item]) window.location.href = map[item];
+      },
+      goHub: () => (window.location.href = "AppShell.dc.html"),
+
+      tabs: [
+        { label: "All envelopes", value: "envelopes", badge: total },
+        { label: "Settings", value: "portal" },
+      ],
+      tab: s.tab, setTab: (v) => this.setState({ tab: v }),
+      tabEnvelopes: s.tab === "envelopes", tabPortal: s.tab === "portal",
+      goPortal: () => this.setState({ tab: "portal" }),
+
+      summaryTiles: order.map((k) => ({
+        label: k, count: counts[k],
+        hint: total ? Math.round((counts[k] / total) * 100) + "%" : "0%",
+        pct: (total ? (counts[k] / total) * 100 : 0) + "%",
+        dot: STATUS_META[k].dot,
+        bg: s.filter === k ? "var(--violet-50)" : "white",
+        border: s.filter === k ? "var(--violet-300)" : "var(--gray-200)",
+        select: () => this.setState({ filter: s.filter === k ? null : k }),
+      })),
+      filterActive: !!s.filter,
+      filterLabel: s.filter ? "Status: " + s.filter : "",
+      clearFilter: () => this.setState({ filter: null }),
+      query: s.query, setQuery: (v) => this.setState({ query: typeof v === "string" ? v : (v && v.target ? v.target.value : "") }),
+      resultCount: filtered.length + " of " + total + " envelopes",
+      noRows: filtered.length === 0,
+      rows: filtered.map((e) => ({
+        title: e.title, client: e.client, status: e.status, sender: e.sender,
+        created: e.created, updated: e.updated,
+        color: STATUS_META[e.status].color,
+        parties: e.parties.map((p) => ({ name: p.name, dot: p.done ? "var(--green-500, #22c55e)" : "var(--gray-300)" })),
+        open: () => this.setState({ detailId: e.id }),
+      })),
+
+      // ---- flow ----
+      flowOpen: s.flowOpen,
+      flowSubtitle: stepTitles[s.fStep],
+      stepLabel: s.fStep < 4 ? "Step " + (s.fStep + 1) + " of 4" : "",
+      startFlow: () => this.setState({ flowOpen: true, fStep: 0, pickedFiles: [], subject: "", message: "", templateApplied: null, templateDraft: null, templatesOpen: false, folder: "Tax/2026" }),
+      closeFlow: () => this.setState({ flowOpen: false }),
+      closeLabel: s.fStep === 4 ? "Close" : "Cancel",
+      fStep0: s.fStep === 0, fStep1: s.fStep === 1, fStep2: s.fStep === 2, fStep3: s.fStep === 3, fStep4: s.fStep === 4,
+      canBack: s.fStep > 0 && s.fStep < 4,
+      showPrimary: s.fStep < 4,
+      primaryLabel: s.fStep === 3 ? "Send to e-signing" : "Continue",
+      primaryDisabled: (s.fStep === 0 && picked.length === 0) || (s.fStep === 1 && activeRecipients.length === 0),
+      fBack: () => this.setState({ fStep: Math.max(0, s.fStep - 1) }),
+      fNext: () => {
+        if (s.fStep < 3) { this.setState({ fStep: s.fStep + 1 }); return; }
+        const id = Date.now();
+        this.setState((st) => ({
+          fStep: 4,
+          lastSentId: id,
+          envelopes: [{
+            id: id,
+            title: picked.map((d) => d.name.replace(/\.[a-z]+$/i, "")).join(", "),
+            client: st.entity, status: "In progress", sender: "Paul Murray",
+            created: "just now", updated: "just now",
+            parties: activeRecipients.map((r) => ({ name: r.name, done: false })),
+          }].concat(st.envelopes),
+        }));
+      },
+
+      crumbs: [
+        { label: "Documents", weight: "400", color: "var(--violet-600)", go: () => this.showToast("Root folder — mocked") },
+        { label: "Tax", weight: "400", color: "var(--violet-600)", go: () => this.showToast("Tax folder — mocked") },
+        { label: "2026", weight: "600", color: "var(--gray-950)", go: () => {} },
+      ],
+      pickedCount: picked.length + " selected",
+      dmsRows: files.map((f) => {
+        const isFile = f.type === "file";
+        const isPicked = isFile && s.pickedFiles.includes(f.name);
+        return {
+          name: f.name, by: f.by, modified: f.modified, size: isFile ? f.size : "",
+          isFile: isFile, isFolder: !isFile, picked: isPicked,
+          icon: isFile ? (/\.xlsx$/i.test(f.name) ? "TableSpreedsheetChart" : "FilePdfDocument") : "Folder1",
+          iconColor: isFile ? (/\.xlsx$/i.test(f.name) ? "var(--green-600, #16a34a)" : "var(--red-500, #ef4444)") : "var(--amber-500, #f59e0b)",
+          weight: isFile ? "400" : "500",
+          bg: isPicked ? "var(--violet-50)" : "white",
+          click: () => {
+            if (!isFile) { this.showToast(f.name + " — subfolder browsing is mocked in this prototype"); return; }
+            this.setState((st) => ({
+              pickedFiles: st.pickedFiles.includes(f.name) ? st.pickedFiles.filter((n) => n !== f.name) : st.pickedFiles.concat([f.name]),
+            }));
+          },
+        };
+      }),
+
+      provider: s.provider, setProvider: (e) => this.setState({ provider: e.target.value }),
+      entity: s.entity, setEntity: (e) => this.setState({ entity: e.target.value }),
+      selectedDocs: picked.map((d) => ({
+        name: d.name,
+        remove: () => this.setState((st) => ({ pickedFiles: st.pickedFiles.filter((n) => n !== d.name) })),
+      })),
+      chosenRecipients: activeRecipients.map((r) => ({
+        name: r.name, email: r.email,
+        remove: () => this.setState((st) => ({ recipients: st.recipients.map((x) => (x.id === r.id ? Object.assign({}, x, { on: false }) : x)) })),
+      })),
+      recipQuery: s.recipQuery,
+      recipPlaceholder: activeRecipients.length ? "Add another recipient" : "Search contacts by name or email",
+      setRecipQuery: (e) => this.setState({ recipQuery: e.target.value }),
+      recipKeyDown: (e) => {
+        if (e.key === "Enter") { e.preventDefault(); this.addFirstMatch(); }
+        if (e.key === "Backspace" && !s.recipQuery && activeRecipients.length) {
+          const last = activeRecipients[activeRecipients.length - 1];
+          this.setState((st) => ({ recipients: st.recipients.map((x) => (x.id === last.id ? Object.assign({}, x, { on: false }) : x)) }));
+        }
+      },
+      suggestOpen: s.recipQuery.trim().length > 0,
+      suggestions: recipMatches.map((r) => ({
+        name: r.name, phone: r.phone, email: r.email,
+        pick: () => this.setState((st) => ({ recipQuery: "", recipients: st.recipients.map((x) => (x.id === r.id ? Object.assign({}, x, { on: true }) : x)) })),
+      })),
+      noSuggestions: recipMatches.length === 0 && !canAddTyped,
+      canAddTyped: canAddTyped,
+      addTyped: () => this.addTypedRecipient(),
+      notifyInApp: s.notifyInApp, toggleInApp: () => this.setState({ notifyInApp: !s.notifyInApp }),
+      notifyEmail: s.notifyEmail, toggleEmail: () => this.setState({ notifyEmail: !s.notifyEmail }),
+      subject: subject, setSubject: (v) => this.setState({ subject: typeof v === "string" ? v : (v && v.target ? v.target.value : "") }),
+      message: s.message, setMessage: (e) => this.setState({ message: e.target.value }),
+      templateHint: s.templateApplied
+        ? "Using the \u201C" + (EMAIL_TEMPLATES.find((t) => t.id === s.templateApplied) || {}).name + "\u201D template — edit freely."
+        : "Customise the email manually or start from a saved template.",
+      templatesOpen: s.templatesOpen,
+      openTemplates: () => this.setState({ templatesOpen: true, templateDraft: s.templateApplied }),
+      closeTemplates: () => this.setState({ templatesOpen: false }),
+      templateRows: EMAIL_TEMPLATES.map((t) => ({
+        name: t.name, use: t.use, subject: t.subject, preview: t.body,
+        selected: s.templateDraft === t.id,
+        bg: s.templateDraft === t.id ? "var(--violet-50)" : "white",
+        border: s.templateDraft === t.id ? "var(--violet-300)" : "var(--gray-200)",
+        pick: () => this.setState({ templateDraft: t.id }),
+      })),
+      applyDisabled: !s.templateDraft,
+      applyTemplate: () => {
+        const t = EMAIL_TEMPLATES.find((x) => x.id === s.templateDraft);
+        if (!t) return;
+        const docNames = picked.map((d) => d.name.replace(/\.[a-z]+$/i, "")).join(", ") || "your documents";
+        const fill = (str) => str
+          .replace(/\{documents\}/g, docNames)
+          .replace(/\{entity\}/g, s.entity)
+          .replace(/\{client\}/g, s.entity)
+          .replace(/\{recipient\}/g, activeRecipients.length === 1 ? activeRecipients[0].name.split(" ")[0] : "there")
+          .replace(/\{sender\}/g, "Paul Murray")
+          .replace(/\{due_date\}/g, "30 June 2026");
+        this.setState({ templatesOpen: false, templateApplied: t.id, subject: fill(t.subject), message: fill(t.body) });
+        this.showToast("\u201C" + t.name + "\u201D template applied");
+      },
+      clearTemplate: () => this.setState({ templatesOpen: false, templateApplied: null, templateDraft: null, subject: "", message: "" }),
+
+      previewDocName: picked.length ? picked[0].name : "Document",
+      fieldChips: activeRecipients.map((r) => ({ name: r.name })),
+      docCount: picked.length + (picked.length === 1 ? " document" : " documents"),
+      signerCount: activeRecipients.length + (activeRecipients.length === 1 ? " signer" : " signers"),
+
+      reviewDocs: picked.map((d) => d.name).join(" · "),
+      reviewRecipients: activeRecipients.map((r) => r.name + " (" + r.email + ")").join(" · "),
+      notifySummary: notifySummary,
+
+      sentSummary: (activeRecipients.length === 1 ? "1 recipient has" : activeRecipients.length + " recipients have") + " been emailed a secure signing link via " + s.provider + ".",
+      sentTimeline: [
+        { label: "Envelope created in " + s.provider, when: "just now", dot: "var(--green-500, #22c55e)" },
+        { label: "Signing invitations emailed", when: "just now", dot: "var(--green-500, #22c55e)" },
+        { label: "Awaiting signatures", when: "in progress", dot: "var(--amber-500, #f59e0b)" },
+        { label: "Signed copies file to the DMS", when: "on completion", dot: "var(--gray-300)" },
+      ],
+      simulateSign: () => this.resolveEnvelope(s.lastSentId, "Completed"),
+      simulateDecline: () => this.resolveEnvelope(s.lastSentId, "Declined"),
+
+      addProvider: () => this.showToast("Add provider — connect flow is mocked in this prototype"),
+      detailOpen: !!det,
+      closeDetail: () => this.setState({ detailId: null }),
+      dTitle: det ? det.title : "",
+      dMeta: det ? det.parties.length + (det.parties.length === 1 ? " recipient" : " recipients") + " · " + det.client : "",
+      dStatus: det ? det.status : "",
+      dColor: det ? STATUS_META[det.status].color : "gray",
+      dClient: det ? det.client : "",
+      dProvider: det ? (det.provider || "Annature") : "",
+      dSender: det ? det.sender : "",
+      dCreated: det ? det.created : "",
+      dUpdated: det ? det.updated : "",
+      dProgress: det ? det.parties.filter((p) => p.done).length + " of " + det.parties.length + " signed" : "",
+      dFiled: !!det && det.status === "Completed",
+      dFilePath: det ? "Documents / " + det.client + " / 2026 / Signed" : "",
+      dInProgress: !!det && det.status === "In progress",
+      dCompleted: !!det && det.status === "Completed",
+      dDeclined: !!det && det.status === "Declined",
+      dDeclineReason: det && det.declineReason ? det.declineReason : "The recipient declined to sign. Nothing was filed to the DMS.",
+      dDocs: det ? det.title.split(", ").map((n) => ({
+        name: n + ".pdf",
+        action: det.status === "Completed" ? "Open signed" : "Preview",
+        open: () => this.showToast(n + " — document preview is mocked"),
+      })) : [],
+      dParties: det ? det.parties.map((p) => ({
+        name: p.name,
+        email: p.email || (s.recipients.find((c) => c.name === p.name) || {}).email || "—",
+        state: det.status === "Declined" && !p.done ? "Declined" : (p.done ? "Signed" : "Awaiting signature"),
+        color: det.status === "Declined" && !p.done ? "var(--red-600, #dc2626)" : (p.done ? "var(--green-600, #16a34a)" : "var(--gray-500)"),
+        dot: det.status === "Declined" && !p.done ? "var(--red-500, #ef4444)" : (p.done ? "var(--green-500, #22c55e)" : "var(--gray-300)"),
+      })) : [],
+      dEvents: det ? this.eventsFor(det) : [],
+      dRemind: () => this.addEvent(det.id, "Reminder emailed to outstanding recipients", det.sender, "var(--amber-500, #f59e0b)", "Reminder sent"),
+      dResend: () => this.addEvent(det.id, "Signing link reissued", det.sender, "var(--amber-500, #f59e0b)", "New signing link sent"),
+      dVoid: () => {
+        this.resolveEnvelope(det.id, "Declined", "Voided by " + det.sender + " — the signing link no longer works.");
+        this.setState({ detailId: null });
+      },
+      dSimSign: () => { this.resolveEnvelope(det.id, "Completed"); },
+      dSimDecline: () => { this.resolveEnvelope(det.id, "Declined"); },
+      dDownload: () => this.showToast("Signed pack downloading — mocked in this prototype"),
+      dCertificate: () => this.showToast("Signing certificate — mocked in this prototype"),
+      dResendNew: () => this.setState({ detailId: null, flowOpen: true, fStep: 0, pickedFiles: [], subject: "", message: "", templateApplied: null }),
+
+      mockAction: () => this.showToast("Defaults editor — mocked in this prototype"),
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

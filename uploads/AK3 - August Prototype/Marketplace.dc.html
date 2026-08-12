@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+a{color:var(--violet-600);text-decoration:none} a:hover{color:var(--purple-500);text-decoration:underline}
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{ storeView }}" hint-placeholder-val="{{ true }}">
+<div style="height:100vh;width:100%;display:flex;flex-direction:column;background:var(--gradient-brand);box-sizing:border-box;overflow:hidden;font-family:var(--font-sans);">
+  <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.TopBar" variant="transparent" user-name="Sam Lee" on-logo-click="{{ goHub }}" hint-size="100%,64px"></x-import>
+  <div style="flex:1;display:flex;min-height:0;padding:0 8px 8px 8px;box-sizing:border-box;">
+    <div style="position:relative;display:flex;align-items:flex-start;">
+      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.SideNav" collapsed="{{ navCollapsed }}" groups="{{ navGroups }}" active-item="Marketplace" dropdown="{{ true }}" on-select="{{ navTo }}" hint-size="280px,100%"></x-import>
+        <button onClick="{{ toggleNav }}" title="{{ navToggleTitle }}" style="position:absolute;bottom:16px;left:16px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;font-size:15px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;" style-hover="background:rgba(255,255,255,.22);">{{ navToggleGlyph }}</button>
+      </div>
+    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.AppContent" hint-size="100%,100%" style="min-width:0;">
+
+      <sc-if value="{{ browseMode }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:1240px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Marketplace</div>
+              <div style="font-size:14px;color:var(--gray-600);text-wrap:pretty;">Integrations built against the AccountKit API. Enable one and it works for your whole org.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div style="display:flex;align-items:center;gap:2px;background:var(--gray-100);border-radius:8px;padding:2px;">
+                <button onClick="{{ setAdmin }}" style="{{ adminBtnStyle }}">Admin</button>
+                <button onClick="{{ setMember }}" style="{{ memberBtnStyle }}">Team member</button>
+              </div>
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="lg" on-click="{{ goPublic }}" hint-size="auto,40px">View public page</x-import>
+            </div>
+          </div>
+
+          <div onClick="{{ openHero }}" style="border-radius:16px;background:var(--gradient-brand);padding:24px 28px;display:flex;align-items:center;gap:20px;cursor:pointer;color:white;">
+            <div style="width:64px;height:64px;border-radius:16px;background:white;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow-md);overflow:hidden;"><img src="assets/integrations/akesigning.png" alt="AK E-signing" style="width:52px;height:52px;object-fit:contain;border-radius:12px;"></div>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:18px;font-weight:600;">AK E-signing</div>
+                <span style="font-size:11px;font-weight:600;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;letter-spacing:.04em;">BY ACCOUNTKIT</span>
+              </div>
+              <div style="font-size:14px;opacity:.9;text-wrap:pretty;">Send documents from your DMS for e-signing without leaving AccountKit. Signed copies file themselves back.</div>
+            </div>
+            <div style="margin-left:auto;flex:none;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="lg" hint-size="auto,40px">View listing</x-import>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="width:260px;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.SearchField" placeholder="Search integrations" value="{{ q }}" on-change="{{ setQEvt }}" hint="" hint-size="260px,40px"></x-import>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <sc-for list="{{ categoryChips }}" as="c" hint-placeholder-count="5">
+                <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+            <sc-for list="{{ filteredListings }}" as="it" hint-placeholder-count="6">
+              <div onClick="{{ it.open }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;background:white;" style-hover="border-color:var(--violet-300);box-shadow:var(--shadow-sm);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <sc-if value="{{ it.hasLogo }}" hint-placeholder-val="{{ true }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
+                  </sc-if>
+                  <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+                  </sc-if>
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
+                    <div style="font-size:12px;color:var(--gray-500);">{{ it.category }} · by {{ it.partner }}</div>
+                  </div>
+                  <sc-if value="{{ it.enabled }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-left:auto;flex:none;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="green" type="soft" hint-size="auto,24px">Added</x-import>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="font-size:13px;color:var(--gray-600);text-wrap:pretty;line-height:1.5;">{{ it.tagline }}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                  <sc-for list="{{ it.certs }}" as="ct" hint-placeholder-count="2">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Tag" tone="light-gray" size="sm" hint-size="auto,20px">{{ ct }}</x-import>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.EmptyState" title="Nothing matches" description="Try a different search or category." hint-size="100%,160px"></x-import>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ detailMode }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:24px;max-width:920px;">
+          <button onClick="{{ backToBrowse }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--violet-600);cursor:pointer;text-align:left;width:fit-content;">&#8592; Back to Marketplace</button>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <sc-if value="{{ dHasLogo }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.IntegrationLogo" name="{{ dLogo }}" size="{{ 64 }}" rounded="{{ true }}" background="{{ true }}" hint-size="64px,64px"></x-import>
+            </sc-if>
+            <sc-if value="{{ dNoLogo }}" hint-placeholder-val="{{ false }}">
+              <div style="width:64px;height:64px;border-radius:14px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none;">{{ dInitial }}</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:22px;font-weight:600;color:var(--gray-950);">{{ dName }}</div>
+              <div style="font-size:13px;color:var(--gray-500);">{{ dCategory }} · by {{ dPartner }}</div>
+            </div>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+              <sc-if value="{{ dEnabled }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="green" type="soft" hint-size="auto,24px">Added to your practice</x-import>
+              </sc-if>
+              <sc-if value="{{ dNotEnabled }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="lg" on-click="{{ clickAuthorise }}" hint-size="auto,40px">{{ dCtaLabel }}</x-import>
+              </sc-if>
+            </div>
+          </div>
+          <div style="font-size:14px;color:var(--gray-700);line-height:1.6;text-wrap:pretty;max-width:720px;">{{ dDesc }}</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:16px;align-items:start;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Card" title="Security &amp; data" hint-size="100%,240px">
+              <div style="display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:14px;">
+                <div style="color:var(--gray-500);">Data stored in</div><div style="color:var(--gray-950);">{{ dDataLocation }}</div>
+                <div style="color:var(--gray-500);">ISO 27001</div><div style="color:var(--gray-950);">{{ dIso }}</div>
+                <div style="color:var(--gray-500);">SOC 2</div><div style="color:var(--gray-950);">{{ dSoc }}</div>
+                <div style="color:var(--gray-500);">Provided by</div><div style="color:var(--gray-950);">{{ dProvidedBy }}</div>
+              </div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+                <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Requested scopes</div>
+                <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                    <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </x-import>
+          </div>
+        </div>
+      </sc-if>
+
+      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Modal" open="{{ authOpen }}" on-close="{{ closeAuth }}" title="{{ authTitle }}" size="medium" hint-size="0,0">
+        <sc-if value="{{ authConfirmStage }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">Authorising enables <b>{{ dName }}</b> for everyone at Fern &amp; Grey Accounting. It will be able to access:</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
+                  <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                  <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmAuthorise }}" hint-size="auto,32px">Authorise</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeAuth }}" hint-size="auto,32px">Cancel</x-import>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ authDoneStage }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="green" type="soft" hint-size="auto,24px">Added</x-import>
+            <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;"><b>{{ dName }}</b> is now enabled for your org and appears under Integrations in the nav.</div>
+            <div style="display:flex;gap:8px;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeAuth }}" hint-size="auto,32px">Done</x-import>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ authAskStage }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">Enabling an integration needs a workspace admin. Send a request and your admins will see it with a link back to this listing.</div>
+            <div style="display:flex;gap:8px;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="md" on-click="{{ sendAsk }}" hint-size="auto,32px">Ask your admin</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeAuth }}" hint-size="auto,32px">Cancel</x-import>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ authAskedStage }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Badge" color="violet" type="soft" hint-size="auto,24px">Request sent</x-import>
+            <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">Priya Nair and Sam Lee were notified that you'd like <b>{{ dName }}</b> enabled.</div>
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ closeAuth }}" hint-size="auto,32px">Close</x-import>
+          </div>
+        </sc-if>
+      </x-import>
+
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;">{{ toast }}</div>
+      </sc-if>
+    </x-import>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ publicView }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;width:100%;background:white;font-family:var(--font-sans);box-sizing:border-box;overflow:auto;height:100vh;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--gray-100);position:sticky;top:0;background:white;z-index:10;">
+    <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.AccountKitLogoHorizontal" type="full" hint-size="160px,32px"></x-import>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span style="font-size:13px;color:var(--gray-500);">You're viewing the public page — no sign-in needed</span>
+      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="filled" hierarchy="primary" size="lg" on-click="{{ goStore }}" hint-size="auto,40px">Sign in</x-import>
+    </div>
+  </div>
+  <div style="background:var(--gradient-brand);color:white;padding:64px 40px;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:36px;font-weight:700;letter-spacing:-0.02em;max-width:640px;text-wrap:pretty;">Apps that work where your practice works</div>
+      <div style="font-size:16px;opacity:.9;max-width:560px;line-height:1.6;text-wrap:pretty;">Partners build against the AccountKit API once and reach every practice on the platform. Browse what's live today.</div>
+    </div>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:32px 40px 64px;display:flex;flex-direction:column;gap:20px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <sc-for list="{{ categoryChips }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;">
+      <sc-for list="{{ filteredListings }}" as="it" hint-placeholder-count="6">
+        <div style="border:1px solid var(--gray-200);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;background:white;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <sc-if value="{{ it.hasLogo }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
+            </sc-if>
+            <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
+              <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
+              <div style="font-size:12px;color:var(--gray-500);">{{ it.category }} · by {{ it.partner }}</div>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--gray-600);text-wrap:pretty;line-height:1.5;">{{ it.tagline }}</div>
+          <div style="margin-top:auto;">
+            <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ goStore }}" hint-size="auto,32px">Sign in to enable</x-import>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="border-top:1px solid var(--gray-100);padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="font-size:14px;color:var(--gray-600);">Building something accountants need? Integrate once, reach every practice.</div>
+      <x-import component-from-global-scope="AccountKitDesignSystem_7e30ee.Button" type="outline" hierarchy="primary" size="lg" on-click="{{ partnerToast }}" hint-size="auto,40px">Become a partner</x-import>
+    </div>
+  </div>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;">{{ toast }}</div>
+  </sc-if>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;admin&quot;,&quot;member&quot;],&quot;default&quot;:&quot;admin&quot;,&quot;tsType&quot;:&quot;\&quot;admin\&quot; | \&quot;member\&quot;&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startOnPublicPage&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { navCollapsed: false,
+      role: (typeof localStorage !== "undefined" && localStorage.getItem("ak_vr_role")) || props.role || "admin",
+      view: props.startOnPublicPage ? "public" : "store",
+      q: "", cat: "All", selId: null,
+      authOpen: false, authStage: "confirm", toast: null,
+      listings: [
+        { id: 1, name: "AK E-signing", logo: "akesigning", partner: "AccountKit Pty Ltd", category: "E-signing", hero: true, enabled: false,
+          tagline: "Send documents from your DMS for signing and have signed copies file themselves back.",
+          desc: "AK E-signing is built by AccountKit. Pick documents straight from the DMS, choose the client entity and recipients, and send — signed copies and the signing certificate file back into the document store automatically.",
+          dataLocation: "Sydney, Australia (AWS ap-southeast-2)", iso: "Certified (2025)", soc: "Type II report available",
+          scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }] },
+        { id: 2, name: "SharePoint", logo: "sharepoint", partner: "Microsoft", category: "Documents", enabled: true,
+          tagline: "Mirror your DMS folders to SharePoint for teams working in Microsoft 365.",
+          desc: "Keeps a synced mirror of your AccountKit document structure in SharePoint, with permissions mapped to your workspace roles.",
+          dataLocation: "Australia (Microsoft Azure)", iso: "Certified", soc: "Type II report available",
+          scopes: [{ key: "documents.read", why: "Mirror DMS folders to SharePoint" }, { key: "documents.write", why: "Sync changes made in SharePoint back" }] },
+        { id: 3, name: "Google Calendar", logo: "googlecalendar", partner: "Google", category: "Communication", enabled: true,
+          tagline: "Push job deadlines and lodgement dates into your team's calendars.",
+          desc: "Writes AccountKit job due dates, lodgement deadlines and review milestones into the Google Calendars of the staff assigned to them.",
+          dataLocation: "Global (Google Cloud)", iso: "Certified", soc: "Type II report available",
+          scopes: [{ key: "clients.read", why: "Name clients on calendar events" }] },
+      ],
+    };
+  }
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+  renderVals() {
+    const s = this.state;
+    const isAdmin = s.role === "admin";
+    const sel = s.listings.find((l) => l.id === s.selId) || {};
+    const cats = ["All", "E-signing", "Documents", "Communication"];
+    const filtered = s.listings.filter((l) => (s.cat === "All" || l.category === s.cat) && (!s.q || (l.name + " " + l.tagline).toLowerCase().includes(s.q.toLowerCase())));
+    const chip = (on) => ({ border: "1px solid " + (on ? "var(--violet-600)" : "var(--gray-200)"), borderRadius: 999, padding: "7px 14px", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer", background: on ? "var(--violet-50)" : "white", color: on ? "var(--violet-600)" : "var(--gray-600)" });
+    const segBtn = (on) => ({ border: "none", borderRadius: 6, padding: "6px 12px", font: "inherit", fontSize: 13, fontWeight: 500, cursor: "pointer", background: on ? "white" : "transparent", color: on ? "var(--gray-950)" : "var(--gray-500)", boxShadow: on ? "var(--shadow-sm)" : "none" });
+    const setRole = (role) => { try { localStorage.setItem("ak_vr_role", role); } catch (e) {} this.setState({ role }); };
+    const certs = (l) => [l.iso && l.iso !== "—" ? "ISO 27001" : null, l.soc && l.soc !== "—" && l.soc !== "In progress" ? "SOC 2" : null, l.dataLocation && l.dataLocation.includes("Australia") ? "AU data" : null].filter(Boolean);
+    return {
+      navCollapsed: this.state.navCollapsed,
+      toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
+      navToggleTitle: this.state.navCollapsed ? "Expand menu" : "Collapse menu",
+      navToggleGlyph: this.state.navCollapsed ? "\u00BB" : "\u00AB",
+      navGroups: [
+        { label: "Workspaces", icon: "UserGroupTeamClubMemberFriendsCommunity", items: [{ label: "People" }, { label: "Documents" }, { label: "E-signing" }] },
+        { label: "Integrations", icon: "PuzzlePlugin", items: [{ label: "Marketplace" }] },
+        { label: "Practice settings", icon: "SettingsGear3Preferences", items: [{ label: "Vendor register" }] },
+      ],
+      navTo: (item) => {
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing": "E-Signing.dc.html" };
+        if (map[item]) window.location.href = map[item];
+      },
+      goHub: () => (window.location.href = "AppShell.dc.html"),
+      storeView: s.view === "store", publicView: s.view === "public",
+      goPublic: () => this.setState({ view: "public" }),
+      goStore: () => this.setState({ view: "store" }),
+      browseMode: s.selId === null, detailMode: s.selId !== null,
+      setAdmin: () => setRole("admin"), setMember: () => setRole("member"),
+      adminBtnStyle: segBtn(isAdmin), memberBtnStyle: segBtn(!isAdmin),
+      q: s.q, setQEvt: (e) => this.setState({ q: e.target.value }),
+      categoryChips: cats.map((c) => ({ label: c, style: chip(s.cat === c), pick: () => this.setState({ cat: c }) })),
+      filteredListings: filtered.map((l) => ({
+        name: l.name, category: l.category, tagline: l.tagline,
+        hasLogo: !!l.logo, noLogo: !l.logo, logo: l.logo, initial: l.name[0], partner: l.partner,
+        enabled: l.enabled, certs: certs(l),
+        open: () => this.setState({ selId: l.id }),
+      })),
+      noResults: filtered.length === 0,
+      openHero: () => this.setState({ selId: 1 }),
+      backToBrowse: () => this.setState({ selId: null }),
+      // detail
+      dName: sel.name, dCategory: sel.category, dPartner: sel.partner,
+      dProvidedBy: sel.partner === "AccountKit Pty Ltd" ? "AccountKit — first-party app" : "The partner — shown as declared",
+      dCtaLabel: sel.partner === "AccountKit Pty Ltd" ? "Add to your practice" : "Authorise for your org",
+      dHasLogo: !!sel.logo, dNoLogo: sel.id != null && !sel.logo, dLogo: sel.logo, dInitial: sel.name ? sel.name[0] : "",
+      dDesc: sel.desc, dDataLocation: sel.dataLocation, dIso: sel.iso, dSoc: sel.soc,
+      dScopes: sel.scopes || [],
+      dEnabled: !!sel.enabled, dNotEnabled: sel.id != null && !sel.enabled,
+      // authorise
+      authOpen: s.authOpen,
+      authTitle: s.authStage === "ask" || s.authStage === "asked" ? "Admin approval needed" : "Authorise " + (sel.name || ""),
+      authConfirmStage: s.authStage === "confirm", authDoneStage: s.authStage === "done",
+      authAskStage: s.authStage === "ask", authAskedStage: s.authStage === "asked",
+      clickAuthorise: () => this.setState({ authOpen: true, authStage: isAdmin ? "confirm" : "ask" }),
+      closeAuth: () => this.setState({ authOpen: false }),
+      confirmAuthorise: () => {
+        this.setState((st) => ({ listings: st.listings.map((l) => (l.id === st.selId ? Object.assign({}, l, { enabled: true }) : l)), authStage: "done" }));
+        this.showToast(sel.name + " added to your practice");
+      },
+      sendAsk: () => this.setState({ authStage: "asked" }),
+      partnerToast: () => this.showToast("Partner registration is curated for now — we'll be in touch"),
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>
