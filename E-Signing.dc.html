@@ -10,8 +10,11 @@
 <helmet>
 <script src="./ds-base.js"></script>
 <style>
+:root{--sp-brand:#652DFF;--sp-text:#0C0C0C;--sp-text2:#5C5E77;--sp-border:#ECEEF3;--sp-btn-border:#DCE0E9;--sp-bg2:#F4F6F9;--sp-tab-active:#F3F2FF;--sp-shadow:-8px 0 64px -24px rgba(33,35,40,.24)}
 a{color:var(--violet-600);text-decoration:none} a:hover{color:var(--purple-500);text-decoration:underline}
 body{margin:0}
+@keyframes sp-slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes sp-spin{to{transform:rotate(360deg)}}
 </style>
 </helmet>
 <div style="height:100vh;width:100%;display:flex;flex-direction:column;background:var(--gradient-brand);box-sizing:border-box;overflow:hidden;font-family:var(--font-sans);">
@@ -23,6 +26,31 @@ body{margin:0}
     </div>
     <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AppContent" hint-size="100%,100%" style="min-width:0;">
       <div style="display:flex;flex-direction:column;gap:20px;width:100%;flex:1;min-width:0;">
+        <sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px;">
+            <div style="max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+                <div style="width:48px;height:48px;border-radius:12px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="SignatureSign" size="{{ 24 }}" hint-size="24px,24px"></x-import>
+                </div>
+                <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="ChainLink1Url" size="{{ 18 }}" style="color:var(--gray-400);" hint-size="18px,18px"></x-import>
+                <div style="width:48px;height:48px;border-radius:12px;background:white;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AccountKitLogoHorizontal" type="type2" style="width:30px;height:30px;color:var(--violet-600);" hint-size="30px,30px"></x-import>
+                </div>
+              </div>
+              <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Set up E-signing</div>
+              <div style="font-size:14px;color:var(--gray-600);line-height:1.55;text-wrap:pretty;">E-signing sends documents through your practice's e-signing provider. Before you start, authorise the E-signing app to send and track documents on your behalf. You only need to do this once.</div>
+              <div style="margin-top:14px;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="lg" on-click="{{ openAuthModal }}" hint-size="auto,44px">Connect E-signing</x-import>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--gray-500);">
+                <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="PasswordLockProtection" size="{{ 14 }}" hint-size="14px,14px"></x-import>
+                <span>You'll sign in with your provider — E-signing never sees your password.</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ authed }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="font-size:20px;font-weight:600;color:var(--gray-950);">E-signing</div>
@@ -32,18 +60,18 @@ body{margin:0}
 
         <sc-if value="{{ tabEnvelopes }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1 1 280px;min-width:0;">
                 <sc-for list="{{ viewPills }}" as="vp" hint-placeholder-count="4">
                   <button onClick="{{ vp.onClick }}" style="{{ vp.style }}">{{ vp.label }}<sc-if value="{{ vp.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="{{ vp.badgeStyle }}">{{ vp.badge }}</span></sc-if></button>
                 </sc-for>
               </div>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span style="font-size:13px;color:var(--gray-500);">{{ resultCount }}</span>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0;">
+                <input value="{{ query }}" onChange="{{ setQueryEvt }}" placeholder="Search envelopes" style="height:36px;flex:0 1 220px;width:220px;min-width:120px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
                 <div data-dd="1" style="position:relative;flex:none;">
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ toggleFilterPanel }}" hint-size="auto,36px"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="Filter1Sort" size="16" hint-size="16px,16px"></x-import>Filter</span></x-import>
                   <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
-                    <span style="position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--violet-600);color:white;border:2px solid white;border-radius:999px;font-size:10px;font-weight:700;line-height:1;padding:0 4px;pointer-events:none;">1</span>
+                    <span style="position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--violet-600);color:white;border:2px solid white;border-radius:999px;font-size:10px;font-weight:700;line-height:1;padding:0 4px;pointer-events:none;">{{ activeFilterCount }}</span>
                   </sc-if>
                 </div>
                 <div data-dd="1" style="position:relative;flex:none;">
@@ -55,14 +83,40 @@ body{margin:0}
                   </sc-if>
                 </div>
               </div>
+              <sc-if value="{{ filterRowVisible }}" hint-placeholder-val="{{ false }}">
+                <div style="flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                  <sc-for list="{{ filterChips }}" as="fc" hint-placeholder-count="1">
+                    <div data-dd="1" style="position:relative;flex:none;">
+                      <button onClick="{{ fc.toggle }}" style="height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border:none;border-radius:8px;background:var(--gray-100);font-family:inherit;font-size:13px;color:var(--gray-950);cursor:pointer;" style-hover="background:var(--gray-200);">
+                        <span style="display:flex;color:var(--gray-700);">{{ fc.icon }}</span>
+                        <span style="color:var(--gray-600);font-weight:500;">{{ fc.label }}</span>
+                        <sc-if value="{{ fc.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:16px;height:16px;box-sizing:border-box;border-radius:999px;background:var(--teal-400);color:var(--gray-950);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;">{{ fc.count }}</span></sc-if>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--gray-600);transform:{{ fc.chevFlip }};"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                      </button>
+                      <sc-if value="{{ fc.open }}" hint-placeholder-val="{{ false }}">
+                        <div style="position:absolute;left:0;top:42px;z-index:30;min-width:210px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:14px;display:flex;flex-direction:column;gap:14px;">
+                          <div style="font-size:13px;font-weight:600;color:var(--gray-700);">{{ fc.label }}</div>
+                          <sc-for list="{{ fc.options }}" as="fo" hint-placeholder-count="3">
+                            <div style="display:flex;">{{ fo.box }}</div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                  <div data-dd="1" style="position:relative;flex:none;">
+                    <button onClick="{{ toggleFieldMenu }}" style="height:36px;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--gray-200);border-radius:8px;background:white;font:inherit;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer;">+ Filter</button>
+                    <sc-if value="{{ fieldMenuOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;left:0;top:42px;z-index:30;width:230px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:2px;">
+                        <sc-for list="{{ filterFields }}" as="ff" hint-placeholder-count="3">
+                          <button onClick="{{ ff.onClick }}" style="{{ ff.style }}"><span style="display:flex;align-items:center;gap:8px;">{{ ff.icon }}{{ ff.label }}</span></button>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <button onClick="{{ resetFilters }}" style="background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:500;color:var(--gray-500);cursor:pointer;">Reset</button>
+                </div>
+              </sc-if>
             </div>
-            <sc-if value="{{ filterPanelOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                <input value="{{ query }}" onChange="{{ setQueryEvt }}" placeholder="Search envelopes, clients or senders" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:280px;">
-                <button onClick="{{ resetFilters }}" style="background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:500;color:var(--gray-500);cursor:pointer;">Reset</button>
-              </div>
-            </sc-if>
-
             <div style="width:100%;overflow-x:auto;display:flex;flex-direction:column;gap:18px;">
               <div style="min-width:940px;">
                 <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Table" columns="{{ envColumns }}" rows="{{ envRows }}" on-row-click="{{ openEnvelopeRow }}" row-key="id" hint-size="100%,320px"></x-import>
@@ -71,6 +125,16 @@ body{margin:0}
             <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
               <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.EmptyState" title="No envelopes match" description="Try a different search or clear the filters." hint-size="100%,180px"></x-import>
             </sc-if>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--gray-100);padding-top:12px;">
+              <span style="font-size:13px;color:var(--gray-500);">{{ resultCount }}</span>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button onClick="{{ pgPrev }}" disabled="{{ pgPrevDisabled }}" style="{{ pgPrevStyle }}">‹</button>
+                <sc-for list="{{ pgPages }}" as="pp" hint-placeholder-count="1">
+                  <button onClick="{{ pp.onClick }}" style="{{ pp.style }}">{{ pp.n }}</button>
+                </sc-for>
+                <button onClick="{{ pgNext }}" disabled="{{ pgNextDisabled }}" style="{{ pgNextStyle }}">›</button>
+              </div>
+            </div>
           </div>
         </sc-if>
 
@@ -86,9 +150,12 @@ body{margin:0}
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="annature" size="{{ 32 }}" hint-size="32px,32px"></x-import>
                   <div style="display:flex;flex-direction:column;gap:1px;">
                     <div style="font-size:14px;font-weight:600;color:var(--gray-950);">Annature</div>
-                    <div style="font-size:12px;color:var(--gray-500);">Default provider for the practice</div>
+                    <div style="font-size:12px;color:var(--gray-500);">Default provider &#8212; connected as sam.lee@accountkit.com.au</div>
                   </div>
-                  <div style="margin-left:auto;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="green" type="soft" hint-size="auto,24px">Connected</x-import></div>
+                  <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="green" type="soft" hint-size="auto,24px">Connected</x-import>
+                    <button onClick="{{ disconnectAnnature }}" style="background:none;border:none;padding:4px 6px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--gray-500);cursor:pointer;" style-hover="color:var(--red-600, #dc2626);background:var(--gray-50);">Disconnect</button>
+                  </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:12px;">
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="fusesign" size="{{ 32 }}" hint-size="32px,32px"></x-import>
@@ -113,7 +180,54 @@ body{margin:0}
           </div>
           </div>
         </sc-if>
+        </sc-if>
       </div>
+
+      <sc-if value="{{ authModalOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9500;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:12px;box-shadow:var(--shadow-lg);width:100%;max-width:420px;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--gray-300);"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--gray-300);"></span>
+              <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:26px;background:white;border:1px solid var(--gray-200);border-radius:999px;font-size:11px;color:var(--gray-600);margin:0 8px;">
+                <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="PasswordLockProtection" size="{{ 12 }}" style="color:var(--green-600, #16a34a);" hint-size="12px,12px"></x-import>
+                id.accountkit.com.au/oauth/authorise
+              </div>
+              <button onClick="{{ cancelAuth }}" title="Close" style="background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:16px;line-height:1;padding:2px 4px;">&#215;</button>
+            </div>
+            <sc-if value="{{ authIdle }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:28px 28px 24px;display:flex;flex-direction:column;gap:16px;">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;">
+                  <div style="width:44px;height:44px;border-radius:12px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="SignatureSign" size="{{ 22 }}" hint-size="22px,22px"></x-import></div>
+                  <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Authorise AccountKit E-signing</div>
+                  <div style="font-size:13px;color:var(--gray-600);line-height:1.5;">E-signing wants to access your account<br><b style="color:var(--gray-800);">sam.lee@accountkit.com.au</b></div>
+                </div>
+                <div style="border:1px solid var(--gray-200);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gray-500);text-transform:uppercase;">This will allow AccountKit to</div>
+                  <sc-for list="{{ authScopes }}" as="sc" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--gray-800);line-height:1.4;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="ShieldCheck3Check" size="{{ 16 }}" style="color:var(--green-600, #16a34a);flex:none;margin-top:1px;" hint-size="16px,16px"></x-import>
+                      <span>{{ sc }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;gap:10px;">
+                  <div style="flex:1;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ cancelAuth }}" full-width="{{ true }}" hint-size="100%,40px">Cancel</x-import></div>
+                  <div style="flex:1;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ approveAuth }}" full-width="{{ true }}" hint-size="100%,40px">Authorise access</x-import></div>
+                </div>
+                <div style="font-size:11px;color:var(--gray-500);text-align:center;line-height:1.5;">You can revoke access at any time from your AccountKit security settings.</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ authBusy }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:48px 28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;">
+                <div style="width:32px;height:32px;border-radius:50%;border:3px solid var(--violet-100);border-top-color:var(--violet-600);animation:sp-spin .8s linear infinite;"></div>
+                <div style="font-size:14px;font-weight:600;color:var(--gray-950);">Authorising&#8230;</div>
+                <div style="font-size:13px;color:var(--gray-600);">Returning you to AccountKit</div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
 
       <sc-if value="{{ flowOpen }}" hint-placeholder-val="{{ false }}">
         <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
@@ -371,9 +485,11 @@ body{margin:0}
       <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
       <div style="position:fixed;inset:64px 8px 8px 0;z-index:9200;display:flex;justify-content:flex-end;">
         <div onClick="{{ closeDetail }}" style="position:absolute;inset:0;background:transparent;"></div>
-        <div tabindex="-1" role="dialog" aria-modal="true" aria-label="Envelope detail" style="animation:sp-slide-in .3s cubic-bezier(.2,.8,.2,1);outline:none;position:relative;width:900px;max-width:56vw;min-width:720px;height:100%;background:white;border:1px solid var(--sp-border);border-radius:16px;box-shadow:var(--sp-shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden;">
-          <div style="flex:none;height:80px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--sp-border);">
+        <div tabindex="-1" role="dialog" aria-modal="true" aria-label="Envelope detail" style="animation:sp-slide-in .3s cubic-bezier(.2,.8,.2,1);outline:none;position:relative;transition:width .25s cubic-bezier(.2,.8,.2,1),max-width .25s cubic-bezier(.2,.8,.2,1);width:{{ dpWidth }};max-width:{{ dpMax }};min-width:720px;height:100%;background:white;border:1px solid var(--sp-border);border-radius:16px;box-shadow:var(--sp-shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+          <div style="flex:none;height:80px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--sp-border);background:white;">
             <div style="display:flex;align-items:center;gap:4px;">
+              <button onClick="{{ toggleDetailExpand }}" title="{{ dpPeekTitle }}" style="height:32px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:var(--sp-text2);cursor:pointer;" style-hover="background:var(--sp-bg2);"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="SidebarMenuListWindow" size="20" hint-size="20px,20px"></x-import></button>
+              <div style="width:1px;height:24px;background:var(--sp-border);margin:0 8px;"></div>
               <button onClick="{{ prevEnvelope }}" disabled="{{ prevDisabled }}" title="Previous envelope" style="{{ prevBtnStyle }}" style-hover="background:var(--sp-bg2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               <button onClick="{{ nextEnvelope }}" disabled="{{ nextDisabled }}" title="Next envelope" style="{{ nextBtnStyle }}" style-hover="background:var(--sp-bg2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               <div style="width:1px;height:24px;background:var(--sp-border);margin:0 8px;"></div>
@@ -571,9 +687,11 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       navCollapsed: false,
+      authed: (typeof localStorage !== "undefined" && localStorage.getItem("ak_esign_oauth")) === "1",
+      authModalOpen: false, authBusy: false,
       tab: "envelopes",
       filter: null,
-      query: "",
+      query: "", statusSel: [], senderSel: [], fieldsOn: {}, filterChipOpen: null, fieldMenuOpen: false, page: 1,
       flowOpen: false, fStep: 0, detailId: null,
       folder: "Tax/2026",
       pickedFiles: [],
@@ -610,7 +728,7 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
-    this._onDocDown = (e) => { if (e.target && e.target.closest && e.target.closest("[data-dd]")) return; if (this.state.overflowOpen) this.setState({ overflowOpen: false }); };
+    this._onDocDown = (e) => { if (e.target && e.target.closest && e.target.closest("[data-dd]")) return; if (this.state.overflowOpen || this.state.filterChipOpen || this.state.fieldMenuOpen) this.setState({ overflowOpen: false, filterChipOpen: null, fieldMenuOpen: false }); };
     document.addEventListener("mousedown", this._onDocDown);
   }
   componentWillUnmount() { document.removeEventListener("mousedown", this._onDocDown); }
@@ -700,6 +818,30 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
+    const authVals = {
+      authed: s.authed, notAuthed: !s.authed,
+      authModalOpen: s.authModalOpen, authBusy: s.authBusy, authIdle: !s.authBusy,
+      authScopes: [
+        "Create and send envelopes on your behalf",
+        "View envelope status and download completed documents",
+        "Use your saved templates and branding",
+      ],
+      openAuthModal: () => this.setState({ authModalOpen: true, authBusy: false }),
+      cancelAuth: () => { if (!this.state.authBusy) this.setState({ authModalOpen: false }); },
+      approveAuth: () => {
+        this.setState({ authBusy: true });
+        setTimeout(() => {
+          try { localStorage.setItem("ak_esign_oauth", "1"); } catch (e) {}
+          this.setState({ authed: true, authModalOpen: false, authBusy: false });
+          this.showToast("E-signing connected \u2014 you're ready to send documents for signing");
+        }, 1400);
+      },
+      disconnectAnnature: () => {
+        try { localStorage.removeItem("ak_esign_oauth"); } catch (e) {}
+        this.setState({ authed: false, authModalOpen: false, authBusy: false, tab: "envelopes", flowOpen: false, detailId: null });
+        this.showToast("E-signing disconnected \u2014 connect again to keep sending");
+      },
+    };
     const files = DMS[s.folder] || [];
     const picked = files.filter((f) => f.type === "file" && s.pickedFiles.includes(f.name));
     const activeRecipients = s.recipients.filter((r) => r.on);
@@ -708,11 +850,19 @@ class Component extends DCLogic {
     const counts = {};
     order.forEach((k) => { counts[k] = s.envelopes.filter((e) => e.status === k).length; });
     const q = s.query.trim().toLowerCase();
+    const PER_PAGE = 10;
+    const senders = s.envelopes.map((e) => e.sender).filter((v, i, a) => a.indexOf(v) === i);
+    const DS = window.AccountKitDesignSystem_3ca8c7 || {};
     const filtered = s.envelopes.filter((e) => {
       if (s.filter && e.status !== s.filter) return false;
+      if ((s.statusSel || []).length && (s.statusSel || []).indexOf(e.status) < 0) return false;
+      if ((s.senderSel || []).length && (s.senderSel || []).indexOf(e.sender) < 0) return false;
       if (!q) return true;
       return (e.title + " " + e.client + " " + e.sender).toLowerCase().includes(q);
     });
+    const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    const page = Math.min(s.page || 1, pageCount);
+    const pageRows = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
     const det = s.envelopes.find((e) => e.id === s.detailId) || null;
     const rq = s.recipQuery.trim().toLowerCase();
     const recipMatches = rq
@@ -723,7 +873,7 @@ class Component extends DCLogic {
     const notifySummary = [s.notifyInApp ? "In-app" : null, s.notifyEmail ? "Email" : null].filter(Boolean).join(" + ") || "None";
     const stepTitles = ["Pick documents from the DMS", "Collect and send your client docs for e-signing", "Place signing fields", "Review & send", "Envelope sent"];
 
-    return {
+    return Object.assign(authVals, {
       topIntegrations: ["Annature"],
       navCollapsed: s.navCollapsed,
       toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
@@ -734,7 +884,7 @@ class Component extends DCLogic {
         { label: "Prototypes", icon: "TestTube2TestLabFilter", items: [{ label: "Vendor register" }, { label: "Marketplace" }, { label: "E-signing app" }] },
       ],
       navTo: (item) => {
-        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html" };
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html", "Practice settings": "Practice Settings.dc.html" };
         if (map[item]) window.location.href = map[item];
       },
       goHub: () => (window.location.href = "AppShell.dc.html"),
@@ -763,17 +913,61 @@ class Component extends DCLogic {
       }),
       filterPanelOpen: !!s.filterPanelOpen,
       toggleFilterPanel: () => this.setState({ filterPanelOpen: !s.filterPanelOpen }),
-      hasActiveFilters: !!q,
-      resetFilters: () => this.setState({ query: "" }),
+      filterRowVisible: !!s.filterPanelOpen || Object.keys(s.fieldsOn || {}).some((k) => (s.fieldsOn || {})[k]) || (s.statusSel || []).length > 0 || (s.senderSel || []).length > 0,
+      hasActiveFilters: (s.statusSel || []).length > 0 || (s.senderSel || []).length > 0,
+      activeFilterCount: [(s.statusSel || []).length > 0, (s.senderSel || []).length > 0].filter(Boolean).length,
+      fieldMenuOpen: !!s.fieldMenuOpen,
+      toggleFieldMenu: () => this.setState({ fieldMenuOpen: !s.fieldMenuOpen, filterChipOpen: null }),
+      filterFields: [
+        { key: "status", label: "Status", icon: "ZapLightningFlashThunder", clear: { statusSel: [] } },
+        { key: "sender", label: "Sender", icon: "UserPeoplePersonMember", clear: { senderSel: [] } },
+      ].map((ff) => ({
+        label: ff.label, icon: DS.Icon ? React.createElement(DS.Icon, { name: ff.icon, size: 16 }) : null,
+        onClick: () => this.setState(Object.assign({ fieldsOn: Object.assign({}, s.fieldsOn, { [ff.key]: !(s.fieldsOn || {})[ff.key] }), fieldMenuOpen: false }, (s.fieldsOn || {})[ff.key] ? ff.clear : {})),
+        style: "width:100%;text-align:left;background:" + ((s.fieldsOn || {})[ff.key] ? "var(--violet-50)" : "none") + ";border:none;padding:7px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + ((s.fieldsOn || {})[ff.key] ? "var(--violet-600)" : "var(--gray-700)") + ";font-weight:" + ((s.fieldsOn || {})[ff.key] ? 600 : 400) + ";cursor:pointer;",
+      })),
+      filterChips: ((s.fieldsOn || {}).status ? [{
+        label: "Status",
+        icon: DS.Icon ? React.createElement(DS.Icon, { name: "ZapLightningFlashThunder", size: 14 }) : null,
+        hasCount: (s.statusSel || []).length > 0, count: (s.statusSel || []).length,
+        open: s.filterChipOpen === "status", chevFlip: s.filterChipOpen === "status" ? "rotate(180deg)" : "none",
+        toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "status" ? null : "status", fieldMenuOpen: false }),
+        options: order.map((o) => ({
+          box: DS.CheckboxV2 ? React.createElement(DS.CheckboxV2, { checked: (s.statusSel || []).indexOf(o) > -1, label: o, onChange: () => this.setState((st) => ({ statusSel: (st.statusSel || []).indexOf(o) > -1 ? st.statusSel.filter((x) => x !== o) : (st.statusSel || []).concat([o]) })) }) : null,
+        })),
+      }] : []).concat((s.fieldsOn || {}).sender ? [{
+        label: "Sender",
+        icon: DS.Icon ? React.createElement(DS.Icon, { name: "UserPeoplePersonMember", size: 14 }) : null,
+        hasCount: (s.senderSel || []).length > 0, count: (s.senderSel || []).length,
+        open: s.filterChipOpen === "sender", chevFlip: s.filterChipOpen === "sender" ? "rotate(180deg)" : "none",
+        toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "sender" ? null : "sender", fieldMenuOpen: false }),
+        options: senders.map((o) => ({
+          box: DS.CheckboxV2 ? React.createElement(DS.CheckboxV2, { checked: (s.senderSel || []).indexOf(o) > -1, label: o, onChange: () => this.setState((st) => ({ senderSel: (st.senderSel || []).indexOf(o) > -1 ? st.senderSel.filter((x) => x !== o) : (st.senderSel || []).concat([o]) })) }) : null,
+        })),
+      }] : []),
+      resetFilters: () => this.setState({ query: "", statusSel: [], senderSel: [], filterChipOpen: null, fieldsOn: {} }),
       setQueryEvt: (e) => this.setState({ query: e.target.value }),
       envColumns: this.envColumns(),
-      envRows: filtered,
+      envRows: pageRows,
       openEnvelopeRow: (r) => this.setState({ detailId: r.id }),
       filterActive: !!s.filter,
       filterLabel: s.filter ? "Status: " + s.filter : "",
       clearFilter: () => this.setState({ filter: null }),
       query: s.query, setQuery: (v) => this.setState({ query: typeof v === "string" ? v : (v && v.target ? v.target.value : "") }),
-      resultCount: filtered.length + " of " + total + " envelopes",
+      resultCount: filtered.length === 0 ? "Showing 0 of " + total + " envelopes" : "Showing " + ((page - 1) * PER_PAGE + 1) + "\u2013" + Math.min(page * PER_PAGE, filtered.length) + " of " + filtered.length + " envelopes",
+      pgPrev: () => this.setState({ page: Math.max(1, page - 1) }),
+      pgNext: () => this.setState({ page: Math.min(pageCount, page + 1) }),
+      pgPrevDisabled: page <= 1,
+      pgNextDisabled: page >= pageCount,
+      pgPrevStyle: "height:28px;min-width:28px;padding:0 6px;border:1px solid var(--gray-200);border-radius:6px;background:white;color:" + (page <= 1 ? "var(--gray-400)" : "var(--gray-700)") + ";font-family:inherit;font-size:13px;cursor:" + (page <= 1 ? "default" : "pointer") + ";",
+      pgNextStyle: "height:28px;min-width:28px;padding:0 6px;border:1px solid var(--gray-200);border-radius:6px;background:white;color:" + (page >= pageCount ? "var(--gray-400)" : "var(--gray-700)") + ";font-family:inherit;font-size:13px;cursor:" + (page >= pageCount ? "default" : "pointer") + ";",
+      pgPages: Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => ({
+        n,
+        onClick: () => this.setState({ page: n }),
+        style: n === page
+          ? "height:28px;min-width:28px;padding:0 6px;border:none;border-radius:6px;background:var(--violet-600);color:white;font-family:inherit;font-size:13px;font-weight:600;cursor:default;"
+          : "height:28px;min-width:28px;padding:0 6px;border:1px solid var(--gray-200);border-radius:6px;background:white;color:var(--gray-700);font-family:inherit;font-size:13px;cursor:pointer;",
+      })),
       noRows: filtered.length === 0,
       rows: filtered.map((e) => ({
         title: e.title, client: e.client, status: e.status, sender: e.sender,
@@ -919,6 +1113,10 @@ class Component extends DCLogic {
       simulateDecline: () => this.resolveEnvelope(s.lastSentId, "Declined"),
 
       addProvider: () => this.showToast("Add provider — connect flow is mocked in this prototype"),
+      dpWidth: this.state.detailExpanded ? "calc(100vw - 16px)" : "900px",
+      dpMax: this.state.detailExpanded ? "calc(100vw - 16px)" : "56vw",
+      dpPeekTitle: this.state.detailExpanded ? "Side peek" : "Full width",
+      toggleDetailExpand: () => this.setState((st) => ({ detailExpanded: !st.detailExpanded })),
       detailOpen: !!det,
       closeDetail: () => this.setState({ detailId: null }),
       prevEnvelope: () => { const ix = filtered.findIndex((e) => e.id === s.detailId); if (ix > 0) this.setState({ detailId: filtered[ix - 1].id }); },
@@ -970,7 +1168,7 @@ class Component extends DCLogic {
 
       mockAction: () => this.showToast("Defaults editor — mocked in this prototype"),
       toast: s.toast,
-    };
+    });
   }
 }
 </script>

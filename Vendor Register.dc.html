@@ -31,17 +31,38 @@ body{margin:0}
     <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AppContent" hint-size="100%,100%" style="min-width:0;">
       <div style="display:flex;flex-direction:column;gap:20px;width:100%;flex:1;min-width:0;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Vendor Management</div>
+          <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Vendor Register</div>
           <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
             <button onClick="{{ openWizard }}" title="Onboard vendor" style="height:28px;width:28px;display:flex;align-items:center;justify-content:center;background:var(--violet-600);color:white;border:none;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;">+</button>
           </sc-if>
         </div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;">
-          <dc-import name="PageActionBar" views="{{ pabViews }}" available-views="{{ pabAvailableViews }}" people="{{ pabPeople }}" on-select-view="{{ pabSelectView }}" on-create-view="{{ pabCreateView }}" on-add-existing-view="{{ pabAddExisting }}" on-save-view="{{ pabSaveView }}" on-discard-view="{{ pabDiscardView }}" on-rename-view="{{ pabRenameView }}" on-duplicate-view="{{ pabDuplicateView }}" on-set-view-public="{{ pabSetPublic }}" on-share-with-person="{{ pabShareWithPerson }}" on-copy-share-link="{{ pabCopyShareLink }}" on-unfavourite-view="{{ pabUnfavourite }}" on-delete-view="{{ pabDeleteView }}" style="flex:1 1 280px;min-width:0;" hint-size="280px,36px"></dc-import>
+          <dc-import name="PageActionBar" views="{{ pabViews }}" available-views="{{ pabAvailableViews }}" people="{{ pabPeople }}" on-select-view="{{ pabSelectView }}" on-create-view="{{ pabCreateView }}" on-add-existing-view="{{ pabAddExisting }}" on-save-view="{{ pabSaveView }}" on-discard-view="{{ pabDiscardView }}" on-rename-view="{{ pabRenameView }}" on-duplicate-view="{{ pabDuplicateView }}" on-set-view-public="{{ pabSetPublic }}" on-share-with-person="{{ pabShareWithPerson }}" on-copy-share-link="{{ pabCopyShareLink }}" on-unfavourite-view="{{ pabUnfavourite }}" on-delete-view="{{ pabDeleteView }}" on-toggle-view-lock="{{ pabToggleViewLock }}" on-edit-view="{{ pabEditView }}" on-set-share-editable="{{ pabSetShareEditable }}" style="flex:1 1 280px;min-width:0;" hint-size="280px,36px"></dc-import>
           <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0;">
             <input value="{{ q }}" onChange="{{ setQEvt }}" placeholder="Search vendors" style="height:36px;flex:0 1 200px;width:200px;min-width:120px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+            <div data-dd="1" style="position:relative;flex:none;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ toggleViewsList }}" hint-size="auto,36px"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="LayoutGrid1GridWindow" size="16" hint-size="16px,16px"></x-import>Views</span></x-import>
+              <sc-if value="{{ viewsListOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:42px;z-index:30;width:300px;max-height:420px;overflow-y:auto;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:2px;">
+                  <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">Views</div>
+                  <div style="font-size:12px;color:var(--gray-500);padding:0 10px 6px;line-height:1.4;">Favourited views appear in the tab bar.</div>
+                  <sc-for list="{{ viewsListItems }}" as="vl" hint-placeholder-count="6">
+                    <div style="{{ vl.rowStyle }}">
+                      <button onClick="{{ vl.onSelect }}" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left;background:none;border:none;padding:6px 4px 6px 10px;font:inherit;cursor:pointer;">
+                        <span style="{{ vl.labelStyle }}">{{ vl.label }}</span>
+                        <sc-if value="{{ vl.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:var(--gray-500);">{{ vl.sub }}</span></sc-if>
+                      </button>
+                      <button onClick="{{ vl.onStar }}" disabled="{{ vl.locked }}" title="{{ vl.starTitle }}" style="{{ vl.starStyle }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ vl.starFill }}"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.65 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.58-4.78-4.65 6.6-.96L12 2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+                      </button>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <div style="flex:none;width:1px;height:24px;background:var(--gray-200);"></div>
             <div data-dd="1" style="position:relative;flex:none;">
               <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ toggleFilterPanel }}" hint-size="auto,36px"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Icon" name="Filter1Sort" size="16" hint-size="16px,16px"></x-import>Filter</span></x-import>
               <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
@@ -163,12 +184,27 @@ body{margin:0}
             <sc-if value="{{ fieldOnOwner }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;gap:6px;">
                 <span style="font-size:13px;color:var(--gray-500);">Owner</span>
-                <input list="vr-owners" value="{{ ownerQ }}" onChange="{{ setOwnerQEvt }}" placeholder="Type a name" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:160px;">
-                <datalist id="vr-owners">
-                  <sc-for list="{{ ownerOptions }}" as="ow" hint-placeholder-count="3">
-                    <option value="{{ ow.name }}"></option>
-                  </sc-for>
-                </datalist>
+                <div style="position:relative;">
+                  <input value="{{ ownerQ }}" onChange="{{ setOwnerQEvt }}" onFocus="{{ openOwnerDd }}" onBlur="{{ closeOwnerDd }}" placeholder="{{ ownerPlaceholder }}" autocomplete="off" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:160px;">
+                  <sc-if value="{{ ownerDdOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;top:40px;left:0;min-width:200px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 8px 24px rgba(3,7,18,0.10);padding:6px;z-index:60;max-height:240px;overflow:auto;">
+                      <sc-for list="{{ ownerMatches }}" as="ow" hint-placeholder-count="3">
+                        <div onMouseDown="{{ ow.toggle }}" style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--gray-950);cursor:pointer;" style-hover="background:var(--gray-50);">
+                          <sc-if value="{{ ow.checked }}" hint-placeholder-val="{{ false }}">
+                            <span style="width:16px;height:16px;border-radius:4px;background:var(--violet-600);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                          </sc-if>
+                          <sc-if value="{{ ow.unchecked }}" hint-placeholder-val="{{ true }}">
+                            <span style="width:16px;height:16px;border-radius:4px;border:1px solid var(--gray-300);background:white;flex:none;"></span>
+                          </sc-if>
+                          <span>{{ ow.name }}</span>
+                        </div>
+                      </sc-for>
+                      <sc-if value="{{ ownerNoMatch }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding:7px 10px;font-size:13px;color:var(--gray-400);">No matching owners</div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
               </div>
             </sc-if>
             <sc-if value="{{ fieldOnAuth }}" hint-placeholder-val="{{ false }}">
@@ -205,9 +241,6 @@ body{margin:0}
                   <sc-for list="{{ filterFields }}" as="ff" hint-placeholder-count="5">
                     <button onClick="{{ ff.onClick }}" style="{{ ff.style }}"><span style="display:flex;align-items:center;gap:8px;">{{ ff.icon }}{{ ff.label }}</span></button>
                   </sc-for>
-                  <div style="border-top:1px solid var(--gray-100);margin-top:6px;padding-top:6px;">
-                    <button onClick="{{ advancedFilter }}" style="width:100%;text-align:left;background:none;border:none;padding:7px 10px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:var(--violet-600);cursor:pointer;">+ Advanced filter</button>
-                  </div>
                 </div>
               </sc-if>
             </div>
@@ -299,18 +332,18 @@ body{margin:0}
                   <sc-if value="{{ vhEditName }}" hint-placeholder-val="{{ false }}">
                     <input value="{{ draftName }}" onChange="{{ setDraftNameEvt }}" aria-label="Vendor name" style="{{ vhNameInputStyle }}">
                   </sc-if>
-                  <sc-if value="{{ vhShowType }}" hint-placeholder-val="{{ false }}">
-                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="light-gray" hint-size="auto,24px">{{ selType }}</x-import>
-                  </sc-if>
-                  <sc-if value="{{ vhEditType }}" hint-placeholder-val="{{ false }}">
-                    <div style="flex:none;min-width:200px;">{{ draftTypeDd }}</div>
-                  </sc-if>
                   <sc-if value="{{ vhCollapsed }}" hint-placeholder-val="{{ false }}">
                     <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ selStatusColor }}" type="soft" dc-props="{{ vhSmallBadgeStyle }}" hint-size="auto,20px">{{ selStatus }}</x-import>
                   </sc-if>
                 </div>
             <div style="{{ vhChipsRowStyle }}">
-              <div style="display:flex;align-items:center;gap:8px;min-height:24px;">
+              <div style="display:flex;align-items:center;gap:8px;min-height:24px;flex:1;min-width:0;">
+                <sc-if value="{{ vhShowType }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="light-gray" hint-size="auto,24px">{{ selType }}</x-import>
+                </sc-if>
+                <sc-if value="{{ vhEditType }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex:none;min-width:200px;">{{ draftTypeDd }}</div>
+                </sc-if>
                 <sc-if value="{{ canChangeStatus }}" hint-placeholder-val="{{ false }}">
                   <div data-dd="1" style="position:relative;">
                     <button onClick="{{ toggleStatusMenu }}" onKeyDown="{{ statusChipKeyDown }}" title="{{ selStatusDesc }}" aria-haspopup="menu" aria-expanded="{{ statusMenuOpen }}" style="{{ statusBarBtnStyle }}">{{ selStatus }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -335,12 +368,12 @@ body{margin:0}
                 <sc-if value="{{ selReviewChip }}" hint-placeholder-val="{{ false }}">
                   <span style="{{ selReviewChipStyle }}">{{ selReviewChip }}</span>
                 </sc-if>
-                <sc-if value="{{ selFromMarketplace }}" hint-placeholder-val="{{ false }}">
-                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="brand" dot="{{ true }}" hint-size="auto,24px">From Marketplace</x-import>
-                </sc-if>
                 <sc-for list="{{ selBadges }}" as="sb" hint-placeholder-count="0">
                   <span style="{{ sb.style }}" title="{{ sb.title }}">{{ sb.label }}</span>
                 </sc-for>
+                <sc-if value="{{ selFromMarketplace }}" hint-placeholder-val="{{ false }}">
+                  <span style="margin-left:auto;flex:none;font-size:12px;color:var(--gray-500);">From Marketplace</span>
+                </sc-if>
               </div>
             </div>
               </div>
@@ -350,14 +383,75 @@ body{margin:0}
             <sc-for list="{{ detailTabs }}" as="dt" hint-placeholder-count="4">
               <button onClick="{{ dt.onClick }}" style="{{ dt.style }}">{{ dt.label }}</button>
             </sc-for>
+            <div data-dd="1" style="margin-left:auto;display:flex;align-items:center;position:relative;">
+              {{ footerCmtsBtn }}
+              <sc-if value="{{ rcOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;right:0;top:calc(100% + 8px);z-index:9700;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);width:400px;max-height:min(62vh, calc(100vh - 340px));overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:16px 18px;box-sizing:border-box;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="font-size:16px;font-weight:600;color:var(--gray-950);flex:1;">Comments</div>
+                    <span style="font-size:12px;color:var(--gray-500);">{{ rcCountLabel }}</span>
+                    <button onClick="{{ closeRc }}" aria-label="Close" style="height:28px;width:28px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:6px;color:var(--gray-600);cursor:pointer;" style-hover="background:var(--gray-50);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+                  </div>
+                  <sc-if value="{{ rcHasAny }}" hint-placeholder-val="{{ false }}">
+                    {{ rcAllCards }}
+                  </sc-if>
+                  <sc-if value="{{ rcNoNotes }}" hint-placeholder-val="{{ true }}">
+                    <div style="border:1px dashed var(--gray-200);border-radius:8px;padding:16px;text-align:center;font-size:13px;color:var(--gray-500);">No comments yet. Add comments from any section.</div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
           </div>
 
           <sc-if value="{{ showReauthBanner }}" hint-placeholder-val="{{ false }}">
             <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--amber-50);border-bottom:1px solid var(--amber-200);">
               <span style="font-size:13px;color:var(--gray-800);">{{ reauthBannerText }}</span>
-              <sc-if value="{{ canReauth }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ reauthNow }}" style="height:32px;padding:0 12px;border-radius:8px;background:var(--sp-brand);border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">Re-authorise scopes</button>
-              </sc-if>
+              <button onClick="{{ openScopeModal }}" style="height:32px;padding:0 12px;border-radius:8px;background:white;border:1px solid var(--amber-300);color:var(--amber-800);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">See changed scopes</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ scopeModalOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9700;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+              <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:560px;max-height:80vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:20px 24px;box-sizing:border-box;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Changed scopes</div>
+                  <div style="font-size:13px;color:var(--gray-600);">{{ scopeModalSubtitle }}</div>
+                </div>
+                <sc-if value="{{ scopeNewCount }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:12px;font-weight:600;color:var(--amber-700);text-transform:uppercase;letter-spacing:.04em;">Newly requested</div>
+                    <div style="border:1px solid var(--amber-200);background:var(--amber-50);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;">
+                      <sc-for list="{{ scopeNewList }}" as="sc3" hint-placeholder-count="1">
+                        <div style="display:flex;flex-direction:column;gap:2px;">
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:600;color:var(--gray-950);">{{ sc3.key }}</span>
+                            <span style="font-size:11px;font-weight:600;color:var(--amber-800);background:var(--amber-100);border-radius:999px;padding:1px 8px;">New</span>
+                          </div>
+                          <span style="font-size:12px;color:var(--gray-600);">{{ sc3.why }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ scopeExistingCount }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:12px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em;">Already authorised</div>
+                  <div style="border:1px solid var(--gray-200);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--background-secondary);">
+                    <sc-for list="{{ scopeExistingList }}" as="sc4" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:2px;">
+                        <span style="font-family:ui-monospace,monospace;font-size:12px;color:var(--gray-950);">{{ sc4.key }}</span>
+                        <span style="font-size:12px;color:var(--gray-600);">{{ sc4.why }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+                </sc-if>
+                <div style="display:flex;justify-content:space-between;gap:8px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeScopeModal }}" hint-size="auto,36px">Close</x-import>
+                  <sc-if value="{{ canReauth }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ reauthFromModal }}" hint-size="auto,36px">Re-authorise scopes</x-import>
+                  </sc-if>
+                </div>
+              </div>
             </div>
           </sc-if>
           <sc-if value="{{ showChangesBanner }}" hint-placeholder-val="{{ false }}">
@@ -381,33 +475,15 @@ body{margin:0}
           </sc-if>
 
           <div data-vd-scroll="1" onScroll="{{ onDetailScroll }}" style="overflow-anchor:none;flex:1;min-height:0;overflow-y:auto;padding:0 24px 8px;background:white;display:flex;flex-direction:column;gap:0;">
-          <sc-if value="{{ rcOpen }}" hint-placeholder-val="{{ false }}">
+
+          <sc-if value="{{ rcConfirm }}" hint-placeholder-val="{{ false }}">
             <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9700;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
-              <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:560px;max-height:80vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:20px 24px;box-sizing:border-box;">
-                <div style="display:flex;flex-direction:column;gap:4px;">
-                  <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Request changes</div>
-                  <div style="font-size:13px;color:var(--gray-600);">{{ rcSubtitle }}</div>
-                </div>
-                <sc-if value="{{ rcHasNotes }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;flex-direction:column;gap:16px;">
-                    <sc-for list="{{ rcGroups }}" as="g" hint-placeholder-count="2">
-                      <div style="display:flex;flex-direction:column;gap:8px;">
-                        <div style="font-size:12px;font-weight:600;color:var(--gray-500);text-transform:uppercase;letter-spacing:.04em;">{{ g.label }}</div>
-                        {{ g.rows }}
-                      </div>
-                    </sc-for>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ rcNoNotes }}" hint-placeholder-val="{{ true }}">
-                  <div style="border:1px dashed var(--gray-200);border-radius:8px;padding:16px;text-align:center;font-size:13px;color:var(--gray-500);">No section notes yet. Add notes from any section, or send an overall note on its own.</div>
-                </sc-if>
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Overall note (optional)</label>
-                  <textarea value="{{ rcOverall }}" onChange="{{ setRcOverallEvt }}" placeholder="Anything else the owner should know" style="min-height:72px;border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;resize:vertical;background:white;"></textarea>
-                </div>
-                <div style="display:flex;justify-content:space-between;gap:8px;">
-                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeRc }}" hint-size="auto,32px">Cancel</x-import>
-                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" disabled="{{ rcSendDisabled }}" on-click="{{ sendRc }}" hint-size="auto,32px">Send request</x-import>
+              <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;padding:20px 24px;box-sizing:border-box;">
+                <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Request changes?</div>
+                <div style="font-size:13px;line-height:1.5;color:var(--gray-600);">{{ rcConfirmText }}</div>
+                <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ cancelRcConfirm }}" hint-size="auto,32px">Cancel</x-import>
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmRequestChanges }}" hint-size="auto,32px">Request changes</x-import>
                 </div>
               </div>
             </div>
@@ -418,9 +494,8 @@ body{margin:0}
               <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;padding:20px 24px;box-sizing:border-box;">
                 <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Approve anyway?</div>
                 <div style="font-size:13px;line-height:1.5;color:var(--gray-600);">{{ approveConfirmText }}</div>
-                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
-                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ cancelApproveConfirm }}" hint-size="auto,32px">Cancel</x-import>
-                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ reviewNotesFromConfirm }}" hint-size="auto,32px">Review notes</x-import>
+                <div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px;">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ cancelApproveConfirm }}" hint-size="auto,32px">Cancel</x-import>
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmApproveAnyway }}" hint-size="auto,32px">Approve anyway</x-import>
                 </div>
               </div>
@@ -446,21 +521,24 @@ body{margin:0}
           <div id="vd-sec-details" style="position:relative;padding:16px 0;border-bottom:1px solid var(--sp-border);display:flex;flex-direction:column;gap:16px;">
             {{ nsBarDetails }}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="font-size:18px;font-weight:600;color:var(--sp-text);">Details</div>
-              {{ nsDetails }}
+              <div style="flex:1;min-width:0;font-size:18px;font-weight:600;color:var(--sp-text);">Details</div>
               <sc-if value="{{ showDetailsEdit }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ startEdit }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--sp-brand);cursor:pointer;">Edit</button>
               </sc-if>
+              {{ nsDetails }}
             </div>
             {{ ncDetails }}
             <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}">
               <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:12px;">
+                <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Vendor name</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selName }}</span></div>
+                <div style="display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ACN</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selAcn }}</span></div>
+                <div style="display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ABN</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selAbn }}</span></div>
                 <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Description</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);text-wrap:pretty;">{{ selDescription }}</span></div>
                 <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Web address</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);"><sc-if value="{{ selHasWeb }}" hint-placeholder-val="{{ false }}"><a href="{{ selWebHref }}" target="_blank" rel="noopener" style="color:var(--sp-brand);">{{ selWeb }}</a></sc-if><sc-if value="{{ selNoWeb }}" hint-placeholder-val="{{ true }}"><span style="color:var(--sp-text2);">—</span></sc-if></span></div>
                 <div style="display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Contact</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selContactName }}</span></div>
                 <div style="display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Email</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);"><sc-if value="{{ selHasEmail }}" hint-placeholder-val="{{ false }}"><a href="{{ selMailto }}" style="color:var(--sp-brand);">{{ selContactEmail }}</a></sc-if><sc-if value="{{ selNoEmail }}" hint-placeholder-val="{{ true }}"><span style="color:var(--sp-text2);">—</span></sc-if></span></div>
                 <div style="display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Phone</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);"><sc-if value="{{ selHasPhone }}" hint-placeholder-val="{{ false }}"><a href="{{ selTel }}" style="color:var(--sp-brand);">{{ selContactPhone }}</a></sc-if><sc-if value="{{ selNoPhone }}" hint-placeholder-val="{{ true }}"><span style="color:var(--sp-text2);">—</span></sc-if></span></div>
-                <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Street address</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selStreet }}</span></div>
+                <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Business address</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selStreet }}</span></div>
                 <div style="grid-column:1 / -1;display:flex;align-items:flex-start;"><span style="flex:0 0 168px;padding:0 12px;box-sizing:border-box;font-size:14px;font-weight:600;color:var(--sp-text2);line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Postal address</span><span style="flex:1;min-width:0;padding:0;font-size:14px;line-height:20px;color:var(--sp-text);">{{ selPostal }}</span></div>
               </div>
               <sc-if value="{{ selMktApp }}" hint-placeholder-val="{{ false }}">
@@ -494,7 +572,15 @@ body{margin:0}
                     <input type="tel" value="{{ draftContactPhone }}" onChange="{{ setDraftContactPhoneEvt }}" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
                   </div>
                   <div style="display:flex;flex-direction:column;gap:6px;">
-                    <div style="font-size:14px;font-weight:500;color:var(--gray-950);">Street address</div>
+                    <div style="font-size:14px;font-weight:500;color:var(--gray-950);">ACN</div>
+                    <input value="{{ draftAcn }}" onChange="{{ setDraftAcnEvt }}" placeholder="e.g. 604 331 907" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:14px;font-weight:500;color:var(--gray-950);">ABN</div>
+                    <input value="{{ draftAbn }}" onChange="{{ setDraftAbnEvt }}" placeholder="e.g. 88 604 331 907" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:14px;font-weight:500;color:var(--gray-950);">Business address</div>
                     <input value="{{ draftStreet }}" onChange="{{ setDraftStreetEvt }}" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
                   </div>
                   <div style="display:flex;flex-direction:column;gap:6px;">
@@ -513,11 +599,16 @@ body{margin:0}
           <div id="vd-sec-dd" style="position:relative;padding:16px 0;border-bottom:1px solid var(--sp-border);display:flex;flex-direction:column;gap:16px;">
             {{ nsBarDd }}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="font-size:18px;font-weight:600;color:var(--sp-text);">Due diligence</div>
-              {{ nsDd }}
+              <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;">
+                <div style="font-size:18px;font-weight:600;color:var(--sp-text);">Due diligence</div>
+                <sc-if value="{{ usingGeneralTemplate }}" hint-placeholder-val="{{ false }}">
+                  <span title="This vendor type has no template of its own, so the General template applies" style="font-size:11px;font-weight:600;color:var(--gray-500);background:var(--gray-100);border-radius:999px;padding:2px 9px;white-space:nowrap;">Using General template</span>
+                </sc-if>
+              </div>
               <sc-if value="{{ showDdSummaryEdit }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ ddSummaryEdit }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--sp-brand);cursor:pointer;">{{ ddSummaryEditLabel }}</button>
               </sc-if>
+              {{ nsDd }}
             </div>
             {{ ncDd }}
             <sc-if value="{{ showPanelSummary }}" hint-placeholder-val="{{ false }}">
@@ -547,7 +638,7 @@ body{margin:0}
                         </div>
                       </sc-if>
                       <sc-if value="{{ a.editText }}" hint-placeholder-val="{{ false }}">
-                        <input value="{{ a.editValue }}" onChange="{{ a.onChange }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;" />
+                        <input value="{{ a.editValue }}" onChange="{{ a.onChange }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
                       </sc-if>
                       <sc-if value="{{ a.note }}" hint-placeholder-val="{{ false }}">
                         <div style="font-size:13px;line-height:18px;color:var(--gray-700);background:var(--sp-bg2);border-radius:8px;padding:8px 12px;">{{ a.note }}</div>
@@ -591,11 +682,11 @@ body{margin:0}
           <div id="vd-sec-reviews" style="position:relative;padding:16px 0;border-bottom:1px solid var(--sp-border);display:flex;flex-direction:column;gap:16px;">
             {{ nsBarReviews }}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="font-size:18px;font-weight:600;color:var(--sp-text);">Risk &amp; review</div>
-              {{ nsReviews }}
+              <div style="flex:1;min-width:0;font-size:18px;font-weight:600;color:var(--sp-text);">Risk &amp; review</div>
               <sc-if value="{{ showRrEdit }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ startRrEdit }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:var(--sp-brand);cursor:pointer;">Edit</button>
               </sc-if>
+              {{ nsReviews }}
             </div>
             {{ ncReviews }}
             <div style="display:flex;flex-direction:column;gap:16px;">
@@ -698,7 +789,7 @@ body{margin:0}
           <div id="vd-sec-signoff" style="position:relative;padding:16px 0;border-bottom:1px solid var(--sp-border);display:flex;flex-direction:column;gap:16px;">
             {{ nsBarSignoff }}
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="font-size:18px;font-weight:600;color:var(--sp-text);">Sign-off</div>
+              <div style="flex:1;min-width:0;font-size:18px;font-weight:600;color:var(--sp-text);">Sign-off</div>
               {{ nsSignoff }}
             </div>
             {{ ncSignoff }}
@@ -793,7 +884,7 @@ body{margin:0}
                       <button onClick="{{ rvc.onClick }}" style="{{ rvc.style }}">{{ rvc.label }}</button>
                     </sc-for>
                   </div>
-                  <input value="{{ revQNote }}" onChange="{{ setRevQNoteEvt }}" placeholder="Note (optional)" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;" />
+                  <input value="{{ revQNote }}" onChange="{{ setRevQNoteEvt }}" placeholder="Note (optional)" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
                   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
                     <button onClick="{{ toggleRevPicker }}" style="background:none;border:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--violet-600);cursor:pointer;">Link document</button>
                     <button onClick="{{ toggleRevContext }}" style="background:none;border:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--violet-600);cursor:pointer;">{{ revContextLabel }}</button>
@@ -893,7 +984,7 @@ body{margin:0}
                   </div>
                 </sc-if>
                 <sc-for list="{{ footerSecondaries }}" as="fsec" hint-placeholder-count="1">
-                  <button onClick="{{ fsec.onClick }}" style="{{ fsec.style }}">{{ fsec.label }}</button>
+                  <button onClick="{{ fsec.onClick }}" title="{{ fsec.title }}" style="{{ fsec.style }}">{{ fsec.label }}</button>
                 </sc-for>
                 <sc-if value="{{ hasFooterPrimary }}" hint-placeholder-val="{{ false }}">
                   <button onClick="{{ footerPrimaryClick }}" style="{{ footerPrimaryStyle }}">{{ footerPrimaryLabel }}</button>
@@ -931,16 +1022,15 @@ body{margin:0}
               <div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;">
                 <div style="display:flex;align-items:center;gap:8px;min-width:0;">
                   <div style="{{ wzhNameStyle }}">{{ wizHeaderName }}</div>
-                  <sc-if value="{{ wzhShowType }}" hint-placeholder-val="{{ false }}">
-                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="light-gray" hint-size="auto,24px">{{ wizType }}</x-import>
-                  </sc-if>
                   <sc-if value="{{ wzhCollapsed }}" hint-placeholder-val="{{ false }}">
                     <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="orange" type="soft" dc-props="{{ vhSmallBadgeStyle }}" hint-size="auto,20px">{{ wizStatusLabel }}</x-import>
                   </sc-if>
                 </div>
                 <div style="{{ wzhChipsRowStyle }}">
+                  <sc-if value="{{ wzhShowType }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Tag" tone="light-gray" hint-size="auto,24px">{{ wizType }}</x-import>
+                  </sc-if>
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="orange" type="soft" dc-props="{{ statusChipStyle }}" hint-size="auto,24px">{{ wizStatusLabel }}</x-import>
-                  <span style="{{ wzhStepChipStyle }}">{{ wzhStepChip }}</span>
                 </div>
               </div>
             </div>
@@ -1017,14 +1107,24 @@ body{margin:0}
                     <input type="tel" value="{{ wizContactPhone }}" onChange="{{ setWizContactPhoneEvt }}" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
                   </div>
                 </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div style="display:flex;flex-direction:column;gap:5px;">
+                    <label style="font-size:12px;font-weight:600;color:var(--gray-500);">ACN</label>
+                    <input value="{{ wizAcn }}" onChange="{{ setWizAcnEvt }}" placeholder="e.g. 604 331 907" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px;">
+                    <label style="font-size:12px;font-weight:600;color:var(--gray-500);">ABN</label>
+                    <input value="{{ wizAbn }}" onChange="{{ setWizAbnEvt }}" placeholder="e.g. 88 604 331 907" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
+                  </div>
+                </div>
                 <div style="display:flex;flex-direction:column;gap:5px;">
-                  <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Street address</label>
+                  <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Business address</label>
                   <input value="{{ wizStreet }}" onChange="{{ setWizStreetEvt }}" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Postal address</label>
                   <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-700);cursor:pointer;">
-                    <input type="checkbox" checked="{{ wizPostalSame }}" onChange="{{ toggleWizPostalSame }}" style="width:16px;height:16px;accent-color:var(--violet-600);">Same as street address
+                    <input type="checkbox" checked="{{ wizPostalSame }}" onChange="{{ toggleWizPostalSame }}" style="width:16px;height:16px;accent-color:var(--violet-600);">Same as business address
                   </label>
                   <sc-if value="{{ wizPostalEditable }}" hint-placeholder-val="{{ true }}">
                     <input value="{{ wizPostal }}" onChange="{{ setWizPostalEvt }}" style="height:40px;border:1px solid var(--gray-200);border-radius:8px;padding:0 12px;font-family:inherit;font-size:14px;color:var(--gray-950);background:white;">
@@ -1320,11 +1420,11 @@ class Component extends DCLogic {
     const now = "2026-08-03";
     const role0 = this.normRole(props.role || "practice_admin");
     this.state = { navCollapsed: false,
-      noteSec: null, noteText: "", noteEditId: null, rcOpen: false, rcOverall: "", approveNoteConfirm: false,
+      noteSec: null, noteText: "", noteEditId: null, noteReplyOpen: null, rcOpen: false, rcOverall: "", approveNoteConfirm: false,
       role: role0,
       templates: T,
       vendors: [
-        { id: 1, name: "Hartley & Dunn Legal", type: "Legal", contactName: "Mark Hartley", contactEmail: "mark@hartleydunn.com.au", contactPhone: "03 9412 8830", owner: "Priya Nair", status: "Current", authorised: "2026-02-12", cadence: "Annual", nextReview: "2027-02-12", template: "Professional services", risk: "Medium", riskNote: "Holds client-sensitive matters.", web: "hartleydunn.com.au", description: "Boutique commercial law firm we brief for trust deed reviews and client disputes.", street: "Level 4, 120 Collins St, Melbourne VIC 3000", postalSame: true, reminder: "Priya Nair",
+        { id: 1, name: "Hartley & Dunn Legal", type: "Legal", contactName: "Mark Hartley", contactEmail: "mark@hartleydunn.com.au", contactPhone: "03 9412 8830", acn: "612 447 903", abn: "31 612 447 903", owner: "Priya Nair", status: "Current", authorised: "2026-02-12", cadence: "Annual", nextReview: "2027-02-12", template: "Professional services", risk: "Medium", riskNote: "Holds client-sensitive matters.", web: "hartleydunn.com.au", description: "Boutique commercial law firm we brief for trust deed reviews and client disputes.", street: "Level 4, 120 Collins St, Melbourne VIC 3000", postalSame: true, reminder: "Priya Nair",
           answers: { contract: "Yes", dataloc: "Matter files in LEAP (Sydney) and their office", subproc: "None", access: "Yes", scopes: "Yes", pi: "Yes", conflict: "Yes", scope: "Trust deed reviews and disputes" },
           notes: { access: "Access limited to the matters we brief them on." },
           docs: { pi: ["PI insurance schedule.pdf"], contract: ["Engagement letter 2026.docx"] },
@@ -1332,7 +1432,9 @@ class Component extends DCLogic {
           riskNotes: { compliance: "Client-privileged material — confidentiality deed on file." },
           approvedBy: "Priya Nair", approvedOn: "2026-02-12", reviews: [],
           audit: [{ d: "2026-02-12", action: "Onboarding signed off — vendor authorised", actor: "Priya Nair", comment: "Insurance certificate and engagement letter on file." }, { d: "2026-02-10", action: "Vendor created as draft", actor: "Priya Nair" }] },
-        { id: 3, name: "Xero", type: "Software", contactName: "Partner support", contactEmail: "partners@xero.com", contactPhone: "—", owner: "Priya Nair", status: "Current", reauthRequired: true, authorised: "2024-08-30", cadence: "Annual", anchor: "2024-08-30", nextReview: "2026-08-30", template: "Software provider", risk: "Medium", riskNote: "Holds ledger data for most clients.", web: "xero.com", description: "Cloud general ledger for most business clients; practice ledger and reporting.", reminder: "Priya Nair",
+        { id: 3, name: "Xero", type: "Software", contactName: "Partner support", contactEmail: "partners@xero.com", contactPhone: "—", acn: "127 081 411", abn: "89 127 081 411", owner: "Priya Nair", status: "Current", reauthRequired: true,
+          scopes: [{ key: "accounting.transactions.read", why: "Read ledger transactions for reporting and workpapers" }, { key: "accounting.contacts.read", why: "Match clients to their Xero contacts" }, { key: "accounting.reports.read", why: "Pull financial reports at period end" }, { key: "payroll.read", why: "Read payroll runs and employee pay data", isNew: true }],
+          authorised: "2024-08-30", cadence: "Annual", anchor: "2024-08-30", nextReview: "2026-08-30", template: "Software provider", risk: "Medium", riskNote: "Holds ledger data for most clients.", web: "xero.com", description: "Cloud general ledger for most business clients; practice ledger and reporting.", reminder: "Priya Nair",
           answers: { contract: "Yes", dataloc: "Global (AWS, primary ap-southeast-2)", subproc: "AWS, Stripe, Twilio", access: "Yes", scopes: "Yes", uptime: "99.97% trailing 12 months", breach: "Yes", offboard: "Yes" },
           notes: { scopes: "payroll.read newly requested — see the re-authorisation flag." },
           docs: { breach: ["ISO 27001 certificate.pdf"] },
@@ -1342,16 +1444,16 @@ class Component extends DCLogic {
           approvedBy: "Priya Nair", approvedOn: "2024-08-30",
           reviews: [{ d: "2025-08-30", by: "Priya Nair", scores: { security: 5, pricing: 4, service: 4 }, comment: "SOC 2 Type II report refreshed. Price increase absorbed." }],
           audit: [{ d: "2026-08-02", action: "Re-authorisation required — Xero changed the data it can access", actor: "System", comment: "New scope requested: payroll.read. Re-authorise to keep using this integration." }, { d: "2025-08-30", action: "Review signed off", actor: "Priya Nair", comment: "SOC 2 Type II report refreshed. Price increase absorbed." }, { d: "2024-08-30", action: "Onboarding signed off — vendor authorised", actor: "Priya Nair" }] },
-        { id: 4, name: "Annature", type: "Software", contactName: "Corey Cacic", contactEmail: "support@annature.com.au", contactPhone: "—", owner: "Cuong Tran", status: "Draft", authorised: null, cadence: "Annual", nextReview: null, template: "Software provider", risk: "Medium", riskNote: "Handles signed client documents.", web: "annature.com.au", description: "E-signing trial — evaluated as a second provider for engagement letters.", reminder: "Cuong Tran",
+        { id: 4, name: "Annature", type: "Software", contactName: "Corey Cacic", contactEmail: "support@annature.com.au", contactPhone: "—", acn: "637 785 313", abn: "48 637 785 313", owner: "Cuong Tran", status: "Draft", authorised: null, cadence: "Annual", nextReview: null, template: "Software provider", risk: "Medium", riskNote: "Handles signed client documents.", web: "annature.com.au", description: "E-signing trial — evaluated as a second provider for engagement letters.", reminder: "Cuong Tran",
           answers: { contract: "Yes", dataloc: "Sydney, Australia", access: "Yes", scopes: "", breach: "", uptime: "", offboard: "" },
           approvedBy: null, approvedOn: null, reviews: [],
           audit: [{ d: "2026-07-28", action: "Vendor created as draft", actor: "Cuong Tran", comment: "Trialling as a second e-signing provider." }] },
-        { id: 6, name: "Brown's Bookkeeping", type: "Bookkeeping", contactName: "Alice Brown", contactEmail: "alice@brownsbk.com.au", contactPhone: "0403 511 977", owner: "Trinh Vo", status: "Legacy", authorised: "2023-05-20", cadence: "No review", nextReview: null, template: "Professional services", risk: "Low", riskNote: "Engagement ended.", web: "brownsbk.com.au", description: "Bookkeeping overflow partner — engagement ended June 2026, records retained.", reminder: "Trinh Vo",
+        { id: 6, name: "Brown's Bookkeeping", type: "Bookkeeping", contactName: "Alice Brown", contactEmail: "alice@brownsbk.com.au", contactPhone: "0403 511 977", abn: "71 442 806 235", owner: "Trinh Vo", status: "Legacy", authorised: "2023-05-20", cadence: "No review", nextReview: null, template: "Professional services", risk: "Low", riskNote: "Engagement ended.", web: "brownsbk.com.au", description: "Bookkeeping overflow partner — engagement ended June 2026, records retained.", reminder: "Trinh Vo",
           answers: { contract: "Yes", dataloc: "Their office and our XPM", access: "Yes", scopes: "Yes", pi: "Yes", conflict: "Yes", scope: "Client bookkeeping overflow" },
           riskAnswers: { dataSensitivity: "Medium", businessImpact: "Low", securityPosture: "Medium", concentration: "Low", compliance: "Low" },
           approvedBy: "Trinh Vo", approvedOn: "2023-05-20", reviews: [],
           audit: [{ d: "2026-06-30", action: "Status changed to Legacy", actor: "Trinh Vo", comment: "Engagement ended June 2026 — bookkeeping brought in-house." }, { d: "2023-05-20", action: "Onboarding signed off — vendor authorised", actor: "Trinh Vo" }] },
-        { id: 7, name: "AK E-signing", type: "Software", contactName: "Partner success", contactEmail: "partners@accountkit.com.au", contactPhone: "—", owner: "Sam Lee", status: "Current", source: "Marketplace", authorised: "2026-02-18", cadence: "Annual", anchor: "2026-07-15", nextReview: "2027-07-15", template: "Software provider", risk: "Low", riskNote: "First-party AccountKit app — data stays within the practice's own AccountKit tenant.", web: "accountkit.com.au/marketplace/e-signing", description: "E-signing integration authorised from the Marketplace — sends documents from the DMS for signing and files signed copies back automatically.", reminder: "Sam Lee",
+        { id: 7, name: "AK E-signing", type: "Software", contactName: "Partner success", contactEmail: "partners@accountkit.com.au", contactPhone: "—", acn: "619 458 210", abn: "42 619 458 210", owner: "Sam Lee", status: "Current", source: "Marketplace", authorised: "2026-02-18", cadence: "Annual", anchor: "2026-07-15", nextReview: "2027-07-15", template: "Software provider", risk: "Low", riskNote: "First-party AccountKit app — data stays within the practice's own AccountKit tenant.", web: "accountkit.com.au/marketplace/e-signing", description: "E-signing integration authorised from the Marketplace — sends documents from the DMS for signing and files signed copies back automatically.", reminder: "Sam Lee",
           connection: "none", pendingScopes: [], reauthRequired: false,
           scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
           answers: { contract: "N/A", dataloc: "Sydney, Australia (AWS ap-southeast-2)", subproc: "AWS", access: "Yes", scopes: "Yes", breach: "Yes", uptime: "99.95% SLA", offboard: "Yes" },
@@ -1363,7 +1465,7 @@ class Component extends DCLogic {
           riskNotes: { dataSensitivity: "Reads and writes signed engagement documents only." },
           approvedBy: "Sam Lee", approvedOn: "2026-02-18", reviews: [],
           audit: [{ d: "2026-02-18", action: "Onboarding signed off — vendor authorised", actor: "Sam Lee", comment: "Enabled from the Marketplace." }, { d: "2026-02-15", action: "Pushed from Marketplace authorisation", actor: "System", comment: "Enabled for the org by Sam Lee. Arrived with scopes and security details pre-filled." }] },
-        { id: 10, name: "Meridian IT Partners", type: "IT", contactName: "Dave Okafor", contactEmail: "dave@meridianit.com.au", contactPhone: "1300 555 018", owner: "Sam Lee", status: "Current", authorised: "2024-06-14", cadence: "Annual", anchor: "2024-06-14", nextReview: "2026-06-14", template: "Software provider", risk: "High", riskNote: "Managed IT provider — holds admin credentials for our whole environment.", web: "meridianit.com.au", description: "Managed IT provider — infrastructure, helpdesk and security monitoring.", street: "Suite 2, 44 Miller St, North Sydney NSW 2060", postalSame: true, reminder: "Sam Lee",
+        { id: 10, name: "Meridian IT Partners", type: "IT", contactName: "Dave Okafor", contactEmail: "dave@meridianit.com.au", contactPhone: "1300 555 018", acn: "598 214 006", abn: "27 598 214 006", owner: "Sam Lee", status: "Current", authorised: "2024-06-14", cadence: "Annual", anchor: "2024-06-14", nextReview: "2026-06-14", template: "Software provider", risk: "High", riskNote: "Managed IT provider — holds admin credentials for our whole environment.", web: "meridianit.com.au", description: "Managed IT provider — infrastructure, helpdesk and security monitoring.", street: "Suite 2, 44 Miller St, North Sydney NSW 2060", postalSame: true, reminder: "Sam Lee",
           certs: [{ cert: "SOC 2", other: "", status: "Held", expiry: "2026-12-31", notes: "Type II report on file", docs: [] }],
           riskAnswers: { dataSensitivity: "High", businessImpact: "High", securityPosture: "Medium", concentration: "High", compliance: "Medium" },
           riskNotes: { concentration: "Single provider for all infrastructure — exit plan drafted." },
@@ -1373,7 +1475,7 @@ class Component extends DCLogic {
           reviewDraft: { started: "2026-07-28", by: "Sam Lee", idx: 5, answers: { dataSensitivity: "High", businessImpact: "High", securityPosture: "Medium", concentration: "High", compliance: "Medium" }, notes: { securityPosture: "Essential Eight maturity level 2 — improvement plan in place.", concentration: "Single provider for all infrastructure — exit plan drafted." }, docs: {}, rating: "High", rationale: "Admin-level access to every system. Posture is acceptable but concentration risk remains high.", nextDate: "2027-06-14", completed: true },
           reviews: [{ d: "2025-06-14", by: "Priya Nair", ratings: { dataSensitivity: "High", businessImpact: "High", securityPosture: "Medium", concentration: "High", compliance: "Medium" }, rating: "High", rationale: "Acceptable controls, high inherent risk from privileged access.", outcome: "Signed off" }],
           audit: [{ d: "2026-07-28", action: "Review answers completed — ready for approver sign-off", actor: "Sam Lee" }, { d: "2026-07-28", action: "Review started", actor: "Sam Lee" }, { d: "2025-06-14", action: "Review signed off — rated High", actor: "Priya Nair" }, { d: "2024-06-14", action: "Onboarding signed off — vendor authorised", actor: "Priya Nair" }] },
-        { id: 11, name: "CloudVault Backup", type: "Software", contactName: "Support desk", contactEmail: "help@cloudvault.io", contactPhone: "—", owner: "Sam Lee", status: "Suspended", authorised: "2025-03-02", cadence: "Annual", anchor: "2025-03-02", nextReview: "2027-03-02", template: "Software provider", risk: "High", riskNote: "Holds encrypted backups of the whole practice.", web: "cloudvault.io", description: "Encrypted cloud backup for the practice file server and workstations.", reminder: "Sam Lee",
+        { id: 11, name: "CloudVault Backup", type: "Software", contactName: "Support desk", contactEmail: "help@cloudvault.io", contactPhone: "—", abn: "64 611 902 447", owner: "Sam Lee", status: "Suspended", authorised: "2025-03-02", cadence: "Annual", anchor: "2025-03-02", nextReview: "2027-03-02", template: "Software provider", risk: "High", riskNote: "Holds encrypted backups of the whole practice.", web: "cloudvault.io", description: "Encrypted cloud backup for the practice file server and workstations.", reminder: "Sam Lee",
           certs: [{ cert: "ISO 27001", other: "", status: "Held", expiry: "2026-10-01", notes: "Renewal due soon", docs: ["ISO 27001 certificate.pdf"] }],
           riskAnswers: { dataSensitivity: "High", businessImpact: "High", securityPosture: "Medium", concentration: "Medium", compliance: "Medium" },
           riskNotes: { securityPosture: "Client-side encryption — keys held by us, not the vendor." },
@@ -1381,7 +1483,7 @@ class Component extends DCLogic {
           approvedBy: "Luke Marshall", approvedOn: "2025-03-02", answersFrom: { d: "2026-03-02", by: "Priya Nair" },
           reviews: [{ d: "2026-03-02", by: "Priya Nair", ratings: { dataSensitivity: "High", businessImpact: "High", securityPosture: "Medium", concentration: "Medium", compliance: "Medium" }, rating: "High", rationale: "Controls adequate at review time.", outcome: "Signed off" }],
           audit: [{ d: "2026-07-31", action: "Suspend vendor — status is now Suspended", actor: "Sam Lee", comment: "CloudVault disclosed a security incident affecting their EU region. Use paused while their forensic report is reviewed — restore tests on hold." }, { d: "2026-03-02", action: "Review signed off — rated High", actor: "Priya Nair" }, { d: "2025-03-02", action: "Onboarding signed off — vendor authorised", actor: "Luke Marshall" }] },
-        { id: 14, name: "CloudDocs Signing", type: "Software", contactName: "Partner desk", contactEmail: "partners@clouddocs.io", contactPhone: "—", owner: "Cuong Tran", status: "Pending approval", submittedBy: "Cuong Tran", approver: "Priya Nair", source: "Manual", authorised: null, cadence: "Annual", anchor: "2026-08-04", nextReview: null, template: "Software provider", risk: "Low", riskNote: "Evaluated as a backup e-signing provider — low data sensitivity.", web: "clouddocs.io", description: "Backup e-signing provider being evaluated alongside AK E-signing.", reminder: "Cuong Tran",
+        { id: 14, name: "CloudDocs Signing", type: "Software", contactName: "Partner desk", contactEmail: "partners@clouddocs.io", contactPhone: "—", acn: "604 331 907", abn: "88 604 331 907", owner: "Cuong Tran", status: "Pending approval", submittedBy: "Cuong Tran", approver: "Priya Nair", source: "Manual", authorised: null, cadence: "Annual", anchor: "2026-08-04", nextReview: null, template: "Software provider", risk: "Low", riskNote: "Evaluated as a backup e-signing provider — low data sensitivity.", web: "clouddocs.io", description: "Backup e-signing provider being evaluated alongside AK E-signing.", reminder: "Cuong Tran",
           answers: { contract: "Yes", dataloc: "Sydney, Australia (AWS ap-southeast-2)", subproc: "AWS", access: "Yes", scopes: "Yes", breach: "Yes", uptime: "99.9% SLA", offboard: "Yes" },
           riskAnswers: { dataSensitivity: "Low", businessImpact: "Low", securityPosture: "Medium", concentration: "Low", compliance: "Low" },
           approvedBy: null, approvedOn: null, reviews: [],
@@ -1393,20 +1495,10 @@ class Component extends DCLogic {
       pinnedCols: [], colDragKey: null, colDragOver: null, tblScrolled: false, collapsedGroups: {},
       visibleCols: { PHONE: false, EMAIL: false, CADENCE: false, RISK: false }, tblW: 0, viewsMenuOpen: false, groupMenuOpen: false, groupKey: "none", wrapW: 1200, fieldMenuOpen: false, fieldQuery: "", fieldsOn: {}, authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", ownerQ: "",
       customViews: [
-        { id: "cv1", label: "High-risk vendors", shared: true, sharedWith: [],
-          config: {
-            filters: { statusSel: [], typeSel: [], riskSel: ["High"], ownerQ: "", authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", fieldsOn: { risk: true } },
-            columns: { order: ["VENDOR", "TYPE", "DESCRIPTION", "STATUS", "OWNER", "AUTHORISED", "NEXT REVIEW", "CONTACT", "PHONE", "EMAIL", "CADENCE", "RISK"], visible: { PHONE: false, EMAIL: false, CADENCE: false }, pinned: [] },
-            sort: { key: "VENDOR", dir: 1 }, group: "none",
-          } },
-        { id: "cv2", label: "Software by status", shared: false, sharedWith: ["Priya Nair"],
-          config: {
-            filters: { statusSel: [], typeSel: ["Software"], riskSel: [], ownerQ: "", authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", fieldsOn: { type: true } },
-            columns: { order: ["VENDOR", "TYPE", "DESCRIPTION", "STATUS", "OWNER", "AUTHORISED", "NEXT REVIEW", "CONTACT", "PHONE", "EMAIL", "CADENCE", "RISK"], visible: { PHONE: false, EMAIL: false, CADENCE: false, RISK: false }, pinned: [] },
-            sort: { key: "VENDOR", dir: 1 }, group: "status",
-          } },
-      ],
-      favourites: ["all", "cv1", "cv2"], activeView: "all", mSearchOpen: false, tsOpen: false, tsSection: "root", winW: 1200,
+        { id: "v-software", label: "Software register", description: "All software vendors, grouped by owner. Shared with the whole practice.", createdBy: "Trinh Vo", shared: true, sharedWith: [], shareEditable: true, viewLocked: false,
+          config: { filters: { statusSel: [], typeSel: ["Software"], riskSel: [], ownerQ: "", authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", fieldsOn: { type: true } }, columns: { order: ["VENDOR", "TYPE", "DESCRIPTION", "STATUS", "OWNER", "AUTHORISED", "NEXT REVIEW", "CONTACT", "PHONE", "EMAIL", "CADENCE", "RISK"], visible: { PHONE: false, EMAIL: false, CADENCE: false, RISK: false }, pinned: [] }, sort: { key: "VENDOR", dir: 1 }, group: "owner" } },
+      ], defaultViewId: "all",
+      favourites: ["all"], activeView: "all", mSearchOpen: false, tsOpen: false, tsSection: "root", winW: 1200,
       selId: null, detailOpen: false, detailTab: "details", editing: false, draft: {},
       wizardOpen: false, wizStep: 0, wiz: this.blankWiz(now), typeMenuOpen: false, typeQuery: "", pendingType: null,
       newTplOpen: false, newTplName: "", newTplBase: "General supplier",
@@ -1433,11 +1525,13 @@ class Component extends DCLogic {
     }
   }
   componentDidMount() {
+    const dv = this.state.customViews.find((c) => c.id === this.state.defaultViewId);
+    if (dv) this.applyConfig(dv.config, { activeView: dv.id });
     this._onDocDown = (e) => {
       if (e.target && e.target.closest && e.target.closest("[data-dd]")) return;
       const st = this.state;
-      if (st.viewsMenuOpen || st.groupMenuOpen || st.overflowOpen || st.fieldMenuOpen || st.filterChipOpen || st.statusMenuOpen || st.typeMenuOpen || st.openSelKey || st.footerMenuOpen || st.tsOpen)
-        this.setState({ viewsMenuOpen: false, groupMenuOpen: false, overflowOpen: false, fieldMenuOpen: false, filterChipOpen: null, statusMenuOpen: false, typeMenuOpen: false, openSelKey: null, footerMenuOpen: false, tsOpen: false });
+      if (st.viewsMenuOpen || st.groupMenuOpen || st.overflowOpen || st.fieldMenuOpen || st.filterChipOpen || st.statusMenuOpen || st.typeMenuOpen || st.openSelKey || st.footerMenuOpen || st.tsOpen || st.viewsListOpen || st.noteSec)
+        this.setState({ viewsListOpen: false, viewsMenuOpen: false, groupMenuOpen: false, overflowOpen: false, fieldMenuOpen: false, filterChipOpen: null, statusMenuOpen: false, typeMenuOpen: false, openSelKey: null, footerMenuOpen: false, tsOpen: false, noteSec: null, noteText: "", noteEditId: null });
     };
     document.addEventListener("mousedown", this._onDocDown);
     this._propRole = this.props.role != null ? this.normRole(this.props.role) : null;
@@ -1476,7 +1570,7 @@ class Component extends DCLogic {
   blankWiz(today) {
     return {
       name: "", web: "", description: "", type: "Software",
-      contactName: "", contactEmail: "", contactPhone: "", street: "", postal: "", postalSame: false,
+      contactName: "", contactEmail: "", contactPhone: "", acn: "", abn: "", street: "", postal: "", postalSame: false,
       answers: {}, notes: {}, notesOpen: {}, na: {}, docs: {}, pickerFor: null, scopesOpen: false,
       certs: [{ cert: "ISO 27001", other: "", status: "Held", expiry: "", notes: "", docs: [], pickerOpen: false }],
       riskAnswers: {}, riskNotes: {}, risk: "", rationale: "",
@@ -1490,7 +1584,7 @@ class Component extends DCLogic {
   // A view is a saved combination of exactly four things: filters, column config, sort, grouping.
   defaultConfig() {
     return {
-      filters: { statusSel: [], typeSel: [], riskSel: [], ownerQ: "", authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", fieldsOn: {} },
+      filters: { statusSel: [], typeSel: [], riskSel: [], ownerQ: "", ownerSel: [], authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", fieldsOn: {} },
       columns: { order: this.allCols(), visible: { PHONE: false, EMAIL: false, CADENCE: false, RISK: false }, pinned: [] },
       sort: { key: "VENDOR", dir: 1 },
       group: "none",
@@ -1499,7 +1593,7 @@ class Component extends DCLogic {
   captureConfig() {
     const s = this.state;
     return {
-      filters: { statusSel: s.statusSel.slice(), typeSel: s.typeSel.slice(), riskSel: s.riskSel.slice(), ownerQ: s.ownerQ, authFrom: s.authFrom, authTo: s.authTo, revFrom: s.revFrom, revTo: s.revTo, tagFilter: s.tagFilter, fieldsOn: Object.assign({}, s.fieldsOn) },
+      filters: { statusSel: s.statusSel.slice(), typeSel: s.typeSel.slice(), riskSel: s.riskSel.slice(), ownerQ: s.ownerQ, ownerSel: (s.ownerSel || []).slice(), authFrom: s.authFrom, authTo: s.authTo, revFrom: s.revFrom, revTo: s.revTo, tagFilter: s.tagFilter, fieldsOn: Object.assign({}, s.fieldsOn) },
       columns: { order: s.colOrderState.slice(), visible: Object.assign({}, s.visibleCols), pinned: s.pinnedCols.slice() },
       sort: { key: s.sortKey, dir: s.sortDir },
       group: s.groupKey,
@@ -1508,7 +1602,7 @@ class Component extends DCLogic {
   applyConfig(cfg, extra) {
     const f = cfg.filters, c = cfg.columns;
     this.setState(Object.assign({
-      statusSel: f.statusSel.slice(), typeSel: f.typeSel.slice(), riskSel: (f.riskSel || []).slice(), ownerQ: f.ownerQ, authFrom: f.authFrom, authTo: f.authTo, revFrom: f.revFrom, revTo: f.revTo, tagFilter: f.tagFilter, fieldsOn: Object.assign({}, f.fieldsOn),
+      statusSel: f.statusSel.slice(), typeSel: f.typeSel.slice(), riskSel: (f.riskSel || []).slice(), ownerQ: f.ownerQ, ownerSel: (f.ownerSel || []).slice(), authFrom: f.authFrom, authTo: f.authTo, revFrom: f.revFrom, revTo: f.revTo, tagFilter: f.tagFilter, fieldsOn: Object.assign({}, f.fieldsOn),
       colOrderState: c.order.slice(), visibleCols: Object.assign({}, c.visible), pinnedCols: c.pinned.slice(),
       sortKey: cfg.sort.key, sortDir: cfg.sort.dir, groupKey: cfg.group,
       q: "", qInput: "", filterChipOpen: null,
@@ -1524,9 +1618,6 @@ class Component extends DCLogic {
     const withTag = (tag) => { const d = this.defaultConfig(); d.filters.tagFilter = tag; d.filters.fieldsOn = { tag: true }; return d; };
     return [
       { id: "all", label: "All", system: true, locked: true, config: this.defaultConfig() },
-      { id: "due", label: "Due soon", system: true, config: withTag("due") },
-      { id: "overdue", label: "Overdue", system: true, config: withTag("overdue") },
-      { id: "reauth", label: "Re-auth required", system: true, config: withTag("reauth") },
     ];
   }
   viewDefs() { return this.seedViews().concat(this.state.customViews); }
@@ -1534,6 +1625,7 @@ class Component extends DCLogic {
     if (f.statusSel.length && f.statusSel.indexOf(v.status) < 0) return false;
     if (f.typeSel.length && f.typeSel.indexOf(v.type) < 0) return false;
     if ((f.riskSel || []).length && f.riskSel.indexOf(v.risk) < 0) return false;
+    if ((f.ownerSel || []).length && f.ownerSel.indexOf(v.owner) < 0) return false;
     if (f.ownerQ && !v.owner.toLowerCase().includes(f.ownerQ.toLowerCase())) return false;
     if (f.authFrom && (!v.authorised || v.authorised < f.authFrom)) return false;
     if (f.authTo && (!v.authorised || v.authorised > f.authTo)) return false;
@@ -1612,10 +1704,7 @@ class Component extends DCLogic {
     const b = [];
     if (v.status === "Draft") {
       if (v.changesRequested) b.push({ label: "Changes requested", color: "orange" });
-      else {
-        const step = this.draftStep(v);
-        if ((v.description || "").trim() || step > 1) b.push({ label: "Step " + step + " of 4", color: "blue" });
-      }
+      // no progress badge for drafts
     }
     if (v.status === "Current") {
       // Priority order: re-auth > overdue > awaiting sign-off > paused > in progress > due soon
@@ -1664,7 +1753,7 @@ class Component extends DCLogic {
       wiz: Object.assign(this.blankWiz(), {
         editId: sel.id, name: sel.name, type: sel.type, web: sel.web || "", description: sel.description || "", avatar: sel.avatar || null,
         contactName: sel.contactName === "—" ? "" : sel.contactName || "", contactEmail: sel.contactEmail === "—" ? "" : sel.contactEmail || "",
-        contactPhone: sel.contactPhone === "—" ? "" : sel.contactPhone || "", street: sel.street || "", postal: sel.postal || "",
+        contactPhone: sel.contactPhone === "—" ? "" : sel.contactPhone || "", acn: sel.acn || "", abn: sel.abn || "", street: sel.street || "", postal: sel.postal || "",
         answers: Object.assign({}, sel.answers), na: Object.assign({}, sel.na), notes: Object.assign({}, sel.notes),
         docs: Object.assign({}, sel.docs), certs: (sel.certs && sel.certs.length ? sel.certs.slice() : this.blankWiz().certs),
         riskAnswers: Object.assign({}, sel.riskAnswers), riskNotes: Object.assign({}, sel.riskNotes),
@@ -1960,10 +2049,12 @@ class Component extends DCLogic {
     const defByKey = {};
     columnDefs.forEach((c) => (defByKey[c.header] = c));
     const visCols = s.colOrderState.filter((k) => k === "VENDOR" || s.visibleCols[k] !== false);
-    const pins = ["VENDOR"].concat(s.pinnedCols.filter((k) => k !== "VENDOR" && visCols.indexOf(k) > -1));
+    // Pinning freezes a contiguous prefix of the CURRENT column order — columns never move when pinned.
+    const pinBoundary = s.pinnedCols.reduce((m, k) => Math.max(m, visCols.indexOf(k)), 0);
+    const pins = visCols.slice(0, pinBoundary + 1);
     const pinSet = {};
     pins.forEach((k) => (pinSet[k] = true));
-    const dispCols = pins.concat(visCols.filter((k) => !pinSet[k]));
+    const dispCols = visCols;
     const selW = !isTeam ? 44 : 0;
     const wOf = (k) => s.colWpx[k] || 140;
     const gridColsCss = (selW ? selW + "px " : "") + dispCols.map((k) => wOf(k) + "px").join(" ");
@@ -2025,7 +2116,7 @@ class Component extends DCLogic {
       });
     }
     const onTblScroll = (e) => { const sc = e.target.scrollLeft > 2; if (sc !== s.tblScrolled) this.setState({ tblScrolled: sc }); };
-    const hasActive = [s.statusSel.length > 0, s.typeSel.length > 0, s.riskSel.length > 0, !!s.ownerQ, !!s.authFrom || !!s.authTo, !!s.revFrom || !!s.revTo, s.tagFilter !== "all"].some(Boolean);
+    const hasActive = [s.statusSel.length > 0, s.typeSel.length > 0, s.riskSel.length > 0, (s.ownerSel || []).length > 0, !!s.authFrom || !!s.authTo, !!s.revFrom || !!s.revTo, s.tagFilter !== "all"].some(Boolean);
     const PS = this.practiceSettings();
     const w = s.wiz;
     const chip = (on) => "height:32px;padding:0 14px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;border:1px solid " + (on ? "var(--violet-600)" : "var(--gray-200)") + ";background:" + (on ? "var(--violet-50)" : "white") + ";color:" + (on ? "var(--violet-600)" : "var(--gray-700)") + ";";
@@ -2120,16 +2211,18 @@ class Component extends DCLogic {
           onEdit: setEdit("details"), onCancel: closeEdit, onDone: doneEdit,
           rows: [
             { label: "Vendor name", value: src.name || "—" },
+            { label: "ACN", value: src.acn || "—" },
+            { label: "ABN", value: src.abn || "—" },
             { label: "Web address", value: src.web || "—" },
             { label: "Description", value: src.description || "—" },
             { label: "Vendor type", value: src.type || "—" },
             { label: "Contact", value: src.contactName || "—" },
             { label: "Email", value: src.contactEmail || "—" },
             { label: "Phone", value: src.contactPhone || "—" },
-            { label: "Street address", value: src.street || "—" },
+            { label: "Business address", value: src.street || "—" },
             { label: "Postal address", value: (src.postalSame ? src.street : src.postal) || "—" },
           ],
-          fields: [f("Vendor name", "name"), f("Web address", "web"), f("Description", "description", "area"), f("Vendor type", "type", "select", PS.vendorTypes.map((t) => t.label)), f("Contact name", "contactName"), f("Contact email", "contactEmail"), f("Phone", "contactPhone"), f("Street address", "street"), f("Postal address", "postal")],
+          fields: [f("Vendor name", "name"), f("Web address", "web"), f("Description", "description", "area"), f("Vendor type", "type", "select", PS.vendorTypes.map((t) => t.label)), f("Contact name", "contactName"), f("Contact email", "contactEmail"), f("Phone", "contactPhone"), f("ACN", "acn"), f("ABN", "abn"), f("Business address", "street"), f("Postal address", "postal")],
         },
         {
           title: "Due diligence", canEdit: !!canEdit, editLabel: sec("dd") ? "Editing" : "Edit",
@@ -2335,7 +2428,7 @@ class Component extends DCLogic {
     const openNotes = sentNotes.filter((n) => !n.addressed);
     const submitter = sel.submittedBy || sel.owner || "the owner";
     const canNote = isApprover && sel.id != null && sel.status === "Pending approval";
-    const ownerCanAct = sel.id != null && sel.status === "Changes requested" && canWork(sel);
+    const ownerCanAct = sel.id != null && ["Pending approval", "Changes requested"].indexOf(sel.status) >= 0 && canWork(sel);
     const noteId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const mapNotes = (fn, action, comment) => this.patchVendor(sel.id, (v) => {
       const out = Object.assign({}, v, { changeNotes: fn((v.changeNotes || []).slice()) });
@@ -2347,51 +2440,109 @@ class Component extends DCLogic {
       const editId = s.noteEditId;
       mapNotes((list) => editId
         ? list.map((n) => (n.id === editId ? Object.assign({}, n, { text: txt }) : n))
-        : list.concat([{ id: noteId(), sec: secKey, text: txt, by: me, d: this.todayIso(), sent: false, addressed: false, reply: "" }]));
-      this.setState({ noteText: "", noteEditId: null, noteSec: null });
+        : list.concat([{ id: noteId(), sec: secKey, text: txt, by: me, d: this.todayIso(), sent: true, sentOn: this.todayIso(), addressed: false, reply: "" }]),
+        editId ? null : "Comment added — " + secLabel(secKey), editId ? null : txt);
+      this.setState({ noteText: "", noteEditId: null });
     };
     const deleteNote = (id) => mapNotes((list) => list.filter((n) => n.id !== id));
     const markAddressed = (n) => mapNotes(
       (list) => list.map((x) => (x.id === n.id ? Object.assign({}, x, { addressed: true }) : x)),
-      "Note addressed — " + secLabel(n.sec), "Note: " + (n.text || "").trim() + ((n.reply || "").trim() ? "\nResponse: " + (n.reply || "").trim() : ""));
-    const setReply = (id, val) => mapNotes((list) => list.map((x) => (x.id === id ? Object.assign({}, x, { reply: val }) : x)));
+      "Comment resolved — " + secLabel(n.sec), "Note: " + (n.text || "").trim() + (repliesOf(n).length ? "\n" + repliesOf(n).map((r) => "Response: " + r.text).join("\n") : ""));
+    const reopenNote = (n) => mapNotes((list) => list.map((x) => (x.id === n.id ? Object.assign({}, x, { addressed: false }) : x)), "Comment reopened — " + secLabel(n.sec), "Note: " + (n.text || "").trim());
+    const repliesOf = (x) => x.replies || ((x.reply || "").trim() ? [{ id: x.id + "-r1", by: x.replyBy || submitter, on: x.replyOn || x.d, text: x.reply }] : []);
+    const addReply = (id, txt) => mapNotes((list) => list.map((x) => (x.id === id ? Object.assign({}, x, { replies: repliesOf(x).concat([{ id: noteId(), by: me, on: this.todayIso(), text: txt }]), reply: "" }) : x)));
+    const updateReply = (id, rid, txt) => mapNotes((list) => list.map((x) => (x.id === id ? Object.assign({}, x, { replies: repliesOf(x).map((r) => (r.id === rid ? Object.assign({}, r, { text: txt }) : r)), reply: "" }) : x)));
+    const deleteReply = (id, rid) => mapNotes((list) => list.map((x) => (x.id === id ? Object.assign({}, x, { replies: repliesOf(x).filter((r) => r.id !== rid), reply: "" }) : x)));
     const tinyBtn = { background: "none", border: "none", padding: "2px 4px", borderRadius: 6, font: "inherit", fontSize: 12, fontWeight: 600, color: "var(--violet-600)", cursor: "pointer" };
+    const initialsOf = (nm) => (nm || "?").split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    const avatarEl = (nm) => el("span", { style: { flex: "none", width: 22, height: 22, borderRadius: 999, background: "var(--violet-50)", color: "var(--violet-600)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700 } }, initialsOf(nm));
+    const commentPlusIcon = el("svg", { key: "cp", width: 17, height: 17, viewBox: "0 0 24 24", fill: "none" },
+      el("path", { d: "M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12z", stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "round" }),
+      el("path", { d: "M12 9.5v5M9.5 12h5", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" }));
+    const DS0 = window.AccountKitDesignSystem_3ca8c7 || {};
+    const noteIconEl = DS0.Icon ? el(DS0.Icon, { name: "BubblePlusCommentFeedback", size: 20 }) : commentPlusIcon;
+    const notesIcon = DS0.Icon ? el(DS0.Icon, { name: "BubbleTextCommentFeedback", size: 18 }) : el("svg", { key: "ni", width: 18, height: 18, viewBox: "0 0 24 24", fill: "none" },
+      el("path", { d: "M21 12a8 8 0 0 1-8 8H4l1.6-3.2A8 8 0 1 1 21 12z", stroke: "currentColor", strokeWidth: 2, strokeLinejoin: "round" }),
+      el("path", { d: "M8.5 10.5h7M8.5 14h4", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" }));
+    const wIcon = (d, sz) => el("svg", { width: sz || 16, height: sz || 16, viewBox: "0 0 24 24", fill: "none" }, el("path", { d: d, stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }));
+    const iconBtnSm = { height: 26, width: 26, display: "flex", alignItems: "center", justifyContent: "center", background: "none", border: "1px solid transparent", borderRadius: 6, color: "var(--gray-600)", cursor: "pointer", padding: 0 };
+    const closePop = () => this.setState({ noteSec: null, noteText: "", noteEditId: null, noteMenuId: null });
+    const cmtHead = (nm, right) => el("div", { style: { display: "flex", alignItems: "center", gap: 8 } }, avatarEl(nm), el("span", { style: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: 700, color: "var(--gray-950)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, nm), right || null);
+    const menuItem = (ic, lbl, fn, danger) => el("button", { type: "button", onClick: fn, style: { display: "flex", alignItems: "center", gap: 8, width: "100%", background: "none", border: "none", padding: "7px 10px", borderRadius: 6, font: "inherit", fontSize: 13, color: danger ? "var(--red-600)" : "var(--gray-800)", cursor: "pointer", textAlign: "left" } }, ic, lbl);
+    const commentCard = (n) => {
+      const canEditDraft = canNote && !n.addressed && n.by === me;
+      const resolvable = n.sent && !n.addressed && (ownerCanAct || canNote);
+      const acts = el("div", { style: { flex: "none", display: "flex", alignItems: "center", gap: 2 } },
+        canEditDraft ? el("button", { type: "button", title: "Edit comment", onClick: () => this.setState({ noteEditId: n.id, noteText: n.text }), style: iconBtnSm }, wIcon("M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3")) : null,
+        canEditDraft ? el("button", { type: "button", title: "Delete thread", onClick: () => deleteNote(n.id), style: Object.assign({}, iconBtnSm, { color: "var(--gray-500)" }) }, wIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3")) : null,
+        n.sent && (ownerCanAct || canNote) ? el("button", { type: "button", title: n.addressed ? "Reopen thread" : "Resolve thread", onClick: () => (n.addressed ? reopenNote(n) : markAddressed(n)), style: Object.assign({}, iconBtnSm, { color: n.addressed ? "var(--green-700)" : "var(--gray-500)", width: "auto", height: 22, padding: "0 5px", gap: 4, fontSize: 11, fontWeight: 600, fontFamily: "inherit" }) },
+          wIcon(n.addressed ? "M5 5h14v14H5zM8.5 12l2.5 2.5 4.5-5" : "M5 5h14v14H5z", 12), n.addressed ? "Resolved" : "Resolve") : null,
+        n.sent && n.addressed && !(ownerCanAct || canNote) ? el("span", { style: { flex: "none", fontSize: 11, fontWeight: 600, color: "var(--green-700)" } }, "Resolved") : null);
+      return el("div", { key: n.id, style: { display: "flex", flexDirection: "column", gap: 6, padding: "8px 10px", borderRadius: 10, border: "1px solid var(--gray-200)", background: "white", opacity: n.addressed ? 0.72 : 1 } },
+        el("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 } },
+          avatarEl(n.by),
+          el("span", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1, lineHeight: 1.25 } },
+            el("span", { style: { fontSize: 13, fontWeight: 700, color: "var(--gray-950)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, n.by),
+            el("span", { style: { fontSize: 10, color: "var(--gray-500)" } }, this.fmt(n.d) + (n.sent ? "" : " \u00b7 draft"))),
+          acts),
+        s.noteEditId === n.id ? el("input", { autoFocus: true, value: s.noteText, maxLength: 500, onChange: (e) => this.setState({ noteText: e.target.value.slice(0, 500) }), onKeyDown: (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(n.sec); } if (e.key === "Escape") this.setState({ noteEditId: null, noteText: "" }); }, style: { marginLeft: 30, height: 32, border: "1px solid var(--gray-300)", borderRadius: 4, padding: "0 10px", fontFamily: "inherit", fontSize: 13, color: "var(--gray-950)", background: "white" } }) : el("span", { style: { paddingLeft: 30, fontSize: 13, lineHeight: 1.5, color: "var(--gray-800)", whiteSpace: "pre-wrap", textDecoration: n.addressed ? "line-through" : "none" } }, n.text),
+        repliesOf(n).map((r) => el("div", { key: r.id, style: { display: "flex", flexDirection: "column", gap: 4, paddingLeft: 30 } },
+          el("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 } },
+            avatarEl(r.by),
+            el("span", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1, lineHeight: 1.25 } },
+              el("span", { style: { fontSize: 13, fontWeight: 700, color: "var(--gray-950)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, r.by),
+              el("span", { style: { fontSize: 10, color: "var(--gray-500)" } }, this.fmt(r.on))),
+            !n.addressed && r.by === me ? el("span", { style: { flex: "none", display: "flex", gap: 2 } },
+              el("button", { type: "button", title: "Edit reply", onClick: () => this.setState({ replyDrafts: Object.assign({}, s.replyDrafts, { [n.id]: r.text }), replyEdit: { noteId: n.id, rid: r.id }, replyFocus: n.id }), style: iconBtnSm }, wIcon("M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l3 3")),
+              el("button", { type: "button", title: "Delete reply", onClick: () => deleteReply(n.id, r.id), style: Object.assign({}, iconBtnSm, { color: "var(--gray-500)" }) }, wIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"))) : null),
+          el("span", { style: { paddingLeft: 30, fontSize: 13, lineHeight: 1.5, color: "var(--gray-800)", whiteSpace: "pre-wrap" } }, r.text))),
+        n.sent && !n.addressed && (ownerCanAct || canNote) ? (() => {
+        const rv = (s.replyDrafts || {})[n.id] || "";
+        const expanded = s.replyFocus === n.id || !!rv.trim() || (s.replyEdit && s.replyEdit.noteId === n.id);
+        const postReply = () => { const t = rv.trim(); if (t) { const ed = s.replyEdit; if (ed && ed.noteId === n.id) updateReply(n.id, ed.rid, t); else addReply(n.id, t); this.setState({ replyDrafts: Object.assign({}, s.replyDrafts, { [n.id]: "" }), replyFocus: null, replyEdit: null }); } };
+        return el("div", { style: { display: "flex", flexDirection: "column", gap: 6, marginTop: 2 } },
+          expanded ? cmtHead(me) : null,
+          el("textarea", { value: rv, maxLength: 500, rows: Math.min(6, rv.split("\n").length), placeholder: "Reply",
+            onFocus: () => this.setState({ replyFocus: n.id }),
+            onBlur: () => this.setState((st) => (st.replyFocus === n.id ? { replyFocus: null } : null)),
+            onChange: (e) => this.setState({ replyDrafts: Object.assign({}, s.replyDrafts, { [n.id]: e.target.value.slice(0, 500) }) }),
+            onKeyDown: (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); postReply(); } },
+            style: { border: "1px solid var(--gray-300)", borderRadius: 4, padding: "7px 10px", fontFamily: "inherit", fontSize: 13, lineHeight: 1.5, color: "var(--gray-950)", background: "white", resize: "none", overflow: "hidden", boxSizing: "border-box" } }),
+          expanded ? el("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
+            el("span", { style: { fontSize: 11, color: "var(--gray-500)" } }, "Tip: Press Ctrl + Enter to post."),
+            el("button", { type: "button", title: "Post reply", disabled: !rv.trim(), onMouseDown: (e) => e.preventDefault(), onClick: postReply, style: rv.trim() ? { height: 30, width: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--violet-600)", border: "1px solid var(--violet-600)", borderRadius: 6, color: "#fff", cursor: "pointer" } : { height: 30, width: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "white", border: "1px solid var(--gray-300)", borderRadius: 6, color: "var(--gray-700)", cursor: "pointer", opacity: 0.45 } }, wIcon("M4 12l16-7-6 16-2.5-6.5L4 12z", 16))) : null);
+      })() : null);
+    };
+    const composer = (sec0) => el("div", { style: { display: "flex", flexDirection: "column", gap: 8, padding: "10px 12px", borderRadius: 10, border: "1.5px solid var(--violet-600)", background: "white" } },
+      cmtHead(me),
+      el("textarea", { autoFocus: true, value: s.noteText, maxLength: 500, rows: Math.min(6, (s.noteText || "").split("\n").length), placeholder: "Add a comment", onChange: (e) => this.setState({ noteText: e.target.value.slice(0, 500) }), onKeyDown: (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(sec0.key); } }, style: { border: "1px solid var(--gray-300)", borderRadius: 4, padding: "7px 10px", fontFamily: "inherit", fontSize: 13, lineHeight: 1.5, color: "var(--gray-950)", background: "white", resize: "none", overflow: "hidden", boxSizing: "border-box" } }),
+      el("span", { style: { fontSize: 11, color: "var(--gray-500)" } }, "Tip: Press Ctrl + Enter to post."),
+      el("div", { style: { display: "flex", justifyContent: "flex-end", gap: 8 } },
+        el("button", { type: "button", title: "Post", disabled: !(s.noteText || "").trim(), onClick: () => saveNote(sec0.key), style: (s.noteText || "").trim() ? { height: 30, width: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--violet-600)", border: "1px solid var(--violet-600)", borderRadius: 6, color: "#fff", cursor: "pointer" } : { height: 30, width: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "white", border: "1px solid var(--gray-300)", borderRadius: 6, color: "var(--gray-700)", cursor: "pointer", opacity: 0.45 } }, wIcon("M4 12l16-7-6 16-2.5-6.5L4 12z", 16)),
+        el("button", { type: "button", title: "Close", onClick: closePop, style: { height: 30, width: 40, display: "flex", alignItems: "center", justifyContent: "center", background: "white", border: "1px solid var(--gray-300)", borderRadius: 6, color: "var(--gray-700)", cursor: "pointer" } }, wIcon("M6 6l12 12M18 6L6 18", 14))));
     const NUI = {};
     const cap = (k) => k.charAt(0).toUpperCase() + k.slice(1);
+    const showSentsAll = ["Changes requested", "Pending approval"].indexOf(sel.status) >= 0;
     NSECS.forEach((sec0) => {
       const mine = allNotes.filter((n) => n.sec === sec0.key);
       const drafts = mine.filter((n) => !n.sent);
       const sents = mine.filter((n) => n.sent);
+      const visible = drafts.concat(showSentsAll ? sents : []);
       const isOpen = s.noteSec === sec0.key;
-      const toggle = () => this.setState(isOpen ? { noteSec: null, noteText: "", noteEditId: null } : { noteSec: sec0.key, noteText: "", noteEditId: null });
-      const pop = isOpen ? el("div", { style: { position: "absolute", right: 0, top: 26, zIndex: 70, width: 330, background: "white", border: "1px solid var(--gray-200)", borderRadius: 12, boxShadow: "var(--shadow-lg)", padding: 12, display: "flex", flexDirection: "column", gap: 8 } },
-        drafts.length ? el("div", { style: { display: "flex", flexDirection: "column", gap: 6, maxHeight: 150, overflowY: "auto" } }, drafts.map((n) => el("div", { key: n.id, style: { display: "flex", alignItems: "flex-start", gap: 6, background: "var(--amber-50)", border: "1px solid var(--amber-200)", borderRadius: 8, padding: "6px 8px" } },
-          el("span", { style: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.45, color: "var(--gray-800)", whiteSpace: "pre-wrap" } }, n.text),
-          el("button", { type: "button", onClick: () => this.setState({ noteEditId: n.id, noteText: n.text }), style: tinyBtn }, "Edit"),
-          el("button", { type: "button", onClick: () => deleteNote(n.id), style: Object.assign({}, tinyBtn, { color: "var(--gray-500)" }) }, "Delete")))) : null,
-        el("textarea", { value: s.noteText, maxLength: 500, placeholder: "What needs to change in " + sec0.label.toLowerCase() + "?", onChange: (e) => this.setState({ noteText: e.target.value.slice(0, 500) }), style: { minHeight: 80, border: "1px solid var(--gray-200)", borderRadius: 8, padding: "8px 10px", fontFamily: "inherit", fontSize: 13, lineHeight: 1.5, color: "var(--gray-950)", background: "white", resize: "vertical" } }),
-        el("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-          el("span", { style: { fontSize: 11, color: "var(--gray-500)" } }, (s.noteText || "").length + "/500"),
-          el("div", { style: { display: "flex", gap: 8 } },
-            el("button", { type: "button", onClick: toggle, style: { height: 28, padding: "0 10px", border: "1px solid var(--gray-200)", borderRadius: 8, background: "white", font: "inherit", fontSize: 13, fontWeight: 600, color: "var(--gray-700)", cursor: "pointer" } }, "Cancel"),
-            el("button", { type: "button", disabled: !(s.noteText || "").trim(), onClick: () => saveNote(sec0.key), style: { height: 28, padding: "0 12px", border: "none", borderRadius: 8, background: "var(--violet-600)", font: "inherit", fontSize: 13, fontWeight: 600, color: "#fff", cursor: "pointer", opacity: (s.noteText || "").trim() ? 1 : 0.4 } }, "Save")))) : null;
-      NUI["ctl" + cap(sec0.key)] = canNote ? el("div", { "data-dd": "1", style: { position: "relative", display: "flex", alignItems: "center", gap: 8 } },
-        drafts.length ? el("button", { type: "button", onClick: toggle, style: { display: "inline-flex", alignItems: "center", height: 22, padding: "0 8px", borderRadius: 999, border: "1px solid var(--amber-200)", background: "var(--amber-50)", font: "inherit", fontSize: 12, fontWeight: 600, color: "var(--amber-700)", cursor: "pointer" } }, drafts.length + (drafts.length === 1 ? " note" : " notes")) : null,
-        el("button", { type: "button", onClick: toggle, style: { background: "none", border: "none", padding: 0, font: "inherit", fontSize: 14, fontWeight: 600, color: "var(--sp-brand)", cursor: "pointer" } }, "Add note"),
+      const toggle = () => this.setState(isOpen ? { noteSec: null, noteText: "", noteEditId: null, noteReplyOpen: null } : { noteSec: sec0.key, noteText: "", noteEditId: null, noteReplyOpen: null });
+      const pop = isOpen ? el("div", { style: { position: "absolute", right: 0, top: 32, zIndex: 70, width: 360, background: "white", border: "1px solid var(--gray-200)", borderRadius: 12, boxShadow: "var(--shadow-lg)", padding: 10, display: "flex", flexDirection: "column", gap: 10 } },
+        visible.length ? el("div", { style: { display: "flex", flexDirection: "column", gap: 10, maxHeight: 300, overflowY: "auto" } }, visible.map(commentCard)) : null,
+        canNote && !s.noteEditId ? composer(sec0) : null,
+        !canNote && !visible.length ? el("span", { style: { fontSize: 12, color: "var(--gray-500)", padding: "4px 2px" } }, "No comments on this section") : null) : null;
+      const ctlVisible = canNote || visible.length > 0;
+      NUI["ctl" + cap(sec0.key)] = ctlVisible ? el("div", { "data-dd": "1", style: { position: "relative", display: "flex", alignItems: "center" } },
+        el("button", { type: "button", title: canNote ? "Add comment" : "View comments", onClick: toggle, style: { display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 10, border: "none", borderRadius: 8, cursor: "pointer", background: isOpen ? "rgba(0,0,0,0.08)" : "transparent", transition: "background-color .12s ease", color: "var(--gray-700)" } },
+          el("span", { style: { position: "relative", display: "inline-flex" } },
+            noteIconEl,
+            visible.length ? el("span", { style: { position: "absolute", top: -6, right: -7, display: "inline-flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "1px 2px", minWidth: 14, borderRadius: 9999, border: "2px solid #fff", background: "var(--red-600)", color: "#fff", fontSize: 8, fontWeight: 600, lineHeight: "10px", boxSizing: "content-box", pointerEvents: "none" } }, String(visible.length)) : null)),
         pop) : null;
-      const callout = (n) => el("div", { key: n.id, style: { border: "1px solid var(--amber-200)", background: "var(--amber-50)", borderRadius: 8, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 8 } },
-        el("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 } },
-          el("span", { style: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 1.5, color: "var(--gray-800)", whiteSpace: "pre-wrap" } }, n.text),
-          n.addressed ? el("span", { style: { flex: "none", fontSize: 11, fontWeight: 600, color: "var(--green-700)" } }, "Addressed") : null),
-        el("span", { style: { fontSize: 11, color: "var(--gray-500)" } }, n.by + " · " + this.fmt(n.d)),
-        !n.addressed && ownerCanAct ? el("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
-          el("input", { value: n.reply || "", placeholder: "Reply (optional)", onChange: (e) => setReply(n.id, e.target.value), style: { flex: 1, minWidth: 0, height: 32, border: "1px solid var(--gray-200)", borderRadius: 8, padding: "0 10px", fontFamily: "inherit", fontSize: 13, color: "var(--gray-950)", background: "white" } }),
-          el("button", { type: "button", onClick: () => markAddressed(n), style: { flex: "none", height: 32, padding: "0 12px", border: "none", borderRadius: 8, background: "var(--violet-600)", font: "inherit", fontSize: 13, fontWeight: 600, color: "#fff", cursor: "pointer" } }, "Mark as addressed")) : null,
-        n.addressed && (n.reply || "").trim() ? el("span", { style: { fontSize: 12, color: "var(--gray-600)" } }, "Reply: " + n.reply) : null);
-      const showSents = ["Changes requested", "Pending approval"].indexOf(sel.status) >= 0;
-      const amber = drafts.length > 0 || (showSents && sents.length > 0);
+      const amber = drafts.length > 0 || (showSentsAll && sents.filter((n) => !n.addressed).length > 0);
       NUI["bar" + cap(sec0.key)] = amber ? el("span", { style: { position: "absolute", left: -12, top: 12, bottom: 12, width: 3, borderRadius: 2, background: "var(--amber-400)" } }) : null;
-      NUI["co" + cap(sec0.key)] = showSents && sents.length ? el("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, sents.map(callout)) : null;
     });
     const openRc = () => this.setState({ rcOpen: true, noteSec: null, approveNoteConfirm: false });
     const sendRc = () => {
@@ -2399,15 +2550,14 @@ class Component extends DCLogic {
       const overall = (s.rcOverall || "").trim();
       this.patchVendor(sel.id, (v) => {
         let out = Object.assign({}, v, {
-          status: "Changes requested",
           changeNotes: (v.changeNotes || []).map((n) => (n.sent ? n : Object.assign({}, n, { sent: true, sentOn: this.todayIso() }))),
         });
-        out = this.addAudit(out, "Changes requested — " + list0.length + (list0.length === 1 ? " note" : " notes") + " sent to " + submitter, me, overall || undefined);
+        out = this.addAudit(out, "Changes requested — " + submitter + " notified to review " + (list0.length ? list0.length + (list0.length === 1 ? " note" : " notes") : "the comments"), me, overall || undefined);
         list0.forEach((n) => { out = this.addAudit(out, "Note added — " + secLabel(n.sec), me, n.text); });
         return out;
       });
       this.setState({ rcOpen: false, rcOverall: "", noteSec: null, noteText: "", noteEditId: null, bannerDismissed: false });
-      this.showToast("Changes requested — " + submitter + " has been notified");
+      this.showToast("Comments sent — " + submitter + " has been notified to review them");
     };
     const doResubmit = () => {
       this.patchVendor(sel.id, (v) => this.addAudit(Object.assign({}, v, { status: "Pending approval" }), "Resubmitted for review — all requested changes addressed", me));
@@ -2423,15 +2573,15 @@ class Component extends DCLogic {
         else if (isApprover) F.helper = "Not submitted yet";
       } else if (st0 === "Pending approval") {
         if (isApprover) {
-          if (byIdT.approve) { F.primary = { label: "Approve & authorise", onClick: () => (draftNotes.length ? this.setState({ approveNoteConfirm: true }) : beginTransition(byIdT.approve)) }; F.secondaries.push({ label: draftNotes.length ? "Request changes (" + draftNotes.length + ")" : "Request changes", onClick: openRc }); }
+          if (byIdT.approve) { F.primary = { label: "Approve & authorise", onClick: () => (draftNotes.length || openNotes.length ? this.setState({ approveNoteConfirm: true }) : beginTransition(byIdT.approve)) }; if (byIdT.requestChanges) F.secondaries.push({ label: "Request changes", onClick: () => this.setState({ rcConfirm: true }) }); F.cmts = "Comments"; }
           else F.helper = "Submitted by you — a different approver must sign off";
         } else if (isAdmin) { F.secondaries.push({ label: "View submission", onClick: () => scrollToSec("dd") }); F.overflow.push({ label: "Withdraw submission", onClick: () => beginTransition(byIdT.withdraw) }); }
         else if (byIdT.withdraw) { F.secondaries.push({ label: "Withdraw submission", onClick: () => beginTransition(byIdT.withdraw) }); F.helper = "Waiting for " + (sel.approver || "the approver"); }
       } else if (st0 === "Changes requested") {
         if (canWork(sel)) {
           F.primary = { label: "Resubmit for review", disabled: openNotes.length > 0, onClick: doResubmit };
-          F.helper = openNotes.length ? openNotes.length + (openNotes.length === 1 ? " note" : " notes") + " still to address" : "All notes addressed — ready to resubmit";
-        } else if (isApprover) F.helper = "Waiting for " + submitter + " to address " + openNotes.length + (openNotes.length === 1 ? " note" : " notes");
+          F.cmts = openNotes.length ? openNotes.length + (openNotes.length === 1 ? " comment" : " comments") + " still to address" : "All comments resolved — ready to resubmit";
+        } else if (isApprover) F.cmts = "Waiting for " + submitter + " to address " + openNotes.length + (openNotes.length === 1 ? " comment" : " comments");
       } else if (reviewOpen) {
         const awaitingApprover = (PS.authorisedApprovers || []).filter((n) => n !== ((sel.reviewDraft || {}).by || ""))[0] || "an approver";
         if (isApprover) { F.primary = { label: "Sign off review", onClick: openSignoff }; F.secondaries.push({ label: "Request changes", onClick: () => beginTransition(byIdT.reviewChanges) }); }
@@ -2451,11 +2601,12 @@ class Component extends DCLogic {
         else if (isAdmin && byIdT.reinstate) F.primary = { label: "Reinstate vendor", onClick: () => beginTransition(byIdT.reinstate) };
       }
       // Keep the "…" overflow consistent with the status-chip menu: every allowed transition not already a footer button.
-      const normL = (l) => l.replace(" (review)", "").replace(/ \(\d+\)$/, "");
-      const present = [F.primary && F.primary.label].concat(F.secondaries.map((b) => b.label), F.overflow.map((b) => b.label)).filter(Boolean).map(normL);
+      const normL = (l) => (typeof l === "string" ? l.replace(" (review)", "").replace(/ \(\d+\)$/, "").replace(/ \u2014 .*$/, "") : "");
+      const present = [F.primary && F.primary.label].concat(F.secondaries.map((b) => (typeof b.label === "string" ? b.label : b.title || "")), F.overflow.map((b) => b.label)).filter(Boolean).map(normL);
       selTrans.forEach((t) => {
         if (present.indexOf(normL(t.label)) < 0) F.overflow.push({ label: normL(t.label), destructive: !!t.destructive, onClick: () => beginTransition(t) });
       });
+      if (!F.cmts && sentNotes.length) F.cmts = openNotes.length ? openNotes.length + (openNotes.length === 1 ? " open comment" : " open comments") : "Comments";
     }
     return {
       navCollapsed: this.state.navCollapsed,
@@ -2472,14 +2623,22 @@ class Component extends DCLogic {
       nsBarDd: NUI.barDd, nsDd: NUI.ctlDd, ncDd: NUI.coDd,
       nsBarReviews: NUI.barReviews, nsReviews: NUI.ctlReviews, ncReviews: NUI.coReviews,
       nsBarSignoff: NUI.barSignoff, nsSignoff: NUI.ctlSignoff, ncSignoff: NUI.coSignoff,
-      showChangesBanner: sel.status === "Changes requested",
-      changesBannerText: "Changes requested — " + sentNotes.length + (sentNotes.length === 1 ? " item" : " items") + ", " + openNotes.length + " still to address",
+      showChangesBanner: false,
+      changesBannerText: "",
       rcOpen: !!s.rcOpen,
       closeRc: () => this.setState({ rcOpen: false }),
       sendRc,
       rcSendDisabled: !draftNotes.length && !(s.rcOverall || "").trim(),
       rcSubtitle: "Note to " + submitter + " — the person who submitted this vendor.",
-      rcHasNotes: draftNotes.length > 0, rcNoNotes: draftNotes.length === 0,
+      rcHasNotes: draftNotes.length > 0, rcNoNotes: allNotes.length === 0,
+      rcHasAny: allNotes.length > 0,
+      rcCountLabel: allNotes.length + (allNotes.length === 1 ? " item" : " items"),
+      rcAllCards: el("div", { style: { display: "flex", flexDirection: "column", gap: 16 } },
+        NSECS.map((x) => x.key).concat(allNotes.map((n) => n.sec).filter((k) => !NSECS.some((x) => x.key === k)))
+          .filter((k, i, arr) => arr.indexOf(k) === i && allNotes.some((n) => n.sec === k))
+          .map((k) => el("div", { key: k, style: { display: "flex", flexDirection: "column", gap: 8 } },
+            el("span", { style: { fontSize: 11, fontWeight: 600, color: "var(--gray-500)", textTransform: "uppercase", letterSpacing: ".04em" } }, secLabel(k)),
+            allNotes.filter((n) => n.sec === k).map(commentCard)))),
       rcOverall: s.rcOverall || "", setRcOverallEvt: (e) => this.setState({ rcOverall: e.target.value }),
       rcGroups: NSECS.filter((x) => draftNotes.some((n) => n.sec === x.key)).map((x) => ({
         label: x.label,
@@ -2488,8 +2647,17 @@ class Component extends DCLogic {
           el("button", { type: "button", onClick: () => deleteNote(n.id), style: { flex: "none", background: "none", border: "none", padding: 4, font: "inherit", fontSize: 13, fontWeight: 600, color: "var(--gray-500)", cursor: "pointer" } }, "Delete")))),
       })),
       approveNoteConfirm: !!s.approveNoteConfirm,
-      approveConfirmText: "You still have " + draftNotes.length + (draftNotes.length === 1 ? " note" : " notes") + " that hasn't been sent. Approving now discards the request and authorises " + sel.name + ".",
+      approveConfirmText: (() => {
+        const parts = [];
+        if (openNotes.length) parts.push(openNotes.length + (openNotes.length === 1 ? " comment is" : " comments are") + " still unresolved");
+        if (draftNotes.length) parts.push(draftNotes.length + (draftNotes.length === 1 ? " comment hasn't" : " comments haven't") + " been sent");
+        return "You still have open feedback — " + parts.join(" and ") + ". Approving now closes the discussion and authorises " + sel.name + ".";
+      })(),
       cancelApproveConfirm: () => this.setState({ approveNoteConfirm: false }),
+      rcConfirm: !!s.rcConfirm,
+      rcConfirmText: "This sends your " + (allNotes.length ? allNotes.length + (allNotes.length === 1 ? " comment" : " comments") : "feedback") + " to " + submitter + ". They'll be notified to review the comments and update the submission — " + sel.name + " stays in Pending approval.",
+      cancelRcConfirm: () => this.setState({ rcConfirm: false }),
+      confirmRequestChanges: () => { this.setState({ rcConfirm: false }); sendRc(); },
       reviewNotesFromConfirm: () => this.setState({ approveNoteConfirm: false, rcOpen: true }),
       confirmApproveAnyway: () => { this.setState({ approveNoteConfirm: false }); beginTransition(byIdT.approve); },
       showDetailsEdit: canEditSel && !s.editing,
@@ -2606,7 +2774,33 @@ class Component extends DCLogic {
       overflowOpen: s.overflowOpen,
       toggleOverflow: () => this.setState({ overflowOpen: !s.overflowOpen }),
       groupMenuOpen: s.groupMenuOpen,
-      toggleGroupMenu: () => this.setState({ groupMenuOpen: !s.groupMenuOpen, viewsMenuOpen: false, overflowOpen: false }),
+      toggleGroupMenu: () => this.setState({ groupMenuOpen: !s.groupMenuOpen, viewsMenuOpen: false, overflowOpen: false, viewsListOpen: false }),
+      viewsListOpen: s.viewsListOpen,
+      toggleViewsList: () => this.setState({ viewsListOpen: !s.viewsListOpen, groupMenuOpen: false, viewsMenuOpen: false, overflowOpen: false }),
+      viewsListItems: this.viewDefs().filter((v) => !v.locked).map((v) => {
+        const fav = v.locked || s.favourites.indexOf(v.id) > -1;
+        const active = s.activeView === v.id;
+        return {
+          label: v.label,
+          sub: v.system ? "" : "Created by " + (v.createdBy || "Sam Lee") + " \u2014 " + (v.shared ? "Public" : (v.sharedWith || []).length ? "Shared" : "Private"),
+          hasSub: !v.system,
+          locked: !!v.locked,
+          rowStyle: "display:flex;align-items:center;gap:2px;border-radius:8px;background:" + (active ? "var(--violet-50)" : "transparent") + ";",
+          labelStyle: "font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;color:" + (active ? "var(--violet-600)" : "var(--gray-950)") + ";",
+          onSelect: () => { this.applyConfig(v.config, { activeView: v.id }); this.setState({ viewsListOpen: false }); },
+          onStar: () => {
+            if (v.locked) return;
+            if (fav) {
+              const wasActive = s.activeView === v.id;
+              this.setState((st) => ({ favourites: st.favourites.filter((x) => x !== v.id) }));
+              if (wasActive) this.applyConfig(this.defaultConfig(), { activeView: "all" });
+            } else this.setState((st) => ({ favourites: st.favourites.concat([v.id]) }));
+          },
+          starTitle: v.locked ? "All is always shown" : fav ? "Unfavourite \u2014 remove from the tab bar" : "Favourite \u2014 show in the tab bar",
+          starFill: fav ? "currentColor" : "none",
+          starStyle: "flex:none;height:32px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;cursor:" + (v.locked ? "default" : "pointer") + ";color:" + (fav ? "var(--amber-500)" : "var(--gray-400)") + ";opacity:" + (v.locked ? ".45" : "1") + ";",
+        };
+      }),
       groupLabel: { none: "Group by", status: "Group by Status", type: "Group by Type", owner: "Group by Owner", attention: "Group by Review state" }[s.groupKey],
       groupOptions: [
         { key: "none", label: "No grouping" },
@@ -2634,7 +2828,10 @@ class Component extends DCLogic {
         return ordered.map((k) => {
           const locked = k === "VENDOR";
           const on = locked || s.visibleCols[k] !== false;
-          const pinned = locked || s.pinnedCols.indexOf(k) > -1;
+          const visOrd = ordered.filter((x) => x === "VENDOR" || s.visibleCols[x] !== false);
+          const pb = s.pinnedCols.reduce((m, x) => Math.max(m, visOrd.indexOf(x)), 0);
+          const vi = visOrd.indexOf(k);
+          const pinned = locked || (vi > -1 && vi <= pb);
           return {
             label: (colLabel[k] || k) + (locked ? " (always shown)" : ""),
             locked, notLocked: !locked,
@@ -2660,13 +2857,16 @@ class Component extends DCLogic {
             toggle: locked ? () => {} : () => this.setState((st) => ({ visibleCols: Object.assign({}, st.visibleCols, { [k]: st.visibleCols[k] === false }) })),
             checkBtnStyle: "flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:none;padding:6px 4px;border-radius:8px;font:inherit;font-size:13px;color:var(--gray-700);cursor:" + (locked ? "default" : "pointer") + ";",
             dotStyle: "width:16px;height:16px;flex:none;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:white;background:" + (on ? "var(--violet-600)" : "transparent") + ";box-shadow:" + (on ? "none" : "inset 0 0 0 1.5px var(--gray-300)") + ";",
-            pinToggle: locked ? () => {} : () => this.setState((st) => ({ pinnedCols: st.pinnedCols.indexOf(k) > -1 ? st.pinnedCols.filter((x) => x !== k) : st.pinnedCols.concat([k]) })),
-            pinTitle: locked ? "Always pinned with the row checkbox" : pinned ? "Unpin from the left" : "Pin to the left",
+            pinToggle: locked ? () => {} : () => this.setState(() => {
+              if (!pinned) return { pinnedCols: [k] };
+              return { pinnedCols: vi > 1 ? [visOrd[vi - 1]] : [] };
+            }),
+            pinTitle: locked ? "Always pinned with the row checkbox" : pinned ? "Unpin from this column onwards" : "Pin up to this column (columns keep their order)",
             pinBtnStyle: "flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:" + (pinned && !locked ? "var(--violet-50)" : "none") + ";border:none;border-radius:6px;color:" + (pinned ? "var(--violet-600)" : "var(--gray-400)") + ";cursor:" + (locked ? "default" : "pointer") + ";",
           };
         });
       })(),
-      resetFilters: () => this.setState({ statusSel: [], typeSel: [], riskSel: [], filterChipOpen: null, authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", ownerQ: "", fieldsOn: {} }),
+      resetFilters: () => this.setState({ statusSel: [], typeSel: [], riskSel: [], filterChipOpen: null, authFrom: "", authTo: "", revFrom: "", revTo: "", tagFilter: "all", ownerQ: "", ownerSel: [], fieldsOn: {} }),
       filterRowVisible: s.filterPanelOpen || Object.keys(s.fieldsOn).some((k) => s.fieldsOn[k]) || hasActive,
       showReset: hasActive,
       isNarrow: s.wrapW < 720,
@@ -2685,7 +2885,7 @@ class Component extends DCLogic {
       importVendors: () => { this.setState({ overflowOpen: false }); this.showToast("Import vendors — mocked in this prototype"); },
       printPage: () => { this.setState({ overflowOpen: false }); window.print(); },
       hasActiveFilters: hasActive,
-      activeFilterCount: [s.statusSel.length > 0, s.typeSel.length > 0, s.riskSel.length > 0, !!s.ownerQ, !!s.authFrom || !!s.authTo, !!s.revFrom || !!s.revTo, s.tagFilter !== "all"].filter(Boolean).length,
+      activeFilterCount: [s.statusSel.length > 0, s.typeSel.length > 0, s.riskSel.length > 0, (s.ownerSel || []).length > 0, !!s.authFrom || !!s.authTo, !!s.revFrom || !!s.revTo, s.tagFilter !== "all"].filter(Boolean).length,
       authFromDd: dateSel("authFrom", s.authFrom, (v) => this.setState({ authFrom: v }), { height: 36, fontSize: 13, width: 132, placeholder: "Any date" }),
       authToDd: dateSel("authTo", s.authTo, (v) => this.setState({ authTo: v }), { height: 36, fontSize: 13, width: 132, placeholder: "Any date" }),
       revFromDd: dateSel("revFrom", s.revFrom, (v) => this.setState({ revFrom: v }), { height: 36, fontSize: 13, width: 132, placeholder: "Any date" }),
@@ -2698,8 +2898,19 @@ class Component extends DCLogic {
       revFromFmt: s.revFrom ? this.fmt(s.revFrom) : "Any date",
       revToFmt: s.revTo ? this.fmt(s.revTo) : "Any date",
       revTo: s.revTo, setRevToEvt: (e) => this.setState({ revTo: e.target.value }),
-      ownerQ: s.ownerQ, setOwnerQEvt: (e) => this.setState({ ownerQ: e.target.value }),
-      ownerOptions: Array.from(new Set(s.vendors.map((v) => v.owner))).map((o) => ({ name: o })),
+      ownerQ: s.ownerQ, setOwnerQEvt: (e) => this.setState({ ownerQ: e.target.value, ownerDdOpen: true }),
+      openOwnerDd: () => this.setState({ ownerDdOpen: true }),
+      closeOwnerDd: () => setTimeout(() => this.setState({ ownerDdOpen: false, ownerQ: "" }), 120),
+      ownerDdOpen: !!s.ownerDdOpen,
+      ownerPlaceholder: (s.ownerSel || []).length ? (s.ownerSel.length === 1 ? s.ownerSel[0] : s.ownerSel.length + " selected") : "Type a name",
+      ownerMatches: Array.from(new Set(s.vendors.map((v) => v.owner)))
+        .filter((o) => !s.ownerQ || o.toLowerCase().includes(s.ownerQ.toLowerCase()))
+        .sort()
+        .map((o) => {
+          const sel = s.ownerSel || [], on = sel.indexOf(o) >= 0;
+          return { name: o, checked: on, unchecked: !on, toggle: (e) => { e.preventDefault(); this.setState({ ownerSel: on ? sel.filter((x) => x !== o) : sel.concat([o]) }); } };
+        }),
+      ownerNoMatch: Array.from(new Set(s.vendors.map((v) => v.owner))).filter((o) => !s.ownerQ || o.toLowerCase().includes(s.ownerQ.toLowerCase())).length === 0,
       tagChips: [
         { label: "All", value: "all" },
         { label: "Due soon", value: "due" },
@@ -2714,14 +2925,15 @@ class Component extends DCLogic {
         const activeDef = this.viewDefs().find((v) => v.id === s.activeView);
         const dirty = activeDef ? !this.cfgEq(this.captureConfig(), activeDef.config) : false;
         return this.viewDefs().filter((v) => s.favourites.indexOf(v.id) > -1).map((v) => ({
-          id: v.id, label: v.label, badge: this.viewCount(v.id), system: !!v.system, locked: !!v.locked,
+          id: v.id, label: v.label, description: v.description || "", badge: this.viewCount(v.id), system: !!v.system, locked: !!v.locked, readonly: !!v.viewLocked, isDefault: s.defaultViewId === v.id, shareEditable: !!v.shareEditable,
+          canEdit: !(v.viewLocked || (v.shared || (v.sharedWith || []).length) && !v.shareEditable) || s.role === "practice_admin" || (v.createdBy || "Sam Lee") === "Sam Lee",
           shared: !!v.shared && !v.system, sharedWith: v.sharedWith || [], active: s.activeView === v.id, dirty: s.activeView === v.id && dirty,
         }));
       })(),
       pabPeople: ["Priya Nair", "Sam Lee", "Cuong Tran", "Trinh Vo"],
       pabAvailableViews: this.viewDefs().filter((v) => s.favourites.indexOf(v.id) < 0).map((v) => ({
         id: v.id, label: v.label,
-        sub: v.system ? "System view" : v.shared ? "Public \u2014 shared with the practice" : (v.sharedWith || []).length ? "Shared with " + v.sharedWith.join(", ") : "Private",
+        sub: v.system ? "System view" : "Created by " + (v.createdBy || "Sam Lee") + " \u2014 " + (v.shared ? "Public" : (v.sharedWith || []).length ? "Shared" : "Private"),
       })),
       pabSetPublic: (pl) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === pl.id ? Object.assign({}, c, { shared: pl.public }) : c)) }), () => {
         const v2 = this.state.customViews.find((c) => c.id === pl.id);
@@ -2743,11 +2955,30 @@ class Component extends DCLogic {
         this.showToast("Share link copied to clipboard");
       },
       pabSelectView: (id) => { const vd = this.viewDefs().find((v) => v.id === id); if (vd) this.applyConfig(vd.config, { activeView: id }); },
-      pabCreateView: (name) => {
+      pabCreateView: (payload) => {
+        const pl = typeof payload === "string" ? { name: payload, favourite: true } : (payload || {});
+        const name = (pl.name || "").trim();
+        if (!name) return;
         const id = "v" + Date.now();
         const cfg = this.captureConfig();
-        this.setState((st) => ({ customViews: st.customViews.concat([{ id, label: name, shared: false, sharedWith: [], config: cfg }]), favourites: st.favourites.concat([id]), activeView: id }));
-        this.showToast("View \u201C" + name + "\u201D created \u2014 private to you");
+        this.setState((st) => ({
+          customViews: st.customViews.concat([{ id, label: name, description: pl.description || "", shared: !!pl.public, sharedWith: pl.people || [], config: cfg, viewLocked: !!pl.locked }]),
+          favourites: pl.favourite ? st.favourites.concat([id]) : st.favourites,
+          defaultViewId: pl.isDefault ? id : st.defaultViewId,
+          activeView: id,
+        }));
+        const bits = [];
+        if (pl.public) bits.push("public to the practice");
+        else if ((pl.people || []).length) bits.push("shared with " + pl.people.join(", "));
+        if (pl.isDefault) bits.push("set as your default");
+        if (pl.locked) bits.push("locked");
+        this.showToast("View \u201C" + name + "\u201D created" + (bits.length ? " \u2014 " + bits.join(", ") : " \u2014 private to you"));
+      },
+      pabToggleViewLock: (id) => {
+        this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === id ? Object.assign({}, c, { viewLocked: !c.viewLocked }) : c)) }), () => {
+          const v2 = this.state.customViews.find((c) => c.id === id);
+          if (v2) this.showToast(v2.viewLocked ? "\u201C" + v2.label + "\u201D locked \u2014 the saved layout can't be changed" : "\u201C" + v2.label + "\u201D unlocked");
+        });
       },
       pabAddExisting: (id) => {
         const vd = this.viewDefs().find((v) => v.id === id);
@@ -2762,6 +2993,20 @@ class Component extends DCLogic {
       },
       pabDiscardView: (id) => { const vd = this.viewDefs().find((v) => v.id === id); if (vd) this.applyConfig(vd.config); },
       pabRenameView: (p2) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { label: p2.label }) : c)) })),
+      pabSetShareEditable: (p2) => {
+        this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { shareEditable: !!p2.editable }) : c)) }), () => {
+          const v2 = this.state.customViews.find((c) => c.id === p2.id);
+          if (v2) this.showToast(p2.editable ? "\u201C" + v2.label + "\u201D can now be edited by anyone it's shared with" : "\u201C" + v2.label + "\u201D locked \u2014 only you and practice admins can edit");
+        });
+      },
+      pabEditView: (p2) => {
+        this.setState((st) => ({
+          customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { label: p2.label, description: p2.description || "", viewLocked: !!p2.locked }) : c)),
+          favourites: p2.favourite ? (st.favourites.indexOf(p2.id) > -1 ? st.favourites : st.favourites.concat([p2.id])) : st.favourites.filter((x) => x !== p2.id),
+          defaultViewId: p2.isDefault ? p2.id : (st.defaultViewId === p2.id ? null : st.defaultViewId),
+        }));
+        this.showToast("View updated");
+      },
       pabDuplicateView: (id) => {
         const src = this.viewDefs().find((v) => v.id === id);
         if (!src) return;
@@ -2848,7 +3093,7 @@ class Component extends DCLogic {
       closeDetail: () => {
         if (s.reviewMode) { this.setState({ revCloseConfirm: true }); return; }
         try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
-        this.setState({ detailOpen: false, editing: false, inlineStatusOpen: false, statusMenuOpen: false, ddEditing: false, hdrCollapsed: false, noteSec: null, noteText: "", noteEditId: null, rcOpen: false, approveNoteConfirm: false });
+        this.setState({ detailOpen: false, editing: false, inlineStatusOpen: false, statusMenuOpen: false, ddEditing: false, hdrCollapsed: false, noteSec: null, noteText: "", noteEditId: null, noteReplyOpen: null, rcOpen: false, approveNoteConfirm: false });
       },
       statusChipStyle: { style: { padding: "0 8px", borderRadius: 6, height: 24, fontWeight: 600, minWidth: 104, justifyContent: "center" } },
       typeChipStyle: { style: { minWidth: 104, justifyContent: "center" } },
@@ -2857,7 +3102,7 @@ class Component extends DCLogic {
       vhChipsRowStyle: "display:flex;align-items:center;gap:8px;flex:none;" + (vhCol ? "height:0;opacity:0;transform:translateY(-6px);overflow:hidden;pointer-events:none;" : "height:24px;opacity:1;transform:none;overflow:" + (s.statusMenuOpen ? "visible" : "hidden") + ";") + vhTr,
       vhLogoWrapStyle: "flex:none;position:relative;display:block;cursor:pointer;width:" + (vhCol ? 24 : 44) + "px;height:" + (vhCol ? 24 : 44) + "px;" + vhTr,
       vhInitialsStyle: "width:100%;height:100%;border-radius:999px;background:var(--violet-50);color:var(--violet-600);display:flex;align-items:center;justify-content:center;font-size:" + (vhCol ? 11 : 16) + "px;font-weight:600;box-sizing:border-box;" + vhTr,
-      vhShowUpload: s.editing && !vhCol,
+      vhShowUpload: !vhCol,
       vhUploadStyle: "position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:999px;background:white;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;color:var(--gray-600);font-size:10px;",
       vhShowName: !s.editing || vhCol, vhEditName: s.editing && !vhCol,
       vhNameStyle: "min-width:0;font-size:" + (vhCol ? 15 : 18) + "px;font-weight:600;color:var(--gray-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" + vhTr,
@@ -2865,7 +3110,9 @@ class Component extends DCLogic {
       vhShowType: !s.editing && !vhCol && !!sel.type, vhEditType: s.editing && !vhCol,
       vhSmallBadgeStyle: { style: { padding: "0 8px", borderRadius: 6, height: 20, fontSize: 11, fontWeight: 600 } },
       vhLogoImg: vhSrc ? el("img", { key: vhSrc, src: vhSrc, alt: "", style: { width: "100%", height: "100%", borderRadius: vhCol ? 6 : 10, objectFit: "contain", background: "white", display: "block", transition: "border-radius 200ms cubic-bezier(.2,.7,.2,1)" } }) : null,
-      selName: sel.name, selType: sel.type || "", selStatus: sel.status || "", selStatusColor: statusColor[sel.status] || "gray",
+      selName: sel.name, selType: sel.type || "",
+      selStatus: sel.status === "Changes requested" && sentNotes.length ? "Changes requested " + (sentNotes.length - openNotes.length) + "/" + sentNotes.length : sel.status || "",
+      selStatusColor: statusColor[sel.status] || "gray",
       selHasAvatar: !!vhSrc, selNoAvatar: !vhSrc,
       selAvatarImg: sel.avatar ? el("img", { src: sel.avatar, alt: "", style: { width: 104, height: 104, borderRadius: 16, objectFit: "contain", padding: 16, background: "white", display: "block", boxSizing: "border-box" } }) : null,
       selInitials: String(sel.name || "?").trim().split(/\s+/).slice(0, 2).map((x) => x[0]).join("").toUpperCase(),
@@ -2886,6 +3133,7 @@ class Component extends DCLogic {
       selDescription: sel.description || "—",
       selWeb: sel.web || "", selHasWeb: !!sel.web, selNoWeb: !sel.web,
       selWebHref: sel.web ? (String(sel.web).match(/^https?:/) ? sel.web : "https://" + sel.web) : "",
+      selAcn: sel.acn || "—", selAbn: sel.abn || "—",
       selStreet: sel.street || "—",
       selPostal: (sel.postalSame ? sel.street : sel.postal) || "—",
       selAuthorisedBy: sel.approvedBy || "—",
@@ -2898,6 +3146,7 @@ class Component extends DCLogic {
       selIsDraft: sel.status === "Draft",
       selDueDiligencePending: sel.status === "Pending approval" && !sel.approvedOn,
       selFromMarketplace: sel.source === "Marketplace",
+      usingGeneralTemplate: sel.id != null && ["Software", "IT", "Bookkeeping", "Payroll bureau"].indexOf(sel.type) < 0,
       underReviewNote: sel.source === "Marketplace" ? "This integration was authorised from the Marketplace and added to your Vendor list. It stays in due diligence until it's completed and approved for use." : "Due diligence is underway. This vendor can't be approved until it's completed and signed off.",
       draftGateNote: sel.source === "Marketplace" ? "This integration arrived from the Marketplace with its scopes and security details. It isn't an approved provider until onboarding is signed off." : "Answers are captured but nobody has signed off. Until then this isn't an approved provider.",
       canChangeStatus: false,
@@ -2916,12 +3165,28 @@ class Component extends DCLogic {
       reauthBannerText: (sel.name || "This vendor") + " has changed the data it can access. Re-authorise to keep using it.",
       canReauth: !!(sel.reauthRequired && canWork(sel)),
       reauthNow: doReauthoriseScopes,
+      scopeModalOpen: !!(this.state.scopeModalOpen && sel.reauthRequired),
+      openScopeModal: () => this.setState({ scopeModalOpen: true }),
+      closeScopeModal: () => this.setState({ scopeModalOpen: false }),
+      scopeModalSubtitle: (sel.name || "This vendor") + " is requesting access it didn't have when it was last authorised.",
+      scopeNewList: (sel.scopes || []).filter((sc) => sc.isNew),
+      scopeNewCount: (sel.scopes || []).some((sc) => sc.isNew),
+      scopeExistingList: (sel.scopes || []).filter((sc) => !sc.isNew),
+      scopeExistingCount: (sel.scopes || []).some((sc) => !sc.isNew),
+      reauthFromModal: () => { doReauthoriseScopes(); this.setState({ scopeModalOpen: false }); },
       hasFooterPrimary: !!F.primary,
       footerPrimaryLabel: F.primary ? F.primary.label : "",
       footerPrimaryClick: F.primary && !F.primary.disabled ? F.primary.onClick : () => {},
       footerPrimaryStyle: "height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--sp-brand);border:none;color:#fff;font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;" + (F.primary && F.primary.disabled ? "opacity:.45;cursor:default;" : "cursor:pointer;"),
+      footerCmtsBtn: F.cmts ? el("button", { type: "button", title: F.cmts, onClick: openRc,
+        ref: (nd) => { if (!nd) return; const sc = document.querySelector("[data-vd-scroll]"); const w = sc ? sc.offsetWidth - sc.clientWidth : 0; if (w !== (this.state.vdSbW || 0)) this.setState({ vdSbW: w }); },
+        style: { display: "inline-flex", alignItems: "center", justifyContent: "center", background: "none", border: "none", padding: "6px 9px", borderRadius: 8, color: "var(--gray-700)", cursor: "pointer", flex: "none", marginRight: s.vdSbW || 0 } },
+        el("span", { style: { position: "relative", display: "inline-flex" } },
+          DS0.Icon ? el(DS0.Icon, { name: "BubbleTextCommentFeedback", size: 22 }) : notesIcon,
+          openNotes.length ? el("span", { style: { position: "absolute", top: -6, right: -7, display: "inline-flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "1px 2px", minWidth: 14, borderRadius: 9999, border: "2px solid #fff", background: "var(--red-600)", color: "#fff", fontSize: 8, fontWeight: 600, lineHeight: "10px", boxSizing: "content-box", pointerEvents: "none" } }, String(openNotes.length)) : null)) : null,
       footerSecondaries: F.secondaries.map((b) => ({
         label: b.label,
+        title: b.title || "",
         onClick: b.disabled ? () => {} : b.onClick,
         style: "height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;background:#fff;border:1.5px solid var(--sp-btn-border);color:var(--sp-text);font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;" + (b.disabled ? "opacity:.45;cursor:default;" : "cursor:pointer;"),
       })),
@@ -2945,7 +3210,7 @@ class Component extends DCLogic {
       // edit
       editing: s.editing, notEditing: !s.editing,
       showEditBtn: isAdmin && !s.editing && s.detailTab === "details",
-      startEdit: () => this.setState({ editing: true, draft: { name: sel.name, type: sel.type, description: sel.description, web: sel.web, contactName: sel.contactName, contactEmail: sel.contactEmail, contactPhone: sel.contactPhone, street: sel.street, postal: sel.postal } }),
+      startEdit: () => this.setState({ editing: true, draft: { name: sel.name, type: sel.type, description: sel.description, web: sel.web, contactName: sel.contactName, contactEmail: sel.contactEmail, contactPhone: sel.contactPhone, acn: sel.acn, abn: sel.abn, street: sel.street, postal: sel.postal } }),
       cancelEdit: () => this.setState({ editing: false }),
       draftContactName: s.draft.contactName, setDraftContactNameEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { contactName: e.target.value }) }),
       draftName: s.draft.name, setDraftNameEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { name: e.target.value }) }),
@@ -2955,6 +3220,8 @@ class Component extends DCLogic {
       draftTypeDd: ddSel("draftType", s.draft.type, PS.vendorTypes.map((t) => t.label), (v) => this.setState({ draft: Object.assign({}, s.draft, { type: v }) })),
       draftDescription: s.draft.description, setDraftDescriptionEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { description: e.target.value }) }),
       draftWeb: s.draft.web, setDraftWebEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { web: e.target.value }) }),
+      draftAcn: s.draft.acn, setDraftAcnEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { acn: e.target.value }) }),
+      draftAbn: s.draft.abn, setDraftAbnEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { abn: e.target.value }) }),
       draftStreet: s.draft.street, setDraftStreetEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { street: e.target.value }) }),
       draftPostal: s.draft.postal, setDraftPostalEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { postal: e.target.value }) }),
       draftContactEmail: s.draft.contactEmail, setDraftContactEmailEvt: (e) => this.setState({ draft: Object.assign({}, s.draft, { contactEmail: e.target.value }) }),
@@ -3159,6 +3426,8 @@ class Component extends DCLogic {
       setWizContactEmailEvt: (e) => this.patchWiz({ contactEmail: e.target.value }),
       setWizContactPhoneEvt: (e) => this.patchWiz({ contactPhone: e.target.value }),
       wizContactName: w.contactName, wizContactEmail: w.contactEmail, wizContactPhone: w.contactPhone,
+      wizAcn: w.acn, setWizAcnEvt: (e) => this.patchWiz({ acn: e.target.value }),
+      wizAbn: w.abn, setWizAbnEvt: (e) => this.patchWiz({ abn: e.target.value }),
       wizStreet: w.street, setWizStreetEvt: (e) => this.patchWiz({ street: e.target.value }),
       wizPostal: w.postalSame ? w.street : w.postal, setWizPostalEvt: (e) => this.patchWiz({ postal: e.target.value }),
       wizPostalSame: w.postalSame, wizPostalEditable: !w.postalSame,
@@ -3460,6 +3729,7 @@ class Component extends DCLogic {
       name: w.name.trim(), type: w.type, web: w.web.trim(), description: w.description.trim(),
       avatar: w.avatar || (prev && prev.avatar) || null,
       contactName: w.contactName || "—", contactEmail: w.contactEmail || "—", contactPhone: w.contactPhone || "—",
+      acn: w.acn || (prev && prev.acn) || "", abn: w.abn || (prev && prev.abn) || "",
       street: w.street, postal: w.postalSame ? w.street : w.postal, postalSame: w.postalSame,
       owner: w.owner, cadence: w.cadence, anchor, reminder: w.reminder || w.owner,
       template: PS.setLabels[this.setIdForType(w.type)],
@@ -3502,7 +3772,7 @@ class Component extends DCLogic {
     ];
   }
   navTo(item) {
-    const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html" };
+    const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html", "Practice settings": "Practice Settings.dc.html" };
     if (map[item]) window.location.href = map[item];
   }
 }

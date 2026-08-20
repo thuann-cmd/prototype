@@ -50,25 +50,23 @@
   </sc-if>
   <sc-if value="{{ addOpenFlag }}" hint-placeholder-val="{{ false }}">
     <div data-pab-menu="1" style="{{ addMenuStyle }}">
-      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">Create view</div>
-      <div style="font-size:12px;color:var(--gray-500);padding:0 10px 6px;line-height:1.4;">Saves the current filters, columns, sort and grouping as a new private view.</div>
-      <div style="display:flex;align-items:center;gap:6px;padding:2px 4px 4px;">
-        <input value="{{ newName }}" onChange="{{ setNewNameEvt }}" placeholder="View name" style="height:32px;flex:1;min-width:0;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
-        <button onClick="{{ createView }}" disabled="{{ createDisabled }}" style="{{ createBtnStyle }}">Save</button>
-      </div>
-      <sc-if value="{{ hasAvailable }}" hint-placeholder-val="{{ false }}">
-        <div style="border-top:1px solid var(--gray-100);margin-top:6px;padding-top:6px;display:flex;flex-direction:column;gap:2px;">
-          <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">Add existing view</div>
-          <sc-for list="{{ availableItems }}" as="av" hint-placeholder-count="1">
-            <button onClick="{{ av.onClick }}" style="{{ av.style }}">
-              <span style="display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left;">
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ av.label }}</span>
-                <sc-if value="{{ av.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:var(--gray-500);">{{ av.sub }}</span></sc-if>
-              </span>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:4px 10px 2px;">{{ addTitle }}</div>
+      <sc-if value="{{ addIsCreate }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:12px;color:var(--gray-500);padding:0 10px 8px;line-height:1.4;">Saves the current filters, columns, sort and grouping as a new view.</div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:2px 6px 6px;">
+        <input value="{{ newName }}" onChange="{{ setNewNameEvt }}" placeholder="View name" style="height:32px;width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
+        <textarea value="{{ newDesc }}" onChange="{{ setNewDescEvt }}" placeholder="Description (optional)" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;resize:none;line-height:1.4;"></textarea>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <sc-for list="{{ addToggles }}" as="tg" hint-placeholder-count="3">
+            <button onClick="{{ tg.onClick }}" title="{{ tg.title }}" style="{{ tg.style }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ tg.fill }}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tg.d }}"></path></svg>
             </button>
           </sc-for>
+          <div style="flex:1;"></div>
+          <button onClick="{{ createView }}" disabled="{{ createDisabled }}" style="{{ createBtnStyle }}">{{ createLabel }}</button>
         </div>
-      </sc-if>
+      </div>
     </div>
   </sc-if>
   <sc-if value="{{ shareOpenFlag }}" hint-placeholder-val="{{ false }}">
@@ -77,6 +75,12 @@
       <div style="display:flex;flex-direction:column;gap:2px;padding:2px 4px 4px;">
         <button onClick="{{ sharePrivate }}" style="{{ sharePrivateStyle }}"><span style="{{ sharePrivateDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Private</span><span style="font-size:11px;color:var(--gray-500);">Only you can see this view</span></span></button>
         <button onClick="{{ sharePublic }}" style="{{ sharePublicStyle }}"><span style="{{ sharePublicDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Public</span><span style="font-size:11px;color:var(--gray-500);">Anyone in the practice can add it</span></span></button>
+      </div>
+      <div style="border-top:1px solid var(--gray-100);margin:2px 0 6px;"></div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:0 10px 4px;">Editing</div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding:2px 4px 4px;">
+        <button onClick="{{ shareSetEditable }}" style="{{ shareEditableStyle }}"><span style="{{ shareEditableDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Editable</span><span style="font-size:11px;color:var(--gray-500);">Anyone it's shared with can edit this view</span></span></button>
+        <button onClick="{{ shareSetLocked }}" style="{{ shareLockedStyle }}"><span style="{{ shareLockedDot }}"></span><span style="display:flex;flex-direction:column;text-align:left;"><span style="font-size:13px;font-weight:500;color:var(--gray-950);">Locked</span><span style="font-size:11px;color:var(--gray-500);">Only you and practice admins can edit</span></span></button>
       </div>
       <div style="border-top:1px solid var(--gray-100);margin:2px 0 6px;"></div>
       <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gray-500);padding:0 10px 4px;">Share with a person</div>
@@ -116,7 +120,12 @@
         <sc-for list="{{ menuItems }}" as="mi" hint-placeholder-count="5">
           <sc-if value="{{ mi.isDivider }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid var(--gray-100);margin:4px 0;"></div></sc-if>
           <sc-if value="{{ mi.isItem }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ mi.onClick }}" disabled="{{ mi.disabled }}" title="{{ mi.title }}" style="{{ mi.style }}">{{ mi.label }}</button>
+            <button onClick="{{ mi.onClick }}" disabled="{{ mi.disabled }}" title="{{ mi.title }}" style="{{ mi.style }}">
+              <span style="display:flex;align-items:center;gap:9px;">
+                <sc-if value="{{ mi.hasIcon }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.75;"><path d="{{ mi.d }}"></path></svg></sc-if>
+                {{ mi.label }}
+              </span>
+            </button>
           </sc-if>
         </sc-for>
       </sc-if>
@@ -126,11 +135,11 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;700px&quot;,&quot;height&quot;:&quot;48px&quot;},&quot;views&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id:string,label:string,badge?:number,active?:boolean,system?:boolean,locked?:boolean,shared?:boolean,sharedWith?:string[],dirty?:boolean}[]&quot;},&quot;availableViews&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id:string,label:string,sub?:string}[]&quot;},&quot;people&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;onSelectView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onCreateView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(name:string)=&gt;void&quot;},&quot;onAddExistingView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onSaveView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onDiscardView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onRenameView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,label:string})=&gt;void&quot;},&quot;onDuplicateView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onSetViewPublic&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,public:boolean})=&gt;void&quot;},&quot;onShareWithPerson&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:{id:string,person:string})=&gt;void&quot;},&quot;onCopyShareLink&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onUnfavouriteView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onDeleteView&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;}}">
 class Component extends DCLogic {
-  state = { menuFor: null, menuX: 0, menuY: 0, renaming: false, renameVal: "", addOpen: false, addX: 0, addY: 0, newName: "", shareFor: null, shareX: 0, shareY: 0, copied: false, confirmFor: null, moreOpen: false, moreX: 0, moreY: 0 };
+  state = { menuFor: null, menuX: 0, menuY: 0, renaming: false, renameVal: "", editFor: null, editName: "", editDesc: "", addOpen: false, addX: 0, addY: 0, newName: "", newDesc: "", newFav: true, newHome: false, newLock: false, newPublic: false, newPeople: [], shareFor: null, shareX: 0, shareY: 0, copied: false, confirmFor: null, moreOpen: false, moreX: 0, moreY: 0 };
   componentDidMount() {
     this._onDown = (e) => {
       if (e.target && e.target.closest && e.target.closest("[data-pab-menu]")) return;
-      if (this.state.menuFor || this.state.addOpen || this.state.shareFor || this.state.moreOpen) this.setState({ menuFor: null, renaming: false, addOpen: false, shareFor: null, copied: false, moreOpen: false });
+      if (this.state.menuFor || this.state.addOpen || this.state.editFor || this.state.shareFor || this.state.moreOpen) this.setState({ menuFor: null, renaming: false, addOpen: false, editFor: null, shareFor: null, copied: false, moreOpen: false });
     };
     document.addEventListener("mousedown", this._onDown);
   }
@@ -143,7 +152,14 @@ class Component extends DCLogic {
     const noop = () => {};
     const call = (fn, arg) => { (fn || noop)(arg); this.setState({ menuFor: null, renaming: false }); };
     const miStyle = (disabled, danger) => "width:100%;text-align:left;background:none;border:none;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + (danger ? "var(--red-600)" : "var(--gray-700)") + ";cursor:" + (disabled ? "default" : "pointer") + ";opacity:" + (disabled ? ".4" : "1") + ";";
-    const mi = (label, onClick, disabled, danger, title) => ({ isItem: true, isDivider: false, label, onClick: disabled ? noop : onClick, disabled: !!disabled, title: title || "", style: miStyle(disabled, danger) });
+    const mi = (label, onClick, disabled, danger, title, d) => ({ isItem: true, isDivider: false, label, onClick: disabled ? noop : onClick, disabled: !!disabled, title: title || "", hasIcon: !!d, d: d || "", style: miStyle(disabled, danger) });
+    const ICONS = {
+      save: "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8",
+      edit: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z",
+      dup: "M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
+      share: "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13",
+      del: "M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6",
+    };
     const divider = { isItem: false, isDivider: true, label: "", onClick: noop, disabled: true, title: "", style: "" };
     const winW = typeof window !== "undefined" ? window.innerWidth : 1200;
     const avail = p.availableViews || [];
@@ -181,7 +197,8 @@ class Component extends DCLogic {
           badge: v.badge,
           shared: !!v.shared,
           dirty: !!v.dirty,
-          title: v.dirty ? "Modified — unsaved changes" : v.system ? "System view" : "",
+          readonly: !!v.readonly,
+          title: v.dirty ? "Modified — unsaved changes" : v.readonly ? "Locked view — the saved layout can't be changed" : v.system ? "System view" : "",
           bg: active ? "var(--violet-50)" : "transparent",
           onClick: () => (p.onSelectView || noop)(v.id),
           style: "height:32px;padding:0 " + (v.locked ? "12px" : "4px") + " 0 12px;border:none;border-radius:" + (v.locked ? "8px" : "8px 0 0 8px") + ";background:transparent;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;color:" + (active ? "var(--violet-600)" : "var(--gray-600)") + ";",
@@ -201,22 +218,35 @@ class Component extends DCLogic {
       }),
       toggleAdd: (e) => {
         const r = e.currentTarget.getBoundingClientRect();
-        this.setState({ addOpen: !s.addOpen, addX: Math.round(r.left), addY: Math.round(r.bottom + 6), menuFor: null, renaming: false, newName: "" });
+        this.setState({ addOpen: !s.addOpen, editFor: null, addX: Math.round(r.left), addY: Math.round(r.bottom + 6), menuFor: null, renaming: false, newName: "", newDesc: "", newFav: true, newHome: false, newLock: false });
       },
-      addOpenFlag: s.addOpen,
-      addMenuStyle: "position:fixed;left:" + Math.min(s.addX, winW - 280) + "px;top:" + s.addY + "px;z-index:9700;width:260px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;",
+      addOpenFlag: s.addOpen || !!s.editFor,
+      addIsCreate: !s.editFor,
+      addTitle: s.editFor ? "Edit view" : "Save view",
+      createLabel: s.editFor ? "Save changes" : "Save view",
+      addMenuStyle: "position:fixed;left:" + Math.min(s.addX, winW - 320) + "px;top:" + s.addY + "px;z-index:9700;width:300px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;",
       newName: s.newName,
       setNewNameEvt: (e) => this.setState({ newName: e.target.value }),
+      newDesc: s.newDesc,
+      setNewDescEvt: (e) => this.setState({ newDesc: e.target.value }),
+      addToggles: [
+        { key: "newFav", on: s.newFav, d: "M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.8l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9L12 3z", filled: s.newFav, title: s.newFav ? "Favourited — will show in the tab bar" : "Favourite — show in the tab bar after saving" },
+        { key: "newHome", on: s.newHome, d: "M3 10.5 12 3l9 7.5M5.5 9v11h4.5v-6h4v6h4.5V9", filled: false, title: s.newHome ? "Default view — opens when you land on this page" : "Set as default — open this view when you land on this page" },
+        { key: "newLock", on: s.newLock, d: "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5v-10", filled: false, title: s.newLock ? "Locked — the saved layout can't be changed" : "Lock — prevent changes to the saved layout" },
+      ].map((t) => Object.assign(t, {
+        fill: t.filled ? "currentColor" : "none",
+        onClick: () => this.setState((st) => { const o = {}; o[t.key] = !st[t.key]; return o; }),
+        style: "height:30px;width:30px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;cursor:pointer;padding:0;background:" + (t.on ? "var(--violet-50)" : "none") + ";color:" + (t.on ? "var(--violet-600)" : "var(--gray-400)") + ";",
+      })),
       createDisabled: !s.newName.trim(),
-      createBtnStyle: "height:32px;padding:0 10px;border-radius:8px;border:none;background:var(--violet-600);color:white;font-family:inherit;font-size:12px;font-weight:600;cursor:" + (s.newName.trim() ? "pointer" : "default") + ";opacity:" + (s.newName.trim() ? "1" : ".45") + ";",
+      createBtnStyle: "height:32px;padding:0 12px;border-radius:8px;border:none;background:var(--violet-600);color:white;font-family:inherit;font-size:12px;font-weight:600;cursor:" + (s.newName.trim() ? "pointer" : "default") + ";opacity:" + (s.newName.trim() ? "1" : ".45") + ";",
       createView: () => {
         const name = s.newName.trim();
         if (!name) return;
-        (p.onCreateView || noop)(name);
-        this.setState({ addOpen: false, newName: "" });
+        if (s.editFor) (p.onEditView || noop)({ id: s.editFor, label: name, description: s.newDesc.trim(), favourite: s.newFav, isDefault: s.newHome, locked: s.newLock });
+        else (p.onCreateView || noop)({ name: name, description: s.newDesc.trim(), favourite: s.newFav, isDefault: s.newHome, locked: s.newLock });
+        this.setState({ addOpen: false, editFor: null, newName: "", newDesc: "" });
       },
-      hasAvailable: avail.length > 0,
-      availableItems: avail.map((a) => ({ label: a.label, hasSub: !!a.sub, sub: a.sub || "", onClick: () => { (p.onAddExistingView || noop)(a.id); this.setState({ addOpen: false }); }, style: miStyle(false) })),
       shareOpenFlag: !!s.shareFor,
       shareStyle: "position:fixed;left:" + Math.min(s.shareX, winW - 300) + "px;top:" + s.shareY + "px;z-index:9700;width:280px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 4px;display:flex;flex-direction:column;",
       shareLabel: (views.find((v) => v.id === s.shareFor) || {}).label || "",
@@ -226,6 +256,12 @@ class Component extends DCLogic {
       sharePublicStyle: "display:flex;align-items:center;gap:10px;background:" + ((views.find((v) => v.id === s.shareFor) || {}).shared ? "var(--violet-50)" : "none") + ";border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;width:100%;",
       sharePrivateDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + (!(views.find((v) => v.id === s.shareFor) || {}).shared ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
       sharePublicDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + ((views.find((v) => v.id === s.shareFor) || {}).shared ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
+      shareSetEditable: () => (p.onSetShareEditable || noop)({ id: s.shareFor, editable: true }),
+      shareSetLocked: () => (p.onSetShareEditable || noop)({ id: s.shareFor, editable: false }),
+      shareEditableStyle: "display:flex;align-items:center;gap:10px;background:" + ((views.find((v) => v.id === s.shareFor) || {}).shareEditable ? "var(--violet-50)" : "none") + ";border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;width:100%;",
+      shareLockedStyle: "display:flex;align-items:center;gap:10px;background:" + (!(views.find((v) => v.id === s.shareFor) || {}).shareEditable ? "var(--violet-50)" : "none") + ";border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;width:100%;",
+      shareEditableDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + ((views.find((v) => v.id === s.shareFor) || {}).shareEditable ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
+      shareLockedDot: "width:16px;height:16px;flex:none;border-radius:50%;box-sizing:border-box;border:" + (!(views.find((v) => v.id === s.shareFor) || {}).shareEditable ? "5px solid var(--violet-600)" : "1.5px solid var(--gray-300)") + ";background:white;",
       sharePeople: (p.people || []).map((name) => {
         const vw2 = views.find((v) => v.id === s.shareFor) || {};
         const on = (vw2.sharedWith || []).indexOf(name) > -1;
@@ -259,17 +295,19 @@ class Component extends DCLogic {
       renameVal: s.renameVal,
       setRenameEvt: (e) => this.setState({ renameVal: e.target.value }),
       saveRename: () => { if (cur) (p.onRenameView || noop)({ id: cur.id, label: s.renameVal }); this.setState({ menuFor: null, renaming: false }); },
-      menuItems: cur ? (cur.dirty && cur.active ? [
-        mi("Save changes to this view", () => call(p.onSaveView, cur.id), !!cur.system, false, cur.system ? "System view — create a new view instead" : ""),
-        mi("Discard changes", () => call(p.onDiscardView, cur.id)),
-        divider,
+      menuItems: cur && cur.canEdit === false ? [
+        mi("Duplicate", () => call(p.onDuplicateView, cur.id), false, false, "Make your own editable copy of this view", ICONS.dup),
+        mi("Copy view link", () => call(p.onCopyShareLink, cur.id), false, false, "", "M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"),
+      ] : cur ? (cur.dirty && cur.active ? [
+        mi("Save", () => call(p.onSaveView, cur.id), !!cur.system || !!cur.readonly || cur.canEdit === false, false, cur.system ? "System view — create a new view instead" : cur.canEdit === false ? "Locked — only the creator and practice admins can edit" : cur.readonly ? "This view is locked — unlock it to save changes" : "Save the current layout to this view", ICONS.save),
       ] : []).concat([
-        mi("Rename", () => this.setState({ renaming: true, renameVal: cur.label }), !!cur.system, false, cur.system ? "System view" : ""),
-        mi("Duplicate", () => call(p.onDuplicateView, cur.id)),
-        mi("Share\u2026", () => this.setState({ menuFor: null, shareFor: cur.id, shareX: s.menuX, shareY: s.menuY, copied: false }), !!cur.system, false, cur.system ? "System view" : ""),
-        mi("Unfavourite", () => call(p.onUnfavouriteView, cur.id), !!cur.locked, false, cur.locked ? "All is the fallback view — it can't be removed" : ""),
-        mi("Delete", () => this.setState({ menuFor: null, confirmFor: cur.id }), !!cur.system, true, cur.system ? "System view" : ""),
+        mi("Edit view", () => this.setState({ menuFor: null, renaming: false, addOpen: false, editFor: cur.id, addX: s.menuX, addY: s.menuY, newName: cur.label, newDesc: cur.description || "", newFav: true, newHome: !!cur.isDefault, newLock: !!cur.readonly }), !!cur.system || cur.canEdit === false, false, cur.system ? "System view" : cur.canEdit === false ? "Locked — only the creator and practice admins can edit" : "", ICONS.edit),
+        mi("Duplicate", () => call(p.onDuplicateView, cur.id), false, false, "", ICONS.dup),
+        mi("Share", () => this.setState({ menuFor: null, shareFor: cur.id, shareX: s.menuX, shareY: s.menuY, copied: false }), !!cur.system, false, cur.system ? "System view" : "", ICONS.share),
+        divider,
+        mi("Delete", () => this.setState({ menuFor: null, confirmFor: cur.id }), !!cur.system || cur.canEdit === false, true, cur.system ? "System view" : cur.canEdit === false ? "Locked — only the creator and practice admins can delete" : "", ICONS.del),
       ]) : [],
+
     };
   }
 }

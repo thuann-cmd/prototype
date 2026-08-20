@@ -37,7 +37,7 @@ body{margin:0}
           </div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;">
-            <dc-import name="PageActionBar" views="{{ pabViews }}" available-views="{{ pabAvailableViews }}" people="{{ pabPeople }}" on-select-view="{{ pabSelectView }}" on-create-view="{{ pabCreateView }}" on-add-existing-view="{{ pabAddExisting }}" on-save-view="{{ pabSaveView }}" on-discard-view="{{ pabDiscardView }}" on-rename-view="{{ pabRenameView }}" on-duplicate-view="{{ pabDuplicateView }}" on-set-view-public="{{ pabSetPublic }}" on-share-with-person="{{ pabShareWithPerson }}" on-copy-share-link="{{ pabCopyShareLink }}" on-unfavourite-view="{{ pabUnfavourite }}" on-delete-view="{{ pabDeleteView }}" style="flex:1 1 280px;min-width:0;" hint-size="280px,36px"></dc-import>
+            <dc-import name="PageActionBar" views="{{ pabViews }}" available-views="{{ pabAvailableViews }}" people="{{ pabPeople }}" on-select-view="{{ pabSelectView }}" on-create-view="{{ pabCreateView }}" on-add-existing-view="{{ pabAddExisting }}" on-save-view="{{ pabSaveView }}" on-discard-view="{{ pabDiscardView }}" on-rename-view="{{ pabRenameView }}" on-duplicate-view="{{ pabDuplicateView }}" on-set-view-public="{{ pabSetPublic }}" on-share-with-person="{{ pabShareWithPerson }}" on-copy-share-link="{{ pabCopyShareLink }}" on-unfavourite-view="{{ pabUnfavourite }}" on-delete-view="{{ pabDeleteView }}" on-edit-view="{{ pabEditView }}" on-set-share-editable="{{ pabSetShareEditable }}" style="flex:1 1 280px;min-width:0;" hint-size="280px,36px"></dc-import>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0;">
               <sc-if value="{{ notNarrow }}" hint-placeholder-val="{{ true }}">
                 <input value="{{ q }}" onChange="{{ setQEvt }}" placeholder="Search integrations" style="height:36px;flex:0 1 220px;width:220px;min-width:120px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
@@ -115,7 +115,7 @@ body{margin:0}
                     <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
                   </sc-if>
                   <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
-                    <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+                    <div style="width:44px;height:44px;border-radius:10px;color:white;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:.02em;flex:none;background:{{ it.tileBg }};">{{ it.initial }}</div>
                   </sc-if>
                   <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
                     <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
@@ -162,7 +162,7 @@ body{margin:0}
       </sc-if>
 
       <sc-if value="{{ detailMode }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:24px;max-width:920px;">
+        <div style="display:flex;flex-direction:column;gap:24px;width:100%;min-width:0;">
           <button onClick="{{ backToBrowse }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--violet-600);cursor:pointer;text-align:left;width:fit-content;">← Back to Marketplace</button>
           <sc-if value="{{ dBanner }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;align-items:center;gap:10px;background:var(--amber-50,#FFFBEB);border:1px solid var(--amber-200,#FDE68A);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--gray-950);text-wrap:pretty;">
@@ -170,33 +170,39 @@ body{margin:0}
               {{ dBannerText }}
             </div>
           </sc-if>
-          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
-            <sc-if value="{{ dHasLogo }}" hint-placeholder-val="{{ true }}">
-              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ dLogo }}" size="{{ 64 }}" rounded="{{ true }}" background="{{ true }}" hint-size="64px,64px"></x-import>
-            </sc-if>
-            <sc-if value="{{ dNoLogo }}" hint-placeholder-val="{{ false }}">
-              <div style="width:64px;height:64px;border-radius:14px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;flex:none;">{{ dInitial }}</div>
-            </sc-if>
-            <div style="display:flex;flex-direction:column;gap:4px;">
+          <div ref="{{ dSentinelRef }}" style="height:1px;margin:-1px 0 0 0;"></div>
+          <div style="position:sticky;top:{{ dStickyTop }};z-index:30;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:white;padding:{{ dStickyPad }};margin:{{ dStickyMargin }};border-bottom:{{ dStickyBorder }};box-shadow:{{ dStickyShadow }};transition:padding 200ms cubic-bezier(.2,.7,.2,1),margin 200ms cubic-bezier(.2,.7,.2,1),box-shadow 200ms ease;">
+            <div style="flex:none;height:{{ dLogoBox }};width:{{ dLogoBox }};transition:height 200ms cubic-bezier(.2,.7,.2,1),width 200ms cubic-bezier(.2,.7,.2,1);">
+              <div style="transform-origin:top left;transform:scale({{ dLogoScale }});transition:transform 200ms cubic-bezier(.2,.7,.2,1);">
+                <sc-if value="{{ dHasLogo }}" hint-placeholder-val="{{ true }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ dLogo }}" size="{{ 64 }}" rounded="{{ true }}" background="{{ true }}" hint-size="64px,64px"></x-import>
+                </sc-if>
+                <sc-if value="{{ dNoLogo }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:64px;height:64px;border-radius:14px;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;letter-spacing:.02em;flex:none;background:{{ dTileBg }};">{{ dInitial }}</div>
+                </sc-if>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
               <div style="display:flex;align-items:center;gap:10px;">
-                <div style="font-size:22px;font-weight:600;color:var(--gray-950);">{{ dName }}</div>
+                <div style="font-size:{{ dNameSize }};font-weight:600;color:var(--gray-950);transition:font-size 200ms cubic-bezier(.2,.7,.2,1);">{{ dName }}</div>
               </div>
               <div style="font-size:13px;color:var(--gray-500);">{{ dCategory }} · by {{ dPartner }}</div>
-              <sc-if value="{{ dHasRating }}" hint-placeholder-val="{{ false }}">
-                <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-700);">
-                  <span style="color:#F59E0B;font-size:14px;">★</span>
-                  <span style="font-weight:600;color:var(--gray-950);">{{ dRating }}</span>
-                  <span style="color:var(--gray-500);">({{ dReviewCount }} reviews)</span>
+              <div style="display:grid;grid-template-rows:{{ dSubRows }};opacity:{{ dSubOpacity }};transition:grid-template-rows 200ms cubic-bezier(.2,.7,.2,1),opacity 160ms ease;">
+                <div style="overflow:hidden;min-height:0;">
+                  <sc-if value="{{ dHasRating }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray-700);">
+                      <span style="color:#F59E0B;font-size:14px;">★</span>
+                      <span style="font-weight:600;color:var(--gray-950);">{{ dRating }}</span>
+                      <span style="color:var(--gray-500);">({{ dReviewCount }} reviews)</span>
+                    </div>
+                  </sc-if>
                 </div>
-              </sc-if>
+              </div>
             </div>
-            <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-              <sc-if value="{{ dHasBadge }}" hint-placeholder-val="{{ false }}">
-                
-              </sc-if>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <sc-if value="{{ dShowAddedTag }}" hint-placeholder-val="{{ false }}">
-                  <button disabled="{{ true }}" style="height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--gray-200);background:var(--gray-50);color:var(--gray-500);font-family:inherit;font-size:14px;font-weight:600;cursor:default;">Added</button>
+            <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+                <sc-if value="{{ dHasBadge }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ dBadgeColor }}" type="{{ dBadgeType }}" hint-size="auto,24px">{{ dBadgeLabel }}</x-import>
                 </sc-if>
                 <sc-if value="{{ dShowRevoke }}" hint-placeholder-val="{{ false }}">
                   <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="destructive" size="lg" on-click="{{ openRevoke }}" dc-props="{{ dRevokeBtnProps }}" hint-size="auto,40px">Revoke</x-import>
@@ -210,70 +216,153 @@ body{margin:0}
                   </span>
                 </sc-if>
               </div>
-              <sc-if value="{{ dShowTextAction }}" hint-placeholder-val="{{ false }}">
-                
-              </sc-if>
-              <sc-if value="{{ dRegisterLine }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size:13px;color:var(--gray-600);">{{ dRegisterLine }}</span>
-              </sc-if>
-              <sc-if value="{{ dReadOnlyNote }}" hint-placeholder-val="{{ false }}">
-                <span style="font-size:13px;color:var(--gray-500);">{{ dReadOnlyNote }}</span>
-              </sc-if>
             </div>
           </div>
-          <div style="font-size:14px;color:var(--gray-700);line-height:1.6;text-wrap:pretty;max-width:720px;">{{ dDesc }}</div>
-          <div style="display:grid;grid-template-columns:1fr;gap:16px;align-items:start;">
-            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Card" title="Security &amp; data" hint-size="100%,240px">
-              <div style="display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:14px;">
-                <div style="color:var(--gray-500);">Data stored in</div><div style="color:var(--gray-950);">{{ dDataLocation }}</div>
-                <div style="color:var(--gray-500);">ISO 27001</div><div style="color:var(--gray-950);">{{ dIso }}</div>
-                <div style="color:var(--gray-500);">SOC 2</div><div style="color:var(--gray-950);">{{ dSoc }}</div>
-                <div style="color:var(--gray-500);">Provided by</div><div style="color:var(--gray-950);">{{ dProvidedBy }}</div>
-              </div>
-              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Requested scopes</div>
-                <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
-                    <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
-                    <sc-if value="{{ sc.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;background:var(--amber-100,#FEF3C7);color:var(--amber-700,#B45309);border-radius:999px;padding:2px 8px;">New</span></sc-if>
-                  </div>
-                </sc-for>
-              </div>
-            </x-import>
-          </div>
-          <sc-if value="{{ dHasReviews }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;flex-direction:column;gap:14px;">
-              <div style="font-size:16px;font-weight:600;color:var(--gray-950);">Reviews</div>
-              <sc-for list="{{ dReviews }}" as="rv" hint-placeholder-count="2">
-                <div style="border:1px solid var(--gray-100);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span style="color:#F59E0B;font-size:13px;">{{ rv.stars }}</span>
-                    <span style="font-size:13px;font-weight:600;color:var(--gray-950);">{{ rv.author }}</span>
-                  </div>
-                  <div style="font-size:14px;color:var(--gray-700);line-height:1.5;">{{ rv.text }}</div>
+          <div style="font-size:14px;color:var(--gray-700);line-height:1.6;text-wrap:pretty;max-width:820px;">{{ dDesc }}</div>
+          <div style="display:flex;flex-direction:column;border-top:1px solid var(--gray-200);">
+            <button onClick="{{ dToggleSecSec }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:none;padding:16px 0;font:inherit;cursor:pointer;text-align:left;">
+              <span style="font-size:16px;font-weight:600;color:var(--gray-950);">Security &amp; data</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:var(--gray-500);flex:none;transition:transform 240ms cubic-bezier(.2,.7,.2,1);transform:{{ dSecSecChev }};"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <div style="display:grid;grid-template-rows:{{ dSecSecRows }};opacity:{{ dSecSecOp }};transition:grid-template-rows 260ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease;"><div style="overflow:hidden;min-height:0;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 32px;align-items:start;padding:0 0 20px 0;">
+                <div style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 14px;font-size:14px;">
+                  <div style="color:var(--gray-500);">Data stored in</div><div style="color:var(--gray-950);">{{ dDataLocation }}</div>
+                  <div style="color:var(--gray-500);">ISO 27001</div><div style="color:var(--gray-950);">{{ dIso }}</div>
+                  <div style="color:var(--gray-500);">SOC 2</div><div style="color:var(--gray-950);">{{ dSoc }}</div>
+                  <div style="color:var(--gray-500);">Provided by</div><div style="color:var(--gray-950);">{{ dProvidedBy }}</div>
                 </div>
-              </sc-for>
+                <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Requested scopes</div>
+                  <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                      <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                      <sc-if value="{{ sc.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;background:var(--amber-100,#FEF3C7);color:var(--amber-700,#B45309);border-radius:999px;padding:2px 8px;">New</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;border-top:1px solid var(--gray-200);">
+            <button onClick="{{ dToggleSecAdd }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:none;padding:16px 0;font:inherit;cursor:pointer;text-align:left;">
+              <span style="font-size:16px;font-weight:600;color:var(--gray-950);">Additional information</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:var(--gray-500);flex:none;transition:transform 240ms cubic-bezier(.2,.7,.2,1);transform:{{ dSecAddChev }};"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <div style="display:grid;grid-template-rows:{{ dSecAddRows }};opacity:{{ dSecAddOp }};transition:grid-template-rows 260ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease;"><div style="overflow:hidden;min-height:0;">
+              <div style="display:flex;flex-direction:column;gap:16px;padding:0 0 20px 0;">
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                  <div style="font-size:12px;color:var(--gray-500);">Published by</div>
+                  <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ dPartner }}</div>
+                  <sc-if value="{{ dHasReg }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:13px;color:var(--gray-600);padding-top:2px;">{{ dRegLine }}</div>
+                  </sc-if>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 32px;margin-top:12px;">
+                  <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+                    <sc-for list="{{ dContactRows }}" as="vr" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                        <div style="font-size:12px;color:var(--gray-500);">{{ vr.label }}</div>
+                        <sc-if value="{{ vr.isLink }}" hint-placeholder-val="{{ false }}">
+                          <a href="{{ vr.href }}" target="_blank" style="font-size:14px;word-break:break-word;">{{ vr.value }}</a>
+                        </sc-if>
+                        <sc-if value="{{ vr.isText }}" hint-placeholder-val="{{ true }}">
+                          <div style="font-size:14px;color:var(--gray-950);text-wrap:pretty;">{{ vr.value }}</div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+                    <sc-for list="{{ dAddressRows }}" as="vr" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                        <div style="font-size:12px;color:var(--gray-500);">{{ vr.label }}</div>
+                        <div style="font-size:14px;color:var(--gray-950);text-wrap:pretty;">{{ vr.value }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+          <sc-if value="{{ dRevSectionShow }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;border-top:1px solid var(--gray-200);">
+            <button onClick="{{ dToggleSecRev }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:none;border:none;padding:16px 0;font:inherit;cursor:pointer;text-align:left;">
+              <span style="font-size:16px;font-weight:600;color:var(--gray-950);">Ratings &amp; reviews</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:var(--gray-500);flex:none;transition:transform 240ms cubic-bezier(.2,.7,.2,1);transform:{{ dSecRevChev }};"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+              <div style="display:grid;grid-template-rows:{{ dSecRevRows }};opacity:{{ dSecRevOp }};transition:grid-template-rows 260ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease;"><div style="overflow:hidden;min-height:0;">
+                <div style="display:flex;flex-direction:column;gap:12px;padding:0 0 20px 0;">
+                  <sc-for list="{{ dReviews }}" as="rv" hint-placeholder-count="2">
+                    <div style="border:1px solid var(--gray-100);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="color:#F59E0B;font-size:13px;">{{ rv.stars }}</span>
+                        <span style="font-size:13px;font-weight:600;color:var(--gray-950);">{{ rv.author }}</span>
+                        <span style="margin-left:auto;font-size:12px;color:var(--gray-400);flex:none;">{{ rv.dateFmt }}</span>
+                      </div>
+                      <div style="font-size:14px;color:var(--gray-700);line-height:1.5;">{{ rv.text }}</div>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ dNoReviews }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:14px;color:var(--gray-500);">No reviews yet — be the first to share how this app works for your practice.</div>
+                  </sc-if>
+                  <div style="display:grid;grid-template-rows:{{ revFormRows }};opacity:{{ revFormOp }};transition:grid-template-rows 260ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease;"><div data-rev-form="1" style="overflow:hidden;min-height:0;">
+                    <div style="border:1px solid var(--gray-200);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--gray-25, #FCFCFD);">
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="font-size:13px;font-weight:600;color:var(--gray-950);">Your rating</span>
+                        <div style="display:flex;gap:2px;">
+                          <sc-for list="{{ revStars }}" as="st" hint-placeholder-count="5">
+                            <button onClick="{{ st.set }}" title="{{ st.label }}" style="background:none;border:none;padding:2px;cursor:pointer;font-size:20px;line-height:1;color:{{ st.color }};">{{ st.glyph }}</button>
+                          </sc-for>
+                        </div>
+                      </div>
+                      <textarea value="{{ revText }}" onChange="{{ setRevTextEvt }}" placeholder="What should other practices know about this app?" rows="3" style="border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--gray-950);resize:vertical;min-height:72px;background:white;"></textarea>
+                      <div style="display:flex;justify-content:flex-end;gap:8px;">
+                        <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="sm" on-click="{{ cancelReview }}" hint-size="auto,32px">Cancel</x-import>
+                        <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="sm" on-click="{{ postReview }}" disabled="{{ revPostDisabled }}" hint-size="auto,32px">Post review</x-import>
+                      </div>
+                    </div>
+                  </div></div>
+                  <sc-if value="{{ revFormClosed }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;">
+                      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="sm" on-click="{{ openRevForm }}" hint-size="auto,32px">Write a review</x-import>
+                    </div>
+                  </sc-if>
+                </div>
+              </div></div>
             </div>
           </sc-if>
+          <div style="border-top:1px solid var(--gray-200);padding-top:16px;">
+            <button onClick="{{ reportApp }}" style="display:flex;align-items:center;gap:8px;background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:500;color:var(--gray-500);cursor:pointer;" style-hover="color:var(--red-600);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex:none;"><path d="M5 21V4m0 0c3.5-2 7 2 11 0v10c-4 2-7.5-2-11 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Report this app
+            </button>
+          </div>
         </div>
       </sc-if>
 
       <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ addOpen }}" on-close="{{ closeAdd }}" title="{{ addTitle }}" size="medium" hint-size="0,0">
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">We'll create a Draft entry in your Vendor register for <b>{{ dName }}</b>. No data access is granted until the vendor is approved and you authorise it.</div>
-          <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data it will request once authorised</div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
-              <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
-                <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
-                <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+          <sc-if value="{{ amStatusMode }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13px;color:var(--gray-500);">{{ amStatusMeta }}</div>
+          </sc-if>
+          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;line-height:1.5;">{{ amBody }}</div>
+          <sc-if value="{{ amAddMode }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data it will request once authorised</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:8px;border:1px solid var(--gray-100);border-radius:8px;padding:8px 12px;">
+                    <code style="font-size:12px;background:var(--gray-100);border-radius:6px;padding:2px 8px;color:var(--gray-950);">{{ sc.key }}</code>
+                    <span style="font-size:13px;color:var(--gray-600);">{{ sc.why }}</span>
+                  </div>
+                </sc-for>
               </div>
-            </sc-for>
-          </div>
+            </div>
+          </sc-if>
           <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
-            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeAdd }}" hint-size="auto,32px">Cancel</x-import>
-            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ confirmAdd }}" hint-size="auto,32px">Add to register</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeAdd }}" hint-size="auto,32px">{{ amCancelLabel }}</x-import>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ amPrimaryClick }}" hint-size="auto,32px">{{ amPrimaryLabel }}</x-import>
           </div>
         </div>
       </x-import>
@@ -281,7 +370,9 @@ body{margin:0}
       <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Modal" open="{{ authOpen }}" on-close="{{ closeAuth }}" title="{{ authTitle }}" size="medium" hint-size="0,0">
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;"><b>{{ dName }}</b> will be able to access the data listed below on behalf of your practice.</div>
-          <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">This vendor is Current in your Vendor register. Access starts as soon as you authorise.</div>
+          <sc-if value="{{ authShowRegisterNote }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:14px;color:var(--gray-700);text-wrap:pretty;">This vendor is approved in your Vendor register. Access starts as soon as you authorise.</div>
+          </sc-if>
           <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Data this vendor can access</div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <sc-for list="{{ dScopes }}" as="sc" hint-placeholder-count="3">
@@ -387,7 +478,7 @@ body{margin:0}
               <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.IntegrationLogo" name="{{ it.logo }}" size="{{ 44 }}" rounded="{{ true }}" background="{{ true }}" hint-size="44px,44px"></x-import>
             </sc-if>
             <sc-if value="{{ it.noLogo }}" hint-placeholder-val="{{ false }}">
-              <div style="width:44px;height:44px;border-radius:10px;background:var(--gradient-brand);color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none;">{{ it.initial }}</div>
+              <div style="width:44px;height:44px;border-radius:10px;color:white;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;letter-spacing:.02em;flex:none;background:{{ it.tileBg }};">{{ it.initial }}</div>
             </sc-if>
             <div style="display:flex;flex-direction:column;gap:2px;">
               <div style="font-size:15px;font-weight:600;color:var(--gray-950);">{{ it.name }}</div>
@@ -432,31 +523,81 @@ class Component extends DCLogic {
       role: this.normRole((typeof localStorage !== "undefined" && localStorage.getItem("ak_vr_role")) || props.role || "practice_admin"),
       view: props.startOnPublicPage ? "public" : "store",
       q: "", qInput: "", cat: "All", selId: null, filterPanelOpen: false, catTagSel: [], builtBySel: "", approvedSel: "", filterChipOpen: null, fieldMenuOpen: false, fieldQuery: "", fieldsOn: {},
-      customViews: [], favourites: ["All"], activeView: "All", mSearchOpen: false, overflowOpen: false, winW: 1200,
+      customViews: [], favourites: ["All", "built", "partners", "authorised"], activeView: "All", mSearchOpen: false, overflowOpen: false, winW: 1200,
       addOpen: false, authOpen: false, reauthOpen: false, requestOpen: false, revokeOpen: false, authAck: false, reauthAck: false, revokeAck: false,
+      secOpen: { security: true, additional: true, reviews: true }, dStuck: false,
       toast: null, toastLink: null, toastLinkHref: "",
       listings: [
-        { id: 1, name: "AK E-signing", logo: "akesigning", partner: "AccountKit Pty Ltd", category: "E-signing", categories: ["E-signing", "Documents"], rating: 4.6, reviewCount: 3,
+        { id: 1, name: "AK E-signing", logo: "akesigning", partner: "AccountKit Pty Ltd", web: "accountkit.com.au/e-signing", helpUrl: "help.accountkit.com.au/e-signing", supportEmail: "support@accountkit.com.au", supportPhone: "1300 138 851", address: "Level 4, 91 William Street, Melbourne VIC 3000", postal: "PO Box 1284, Melbourne VIC 3001", acn: "619 458 210", abn: "42 619 458 210", category: "E-signing", categories: ["E-signing", "Documents"], rating: 4.6, reviewCount: 3,
           tagline: "Send documents from your DMS for signing and have signed copies file themselves back.",
           desc: "AK E-signing is built by AccountKit. Pick documents straight from the DMS, choose the client entity and recipients, and send — signed copies and the signing certificate file back into the document store automatically.",
           dataLocation: "Sydney, Australia (AWS ap-southeast-2)", iso: "Certified (2025)", soc: "Type II report available",
           scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
           reviews: [
-            { author: "Priya N., Practice Manager", rating: 5, text: "Cut our signing turnaround from days to hours. The auto file-back into the DMS is the best part." },
-            { author: "Mark H., Partner", rating: 4, text: "Works well for standard engagement letters. Would like bulk-send for large client batches." },
-            { author: "Sam L., Senior Accountant", rating: 5, text: "Straightforward to set up and clients find it easy to use." },
+            { author: "Priya N., Practice Manager", rating: 5, date: "14/07/2026", text: "Cut our signing turnaround from days to hours. The auto file-back into the DMS is the best part." },
+            { author: "Mark H., Partner", rating: 4, date: "02/06/2026", text: "Works well for standard engagement letters. Would like bulk-send for large client batches." },
+            { author: "Sam L., Senior Accountant", rating: 5, date: "21/05/2026", text: "Straightforward to set up and clients find it easy to use." },
           ] },
-        { id: 2, name: "SignFlow", logo: null, partner: "SignFlow Technologies", category: "E-signing", categories: ["E-signing", "Documents"], vendorStatus: "not_in_register", connection: "none", rating: 4.3, reviewCount: 2,
+        { id: 2, name: "SignFlow", logo: null, mono: "SF", brand: "#0E7490", partner: "SignFlow Technologies", web: "signflow.io", helpUrl: "docs.signflow.io", supportEmail: "help@signflow.io", supportPhone: "+1 415 555 0142", address: "500 Howard Street, San Francisco CA 94105", category: "E-signing", categories: ["E-signing", "Documents"], vendorStatus: "none", connection: "none", rating: 4.3, reviewCount: 2,
           tagline: "Cloud e-signing built for professional services — send, track and store signed documents from anywhere.",
           desc: "SignFlow is a third-party e-signing partner integrated with the AccountKit API. Send documents for signature, track status in real time, and pull signed copies back into your document store.",
           dataLocation: "United States (AWS us-east-1)", iso: "In progress", soc: "Type I report available",
           scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "List and fetch documents you pick from the DMS" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
           reviews: [
-            { author: "Aisha K., Office Manager", rating: 4, text: "Solid signing experience for clients. Support has been responsive when we've had questions." },
-            { author: "Tom R., Bookkeeper", rating: 4, text: "Does the job — tracking who's signed is the feature we use most." },
+            { author: "Aisha K., Office Manager", rating: 4, date: "09/04/2026", text: "Solid signing experience for clients. Support has been responsive when we've had questions." },
+            { author: "Tom R., Bookkeeper", rating: 4, date: "17/03/2026", text: "Does the job — tracking who's signed is the feature we use most." },
           ] },
+        { id: 3, name: "CloudDocs Signing", logo: null, mono: "CD", brand: "#4338CA", partner: "CloudDocs Pty Ltd", web: "clouddocs.com.au", helpUrl: "support.clouddocs.com.au", supportEmail: "partners@clouddocs.com.au", supportPhone: "02 8014 7720", address: "Suite 12, 44 Market Street, Sydney NSW 2000", acn: "604 331 907", abn: "88 604 331 907", category: "E-signing", categories: ["E-signing", "Documents"], vendorStatus: "under_review", connection: "none",
+          owner: "Cuong Tran", addedOn: "24/07/2026", rating: 4.1, reviewCount: 1,
+          tagline: "Signing and secure document delivery for accounting and legal practices.",
+          desc: "CloudDocs Signing sends engagement letters and compliance documents for signature, with audit trails your reviewers can rely on.",
+          dataLocation: "Sydney, Australia (AWS ap-southeast-2)", iso: "Certified (2026)", soc: "In progress",
+          scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "Fetch documents you send for signing" }],
+          reviews: [{ author: "Nadia F., Client Manager", rating: 4, date: "05/08/2026", text: "Clean signing experience. Setup took a morning." }] },
+        { id: 4, name: "Annature", logo: "annature", partner: "Annature Pty Ltd", web: "annature.com.au", helpUrl: "help.annature.com.au", supportEmail: "support@annature.com.au", supportPhone: "1300 266 288", address: "36 Bay Street, Double Bay NSW 2028", postal: "PO Box 402, Double Bay NSW 1360", acn: "634 271 466", abn: "63 634 271 466", category: "E-signing", categories: ["E-signing", "Documents"], vendorStatus: "authorised", connection: "active",
+          owner: "Priya Nair", addedOn: "18/02/2026", approvedOn: "26/02/2026", nextReview: "26/02/2027", rating: 4.7, reviewCount: 2,
+          tagline: "Australian e-signing with identity verification built for professional services.",
+          desc: "Annature is an Australian e-signing provider with ID verification, SMS authentication and full signing certificates stored onshore.",
+          dataLocation: "Sydney, Australia", iso: "Certified (2025)", soc: "Type II report available",
+          scopes: [{ key: "clients.read", why: "Match documents to the right client and entity" }, { key: "documents.read", why: "Fetch documents you send for signing" }, { key: "documents.write", why: "File the signed copy back into the DMS" }],
+          reviews: [{ author: "Priya N., Practice Manager", rating: 5, date: "12/03/2026", text: "Onshore data and ID verification were the deciding factors for us." }, { author: "Josh T., Partner", rating: 4, date: "28/04/2026", text: "Reliable. Clients rarely need help completing a signature." }] },
+        { id: 5, name: "CloudVault Backup", logo: null, mono: "CV", brand: "#B45309", partner: "CloudVault Systems", web: "cloudvault.io", helpUrl: "status.cloudvault.io", supportEmail: "help@cloudvault.io", address: "12 Kingsland Road, Auckland 1021, New Zealand", category: "Documents", categories: ["Documents"], vendorStatus: "authorised", connection: "none",
+          owner: "Sam Lee", addedOn: "02/03/2025", approvedOn: "09/03/2025", nextReview: "09/03/2027", revokedOn: "31/07/2026", rating: 3.9, reviewCount: 1,
+          tagline: "Continuous backup for your document store with point-in-time restore.",
+          desc: "CloudVault Backup mirrors your practice document store and keeps 90 days of restore points.",
+          dataLocation: "Sydney, Australia and Dublin, Ireland", iso: "Certified (2024)", soc: "Type II report available",
+          scopes: [{ key: "documents.read", why: "Copy documents into the backup vault" }],
+          reviews: [{ author: "Sam L., Practice Admin", rating: 4, date: "18/06/2026", text: "Restores work as advertised. We paused it during their incident review." }] },
+        { id: 6, name: "PaperTrail Docs", logo: null, mono: "PT", brand: "#166534", partner: "PaperTrail Software", web: "papertraildocs.nz", supportEmail: "support@papertraildocs.nz", category: "Documents", categories: ["Documents"], vendorStatus: "offboarded", connection: "none",
+          owner: "Trinh Vo", addedOn: "11/09/2024", offboardedOn: "30/06/2026", rating: 3.6, reviewCount: 1,
+          tagline: "Document collection portal for client onboarding packs.",
+          desc: "PaperTrail Docs collects signed forms and identification from clients during onboarding.",
+          dataLocation: "Auckland, New Zealand", iso: "\u2014", soc: "\u2014",
+          scopes: [{ key: "clients.read", why: "Match uploads to the right client" }],
+          reviews: [{ author: "Trinh V., Client Services", rating: 4, date: "22/01/2026", text: "Did the job before we moved collection into the DMS." }] },
+        { id: 7, name: "Annature ID Check", logo: "annature", partner: "Annature Pty Ltd", web: "annature.com.au/identity", helpUrl: "help.annature.com.au/identity", supportEmail: "support@annature.com.au", supportPhone: "1300 266 288", address: "36 Bay Street, Double Bay NSW 2028", acn: "634 271 466", abn: "63 634 271 466", category: "Compliance", categories: ["Compliance", "Documents"], vendorStatus: "authorised", connection: "none",
+          owner: "Priya Nair", addedOn: "18/02/2026", approvedOn: "26/02/2026", nextReview: "26/02/2027", rating: 4.5, reviewCount: 1,
+          tagline: "Verify client identity documents against government sources before you onboard.",
+          desc: "Annature ID Check runs identity verification for new clients using the same vendor agreement as Annature e-signing \u2014 no separate onboarding is needed.",
+          dataLocation: "Sydney, Australia", iso: "Certified (2025)", soc: "Type II report available",
+          scopes: [{ key: "clients.read", why: "Match verification results to the right client" }, { key: "clients.write", why: "Record the verification outcome on the client record" }],
+          reviews: [{ author: "Priya N., Practice Manager", rating: 5, date: "03/03/2026", text: "Same vendor, same paperwork \u2014 we just switched it on." }] },
+        { id: 8, name: "Workpaper Roller", logo: null, mono: "WR", brand: "#4338CA", partner: "Built in-house", privateApp: true, web: "\u2014", supportEmail: "it@yourpractice.com.au", category: "Workflow", categories: ["Workflow"], vendorStatus: "authorised", connection: "active",
+          owner: "Sam Lee", addedOn: "14/04/2026", approvedOn: "20/04/2026", nextReview: "20/04/2027",
+          tagline: "Rolls forward last year's workpapers for each client at year end.",
+          desc: "Workpaper Roller is a private integration built by your practice. It copies the prior-year workpaper set for each client, clears the figures, and files the new set in the DMS ready for the new engagement year. Private apps are only visible to your practice and are not listed on the public marketplace.",
+          dataLocation: "Sydney, Australia (your practice tenancy)", iso: "\u2014", soc: "\u2014",
+          scopes: [{ key: "clients.read", why: "Find each client's workpaper folder" }, { key: "documents.read", why: "Copy the prior-year workpaper set" }, { key: "documents.write", why: "File the rolled-forward set back into the DMS" }],
+          reviews: [] },
       ],
     };
+  }
+  fmtRevDate(d) {
+    if (!d) return "";
+    const p = d.split("/");
+    if (p.length !== 3) return d;
+    const mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] || "";
+    return +p[0] + " " + mo + " " + p[2];
   }
   normRole(r) { return { admin: "practice_admin", member: "team_member" }[r] || r || "practice_admin"; }
   // A view is a saved combination of filters (the four-part shape is kept so it matches the register's view object).
@@ -481,6 +622,8 @@ class Component extends DCLogic {
       { id: "All", label: "All", system: true, locked: true, config: this.mkDefaultConfig() },
       { id: "built", label: "Built by AccountKit", system: true, config: built("AccountKit") },
       { id: "partners", label: "Partners", system: true, config: built("Partner") },
+      { id: "private", label: "Private", system: true, config: built("Private") },
+      { id: "authorised", label: "Authorised", system: true, config: { filters: { catTagSel: [], builtBySel: "", approvedSel: "Authorised", fieldsOn: { approved: true } }, columns: null, sort: null, group: null } },
     ];
   }
   mkViewDefs() { return this.mkSeedViews().concat(this.state.customViews); }
@@ -489,10 +632,12 @@ class Component extends DCLogic {
     const tags = (l.categories || [l.category]).concat(this.certsOfL(l));
     if (f.catTagSel.length && !f.catTagSel.some((t) => tags.indexOf(t) > -1)) return false;
     if (f.builtBySel === "AccountKit" && l.partner !== "AccountKit Pty Ltd") return false;
-    if (f.builtBySel === "Partner" && l.partner === "AccountKit Pty Ltd") return false;
-    const approved = (l.vendorStatus || "not_in_register") === "current";
-    if (f.approvedSel === "Approved" && !approved) return false;
-    if (f.approvedSel === "Not approved" && approved) return false;
+    if (f.builtBySel === "Partner" && (l.partner === "AccountKit Pty Ltd" || l.privateApp)) return false;
+    if (f.builtBySel === "Private" && !l.privateApp) return false;
+    const st = this.regStatus(l), cn = (l.connection || "none");
+    if (f.approvedSel === "Authorised" && !(st === "authorised" && (cn === "active" || cn === "scope_change_pending"))) return false;
+    if (f.approvedSel === "Under review" && st !== "under_review") return false;
+    if (f.approvedSel === "Not in register" && st !== "none") return false;
     return true;
   }
   akeSignKey() { return "ak_shared_akesigning_v2"; }
@@ -502,7 +647,9 @@ class Component extends DCLogic {
     try { map = JSON.parse(localStorage.getItem(this.vendorDraftsKey())) || {}; } catch (e) {}
     map[listing.name] = {
       name: listing.name, type: "Software", partner: listing.partner || "", category: listing.category || "",
-      web: listing.web || "", description: listing.tagline || listing.desc || "", dataLocation: listing.dataLocation || "",
+      web: listing.web || "", helpUrl: listing.helpUrl || "", contactEmail: listing.supportEmail || "", contactPhone: listing.supportPhone || "",
+      street: listing.address || "", postal: listing.postal || "", acn: listing.acn || "", abn: listing.abn || "",
+      description: listing.tagline || listing.desc || "", dataLocation: listing.dataLocation || "",
       iso: listing.iso || "", soc: listing.soc || "", uptime: listing.uptime || "",
     };
     try { localStorage.setItem(this.vendorDraftsKey(), JSON.stringify(map)); } catch (e) {}
@@ -515,29 +662,58 @@ class Component extends DCLogic {
     this.setState({ akeSignShared: next });
   }
   mapSharedToListing(shared) {
-    if (!shared) return { vendorStatus: "current", connection: "none" };
-    const statusMap = { Draft: "draft", "Pending approval": "pending_approval", Current: "current", Suspended: "suspended", Legacy: "legacy" };
-    const vendorStatus = statusMap[shared.status] || "not_in_register";
+    if (!shared) return { vendorStatus: "authorised", connection: "none" };
+    if (shared.connection === "revoked") return { vendorStatus: "authorised", connection: "none" };
+    const statusMap = { Draft: "under_review", "Pending approval": "under_review", "Changes requested": "under_review", Current: "authorised", Suspended: "revoked", Legacy: "offboarded" };
+    const vendorStatus = statusMap[shared.status] || "none";
     let connection = "none";
     if (shared.connection === "active") connection = (shared.reauthRequired || (shared.pendingScopes || []).length) ? "scope_change_pending" : "active";
     return { vendorStatus, connection };
   }
+  todayStr() { const d = new Date(); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
+  statusMeta(l) {
+    const st = this.regStatus(l);
+    if (st === "under_review") return [l.owner ? "Owner " + l.owner : null, l.addedOn ? "Added " + l.addedOn : null].filter(Boolean).join(" \u00B7 ");
+    if (st === "authorised") return [l.owner ? "Owner " + l.owner : null, l.approvedOn ? "Approved " + l.approvedOn : null, l.nextReview ? "Next review " + l.nextReview : null].filter(Boolean).join(" \u00B7 ");
+    return "";
+  }
   personaFor(role) { return { practice_admin: "Sam Lee", approver: "Priya Nair", vendor_owner: "Cuong Tran", team_member: "Trinh Vo" }[role] || "Sam Lee"; }
+  regStatus(l) {
+    const vs = (l && l.vendorStatus) || "none";
+    if (["under_review", "draft", "pending_approval", "changes_requested"].indexOf(vs) > -1) return "under_review";
+    if (["authorised", "current"].indexOf(vs) > -1) return "authorised";
+    if (["revoked", "suspended"].indexOf(vs) > -1) return "revoked";
+    if (["offboarded", "legacy"].indexOf(vs) > -1) return "offboarded";
+    return "none";
+  }
   matrix(l) {
-    const vs = (l && l.vendorStatus) || "not_in_register", cn = (l && l.connection) || "none";
-    const m = { vs, cn, badge: null, sub: "", banner: false };
-    if (vs === "draft") { m.badge = ["Draft", "orange", "soft"]; m.sub = "In your Vendor register — Draft · not yet authorised"; }
-    else if (vs === "pending_approval") { m.badge = ["Pending approval", "blue", "soft"]; m.sub = "In your Vendor register — Pending approval · not yet authorised"; }
-    else if (vs === "current") {
-      if (cn === "active") { m.badge = ["Added", "green", "soft"]; m.sub = "In your Vendor register — Current · connected"; }
-      else if (cn === "scope_change_pending") { m.badge = ["Re-authorisation required", "amber", "soft"]; m.banner = true; m.sub = "In your Vendor register — Current · connected"; }
-      else { if (!(l && l.partner === "AccountKit Pty Ltd")) m.badge = ["Approved", "blue", "outline"]; m.sub = "In your Vendor register — Current · not connected"; }
+    const st = this.regStatus(l), cn = (l && l.connection) || "none";
+    const m = { vs: st, cn, badge: null, sub: "", banner: false };
+    if (st === "under_review") { m.badge = ["Under review", "blue", "soft"]; m.sub = "In your Vendor register \u2014 Under review"; }
+    else if (st === "authorised") {
+      const connected = cn === "active" || cn === "scope_change_pending";
+      m.badge = connected ? ["Authorised", "green", "soft"] : null;
+      m.sub = "In your Vendor register \u2014 " + (connected ? "Authorised" : "Approved, not yet authorised");
+      if (cn === "scope_change_pending") m.banner = true;
     }
-    else if (vs === "suspended") { m.badge = ["Suspended", "red", "soft"]; m.sub = "In your Vendor register — Suspended"; }
-    else if (vs === "legacy") { m.badge = ["Removed", "gray", "soft"]; m.sub = "Offboarded on " + (l.offboardedOn || "30 June 2026"); }
     return m;
   }
+  trackSticky() {
+    const el = this._sentinel;
+    if (!el) return;
+    let sc = el.parentElement;
+    while (sc && sc !== document.body) {
+      const ov = getComputedStyle(sc).overflowY;
+      if ((ov === "auto" || ov === "scroll") && sc.scrollHeight > sc.clientHeight + 2) break;
+      sc = sc.parentElement;
+    }
+    const top = sc && sc !== document.body ? sc.getBoundingClientRect().top : 0;
+    const stuck = el.getBoundingClientRect().top < top - 23;
+    if (stuck !== this.state.dStuck) this.setState({ dStuck: stuck });
+  }
   componentDidMount() {
+    this._onAnyScroll = () => this.trackSticky();
+    document.addEventListener("scroll", this._onAnyScroll, true);
     this._propRole = this.props.role != null ? this.normRole(this.props.role) : null;
     if (this._propRole && this._propRole !== this.state.role) { try { localStorage.setItem("ak_vr_role", this._propRole); } catch (e) {} this.setState({ role: this._propRole }); }
     this._onStorage = (ev) => { if (ev.key === "ak_vr_role" && ev.newValue && this.normRole(ev.newValue) !== this.state.role) this.setState({ role: this.normRole(ev.newValue) }); };
@@ -553,7 +729,7 @@ class Component extends DCLogic {
     this._onStorageAke = (ev) => { if (ev.key === this.akeSignKey() && ev.newValue) { try { this.setState({ akeSignShared: JSON.parse(ev.newValue) }); } catch (e) {} } };
     window.addEventListener("storage", this._onStorageAke);
   }
-  componentWillUnmount() { window.removeEventListener("storage", this._onStorage); window.removeEventListener("storage", this._onStorageAke); window.removeEventListener("resize", this._onWinResize); document.removeEventListener("mousedown", this._onDocDown); }
+  componentWillUnmount() { document.removeEventListener("scroll", this._onAnyScroll, true); window.removeEventListener("storage", this._onStorage); window.removeEventListener("storage", this._onStorageAke); window.removeEventListener("resize", this._onWinResize); document.removeEventListener("mousedown", this._onDocDown); }
   componentDidUpdate() {
     // The toolbar (Tweaks) role prop is the source of truth: adopt any change it makes.
     if (this.props.role != null) {
@@ -582,8 +758,8 @@ class Component extends DCLogic {
     const catsOf = (l) => l.categories || [l.category];
     const certsOf = (l) => this.certsOfL(l);
     const curF = this.mkCapture().filters;
-    const pubOK = (l) => s.cat === "All" || (s.cat === "Built by AccountKit" ? l.partner === "AccountKit Pty Ltd" : l.partner !== "AccountKit Pty Ltd");
-    const filtered = liveListings.filter((l) => (s.view === "public" ? pubOK(l) : this.mkMatches(l, curF))
+    const pubOK = (l) => !l.privateApp && (s.cat === "All" || (s.cat === "Built by AccountKit" ? l.partner === "AccountKit Pty Ltd" : l.partner !== "AccountKit Pty Ltd"));
+    const filtered = liveListings.filter((l) => this.regStatus(l) !== "offboarded" && (s.view === "public" ? pubOK(l) : this.mkMatches(l, curF))
       && (!s.q || (l.name + " " + l.tagline).toLowerCase().includes(s.q.toLowerCase())));
     const hasActive = [curF.catTagSel.length > 0, !!curF.builtBySel, !!curF.approvedSel].some(Boolean);
     const addCatTag = (t) => this.setState((st) => ({ catTagSel: st.catTagSel.indexOf(t) > -1 ? st.catTagSel : st.catTagSel.concat([t]), fieldsOn: Object.assign({}, st.fieldsOn, { cat: true }) }));
@@ -595,22 +771,33 @@ class Component extends DCLogic {
     // detail action model
     let primary = null, secondaryBtn = null, textAction = null, showRevoke = false;
     if (sel.id != null) {
+      const st = M.vs;
       if (isTeamRole) {
-        if (sel.requested) primary = { label: "Request sent", disabled: true, tooltip: "A practice admin still needs to approve or reject this request." };
-        else primary = { label: "Request to add", onClick: () => this.setState({ requestOpen: true }) };
+        if (st === "under_review") primary = null;
+        else if (st === "authorised" && M.cn !== "none") primary = null;
+        else if (sel.requested) primary = { label: "Request sent", disabled: true, tooltip: "A practice admin will action this request." };
+        else primary = { label: "Request this app", onClick: () => this.setState({ requestOpen: true }) };
       }
       else if (isAdmin) {
-        if (M.vs === "not_in_register" || M.vs === "legacy") primary = { label: "Add", onClick: () => this.setState({ addOpen: true }) };
-        else if (M.vs === "draft") { primary = { label: "Finish due diligence", onClick: goRegister }; textAction = { label: "Remove from register", onClick: () => { this.patchSel({ vendorStatus: "not_in_register", connection: "none" }); this.showToast(sel.name + " removed from your Vendor register"); } }; }
-        else if (M.vs === "pending_approval") { primary = { label: "Awaiting approval", disabled: true, tooltip: "An approver must approve this vendor before you can authorise it." }; secondaryBtn = { label: "View in Vendor register", onClick: goRegister }; }
-        else if (M.vs === "current") {
-          if (M.cn === "none") primary = { label: "Add", onClick: () => this.setState({ authOpen: true, authAck: false }) };
-          else if (M.cn === "active") showRevoke = true;
-          else { primary = { label: "Re-authorise", onClick: () => this.setState({ reauthOpen: true, reauthAck: false }) }; showRevoke = true; }
+        if (st === "none") primary = { label: "Add to register", onClick: () => this.setState({ addOpen: true }) };
+        else if (st === "under_review") {
+          secondaryBtn = { label: "Continue in Vendor register", onClick: goRegister };
+          primary = { label: "Authorise", disabled: true, tooltip: "Available once an approver signs off this vendor." };
         }
-        else if (M.vs === "suspended") { primary = { label: "Authorise", disabled: true, tooltip: "This vendor is suspended. Reinstate it in the Vendor register first." }; showRevoke = M.cn === "active"; }
+        else if (st === "authorised") {
+          if (M.cn === "active") showRevoke = true;
+          else if (M.cn === "scope_change_pending") { showRevoke = true; primary = { label: "Re-authorise", onClick: () => this.setState({ reauthOpen: true, reauthAck: false }) }; }
+          else primary = { label: "Authorise", onClick: () => this.setState({ authOpen: true, authAck: false }) };
+        }
       }
+      else if (st !== "none") secondaryBtn = { label: "Continue in Vendor register", onClick: goRegister };
     }
+    const doConfirmAdd = () => {
+      if (sel.id === 1) this.saveAkeSign({ status: "Draft", connection: "none", pendingScopes: [], reauthRequired: false });
+      else { this.patchSel({ vendorStatus: "under_review", connection: "none", owner: sel.owner || this.personaFor(role), addedOn: this.todayStr(), requested: false }); this.pushVendorDraft(sel); }
+      this.setState({ addOpen: false });
+      this.showToast(sel.name + " added to your Vendor register as Under review", "Continue in Vendor register", registerHref);
+    };
     return {
       navCollapsed: s.navCollapsed,
       toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
@@ -621,7 +808,7 @@ class Component extends DCLogic {
         { label: "Prototypes", icon: "TestTube2TestLabFilter", items: [{ label: "Vendor register" }, { label: "Marketplace" }, { label: "E-signing app" }] },
       ],
       navTo: (item) => {
-        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html" };
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html", "Practice settings": "Practice Settings.dc.html" };
         if (map[item]) window.location.href = map[item];
       },
       goHub: () => (window.location.href = "AppShell.dc.html"),
@@ -639,7 +826,7 @@ class Component extends DCLogic {
         const m = this.matrix(lm);
         return {
           name: l.name, categories: catsOf(l), rating: l.rating, reviewCount: l.reviewCount, hasRating: l.rating != null, tagline: l.tagline,
-          hasLogo: !!l.logo, noLogo: !l.logo, logo: l.logo, initial: l.name[0], partner: l.partner,
+          hasLogo: !!l.logo, noLogo: !l.logo, logo: l.logo, initial: l.mono || l.name[0], tileBg: l.brand || "var(--gradient-brand)", partner: l.partner,
           hasBadge: !!m.badge, badgeLabel: m.badge ? m.badge[0] : "", badgeColor: m.badge ? m.badge[1] : "gray", badgeType: m.badge ? m.badge[2] : "soft",
           certs: certsOf(l),
           catItems: catsOf(l).map((c2) => ({ label: c2, add: (e) => { e.stopPropagation(); addCatTag(c2); } })),
@@ -649,20 +836,20 @@ class Component extends DCLogic {
       }),
       noResults: filtered.length === 0,
       filterRowVisible: s.filterPanelOpen || Object.keys(s.fieldsOn).some((k) => s.fieldsOn[k]) || hasActive,
-      resultCount: "Showing " + filtered.length + " of " + s.listings.length + " apps",
+      resultCount: "Showing " + filtered.length + " of " + liveListings.filter((l) => this.regStatus(l) !== "offboarded").length + " apps",
       pabViews: (() => {
         const activeDef = this.mkViewDefs().find((v) => v.id === s.activeView);
         const dirty = activeDef ? !this.mkEq(this.mkCapture(), activeDef.config) : false;
         const countOf = (vd) => liveListings.filter((l) => this.mkMatches(l, vd.config.filters)).length;
         return this.mkViewDefs().filter((v) => s.favourites.indexOf(v.id) > -1).map((v) => ({
-          id: v.id, label: v.label, badge: countOf(v), system: !!v.system, locked: !!v.locked,
+          id: v.id, label: v.label, description: v.description || "", badge: countOf(v), system: !!v.system, locked: !!v.locked, readonly: !!v.viewLocked, shareEditable: !!v.shareEditable,
           shared: !!v.shared && !v.system, active: s.activeView === v.id, dirty: s.activeView === v.id && dirty,
         }));
       })(),
       pabPeople: ["Priya Nair", "Sam Lee", "Cuong Tran", "Trinh Vo"],
       pabAvailableViews: this.mkViewDefs().filter((v) => s.favourites.indexOf(v.id) < 0).map((v) => ({
         id: v.id, label: v.label,
-        sub: v.system ? "System view" : v.shared ? "Public \u2014 shared with the practice" : (v.sharedWith || []).length ? "Shared with " + v.sharedWith.join(", ") : "Private",
+        sub: v.system ? "System view" : "Created by " + (v.createdBy || "Sam Lee") + " \u2014 " + (v.shared ? "Public" : (v.sharedWith || []).length ? "Shared" : "Private"),
       })),
       pabSetPublic: (pl) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === pl.id ? Object.assign({}, c, { shared: pl.public }) : c)) }), () => {
         const v2 = this.state.customViews.find((c) => c.id === pl.id);
@@ -684,10 +871,13 @@ class Component extends DCLogic {
         this.showToast("Share link copied to clipboard");
       },
       pabSelectView: (id) => { const vd = this.mkViewDefs().find((v) => v.id === id); if (vd) this.mkApply(vd.config, { activeView: id }); },
-      pabCreateView: (name) => {
+      pabCreateView: (payload) => {
+        const pl = typeof payload === "string" ? { name: payload, favourite: true } : (payload || {});
+        const name = (pl.name || "").trim();
+        if (!name) return;
         const id = "v" + Date.now();
         const cfg = this.mkCapture();
-        this.setState((st) => ({ customViews: st.customViews.concat([{ id, label: name, shared: false, sharedWith: [], config: cfg }]), favourites: st.favourites.concat([id]), activeView: id }));
+        this.setState((st) => ({ customViews: st.customViews.concat([{ id, label: name, description: pl.description || "", shared: !!pl.public, sharedWith: pl.people || [], config: cfg, viewLocked: !!pl.locked }]), favourites: pl.favourite ? st.favourites.concat([id]) : st.favourites, activeView: id }));
         this.showToast("View \u201C" + name + "\u201D created \u2014 private to you");
       },
       pabAddExisting: (id) => {
@@ -703,6 +893,17 @@ class Component extends DCLogic {
       },
       pabDiscardView: (id) => { const vd = this.mkViewDefs().find((v) => v.id === id); if (vd) this.mkApply(vd.config); },
       pabRenameView: (p2) => this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { label: p2.label }) : c)) })),
+      pabSetShareEditable: (p2) => {
+        this.setState((st) => ({ customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { shareEditable: !!p2.editable }) : c)) }));
+        this.showToast(p2.editable ? "View can now be edited by anyone it's shared with" : "View locked \u2014 only you and practice admins can edit");
+      },
+      pabEditView: (p2) => {
+        this.setState((st) => ({
+          customViews: st.customViews.map((c) => (c.id === p2.id ? Object.assign({}, c, { label: p2.label, description: p2.description || "", viewLocked: !!p2.locked }) : c)),
+          favourites: p2.favourite ? (st.favourites.indexOf(p2.id) > -1 ? st.favourites : st.favourites.concat([p2.id])) : st.favourites.filter((x) => x !== p2.id),
+        }));
+        this.showToast("View updated");
+      },
       pabDuplicateView: (id) => {
         const src = this.mkViewDefs().find((v) => v.id === id);
         if (!src) return;
@@ -741,7 +942,7 @@ class Component extends DCLogic {
       filterFields: [
         { key: "cat", label: "Category", icon: "BentoLayoutGridFlex", clear: { catTagSel: [] } },
         { key: "built", label: "Built by", icon: "UserPeoplePersonMember", clear: { builtBySel: "" } },
-        { key: "approved", label: "Approved", icon: "ZapLightningFlashThunder", clear: { approvedSel: "" } },
+        { key: "approved", label: "Status", icon: "ZapLightningFlashThunder", clear: { approvedSel: "" } },
       ].filter((f) => !s.fieldQuery || f.label.toLowerCase().includes(s.fieldQuery.toLowerCase())).map((f) => ({
         label: f.label, icon: DS.Icon ? el(DS.Icon, { name: f.icon, size: 16 }) : null,
         onClick: () => this.setState(Object.assign({ fieldsOn: Object.assign({}, s.fieldsOn, { [f.key]: !s.fieldsOn[f.key] }), fieldMenuOpen: false }, s.fieldsOn[f.key] ? f.clear : {})),
@@ -755,17 +956,17 @@ class Component extends DCLogic {
         open: s.filterChipOpen === "built",
         chevFlip: s.filterChipOpen === "built" ? "rotate(180deg)" : "none",
         toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "built" ? null : "built" }),
-        options: [["", "All"], ["AccountKit", "Built by AccountKit"], ["Partner", "Partners"]].map((d) => ({
+        options: [["", "All"], ["AccountKit", "Built by AccountKit"], ["Partner", "Partners"], ["Private", "Private"]].map((d) => ({
           box: DS.RadioV2 ? el(DS.RadioV2, { checked: s.builtBySel === d[0], label: d[1], onChange: () => this.setState({ builtBySel: d[0] }) }) : null,
         })),
       }] : []).concat(s.fieldsOn.approved ? [{
-        label: "Approved",
+        label: "Status",
         icon: DS.Icon ? el(DS.Icon, { name: "ZapLightningFlashThunder", size: 14 }) : null,
         hasCount: !!s.approvedSel, count: 1,
         open: s.filterChipOpen === "approved",
         chevFlip: s.filterChipOpen === "approved" ? "rotate(180deg)" : "none",
         toggle: () => this.setState({ filterChipOpen: s.filterChipOpen === "approved" ? null : "approved" }),
-        options: [["", "All"], ["Approved", "Approved \u2014 Current in your register"], ["Not approved", "Not approved"]].map((d) => ({
+        options: [["", "All"], ["Authorised", "Authorised"], ["Under review", "Under review"], ["Not in register", "Not in register"]].map((d) => ({
           box: DS.RadioV2 ? el(DS.RadioV2, { checked: s.approvedSel === d[0], label: d[1], onChange: () => this.setState({ approvedSel: d[0] }) }) : null,
         })),
       }] : []).concat(s.fieldsOn.cat ? [{
@@ -780,38 +981,127 @@ class Component extends DCLogic {
         })),
       }] : []),
       resetFilters: () => this.setState({ catTagSel: [], builtBySel: "", approvedSel: "", filterChipOpen: null, fieldQuery: "", fieldsOn: {} }),
-      backToBrowse: () => this.setState({ selId: null }),
+      backToBrowse: () => this.setState({ selId: null, dStuck: false }),
       // detail
       dName: sel.name || "", dCategory: sel.category || "", dPartner: sel.partner || "",
       dProvidedBy: sel.partner === "AccountKit Pty Ltd" ? "AccountKit — first-party app" : "The partner — shown as declared",
-      dHasLogo: !!sel.logo, dNoLogo: sel.id != null && !sel.logo, dLogo: sel.logo, dInitial: sel.name ? sel.name[0] : "",
+      dHasLogo: !!sel.logo, dNoLogo: sel.id != null && !sel.logo, dLogo: sel.logo, dInitial: sel.mono || (sel.name ? sel.name[0] : ""), dTileBg: sel.brand || "var(--gradient-brand)",
       dDesc: sel.desc, dDataLocation: sel.dataLocation, dIso: sel.iso, dSoc: sel.soc,
+      dSentinelRef: (n) => { this._sentinel = n; },
+      dStickyTransition: "padding 200ms cubic-bezier(.2,.7,.2,1),margin 200ms cubic-bezier(.2,.7,.2,1),box-shadow 200ms ease",
+      dStickyTop: "-24px",
+      dStickyPad: s.dStuck ? "24px 24px 12px" : "0",
+      dStickyMargin: s.dStuck ? "0 -24px" : "0",
+      dStickyBorder: s.dStuck ? "1px solid var(--gray-200)" : "1px solid transparent",
+      dStickyShadow: s.dStuck ? "0 6px 16px -12px rgba(3,7,18,.35)" : "none",
+      dLogoBox: s.dStuck ? "40px" : "64px",
+      dLogoScale: s.dStuck ? 0.625 : 1,
+      dNameSize: s.dStuck ? "17px" : "22px",
+      dSubRows: s.dStuck ? "0fr" : "1fr",
+      dSubOpacity: s.dStuck ? 0 : 1,
+      dSecSecRows: s.secOpen.security ? "1fr" : "0fr", dSecSecOp: s.secOpen.security ? 1 : 0, dSecSecChev: s.secOpen.security ? "rotate(180deg)" : "none",
+      dToggleSecSec: () => this.setState({ secOpen: Object.assign({}, s.secOpen, { security: !s.secOpen.security }) }),
+      dSecAddRows: s.secOpen.additional ? "1fr" : "0fr", dSecAddOp: s.secOpen.additional ? 1 : 0, dSecAddChev: s.secOpen.additional ? "rotate(180deg)" : "none",
+      dToggleSecAdd: () => this.setState({ secOpen: Object.assign({}, s.secOpen, { additional: !s.secOpen.additional }) }),
+      dSecRevRows: s.secOpen.reviews ? "1fr" : "0fr", dSecRevOp: s.secOpen.reviews ? 1 : 0, dSecRevChev: s.secOpen.reviews ? "rotate(180deg)" : "none",
+      dToggleSecRev: () => this.setState({ secOpen: Object.assign({}, s.secOpen, { reviews: !s.secOpen.reviews }) }),
       dScopes: sel.scopes || [],
-      dHasBadge: !!M.badge && M.cn !== "active", dShowAddedTag: M.cn === "active", dBadgeLabel: M.badge ? M.badge[0] : "", dBadgeColor: M.badge ? M.badge[1] : "gray", dBadgeType: M.badge ? M.badge[2] : "soft",
+      dRegLine: [sel.acn ? "ACN " + sel.acn : null, sel.abn ? "ABN " + sel.abn : null].filter(Boolean).join(" \u00b7 "),
+      dHasReg: !!(sel.acn || sel.abn),
+      dContactRows: [
+        { label: "Website", value: sel.web, link: true },
+        { label: "Help centre", value: sel.helpUrl, link: true },
+        { label: "Support email", value: sel.supportEmail, mail: true },
+      ].filter((r) => !!r.value).map((r) => ({
+        label: r.label, value: r.value, isLink: !!(r.link || r.mail), isText: !(r.link || r.mail),
+        href: r.mail ? "mailto:" + r.value : r.link ? (r.value.indexOf("http") === 0 ? r.value : "https://" + r.value) : "",
+      })),
+      dAddressRows: [
+        { label: "Business address", value: sel.address },
+        { label: "Postal address", value: sel.postal },
+        { label: "Support phone", value: sel.supportPhone },
+      ].filter((r) => !!r.value),
+      dHasBadge: !!M.badge, dShowAddedTag: false, dBadgeLabel: M.badge ? M.badge[0] : "", dBadgeColor: M.badge ? M.badge[1] : "gray", dBadgeType: M.badge ? M.badge[2] : "soft",
       dBanner: !!M.banner, dBannerText: sel.name + " has changed the data it can access. Re-authorise to keep using it.",
       dRegisterLine: "",
-      dReadOnlyNote: !isAdmin && !isTeamRole && sel.id != null ? "Read-only — only a practice admin can authorise or revoke integrations." : "",
+      dReadOnlyNote: !isAdmin && sel.id != null ? (isTeamRole ? "Read-only — a practice admin authorises apps for the practice." : "Read-only — only a practice admin can authorise or revoke integrations.") : "",
       dShowPrimary: !!primary, dPrimaryLabel: primary ? primary.label : "", dPrimaryDisabled: !!(primary && primary.disabled), dPrimaryTooltip: (primary && primary.tooltip) || "", dPrimaryClick: (primary && primary.onClick) || (() => {}),
       dShowSecondary: !!secondaryBtn, dSecondaryLabel: secondaryBtn ? secondaryBtn.label : "", dSecondaryClick: (secondaryBtn && secondaryBtn.onClick) || (() => {}),
       dShowTextAction: !!textAction, dTextActionLabel: textAction ? textAction.label : "", dTextActionClick: (textAction && textAction.onClick) || (() => {}),
       dShowRevoke: showRevoke,
       dRevokeBtnProps: { style: { border: "1px solid var(--red-600)" } },
       dRating: sel.rating, dReviewCount: sel.reviewCount, dHasRating: sel.rating != null,
-      dReviews: (sel.reviews || []).map((r) => ({ ...r, stars: "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating) })),
+      dReviews: (sel.reviews || []).map((r) => ({ ...r, stars: "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating), dateFmt: this.fmtRevDate(r.date) })),
       dHasReviews: !!(sel.reviews && sel.reviews.length),
+      dRevSectionShow: true,
+      dNoReviews: !(sel.reviews && sel.reviews.length),
+      revFormOpen: !!s.revFormOpen, revFormClosed: !s.revFormOpen,
+      revFormRows: s.revFormOpen ? "1fr" : "0fr", revFormOp: s.revFormOpen ? 1 : 0,
+      openRevForm: () => {
+        this.setState({ revFormOpen: true, revRating: 0, revText: "", secOpen: Object.assign({}, s.secOpen, { reviews: true }) });
+        setTimeout(() => {
+          const el = document.querySelector("[data-rev-form]");
+          if (!el) return;
+          const ta = el.querySelector("textarea");
+          if (ta) ta.focus({ preventScroll: true });
+          const r = el.getBoundingClientRect();
+          let sc = el.parentElement;
+          while (sc && sc !== document.body) {
+            const st = getComputedStyle(sc);
+            if (/(auto|scroll)/.test(st.overflowY) && sc.scrollHeight > sc.clientHeight + 2) break;
+            sc = sc.parentElement;
+          }
+          if (sc && sc !== document.body) {
+            const cr = sc.getBoundingClientRect();
+            if (r.bottom > cr.bottom - 16) sc.scrollTo({ top: sc.scrollTop + (r.bottom - cr.bottom) + 24, behavior: "smooth" });
+          } else if (r.bottom > window.innerHeight - 16) {
+            window.scrollBy({ top: r.bottom - window.innerHeight + 24, behavior: "smooth" });
+          }
+        }, 300);
+      },
+      cancelReview: () => this.setState({ revFormOpen: false, revRating: 0, revText: "" }),
+      revText: s.revText || "", setRevTextEvt: (e) => this.setState({ revText: e.target.value }),
+      revStars: [1, 2, 3, 4, 5].map((n) => ({
+        glyph: n <= (s.revRating || 0) ? "\u2605" : "\u2606",
+        color: n <= (s.revRating || 0) ? "#F59E0B" : "var(--gray-300)",
+        label: n + (n > 1 ? " stars" : " star"),
+        set: () => this.setState({ revRating: n }),
+      })),
+      revPostDisabled: !((s.revRating || 0) > 0 && (s.revText || "").trim().length > 0),
+      postReview: () => {
+        const rating = s.revRating || 0, text = (s.revText || "").trim();
+        if (!rating || !text) return;
+        this.setState({
+          listings: s.listings.map((l) => {
+            if (l.id !== s.selId) return l;
+            const revs = [{ author: "You", rating, text, date: "19/08/2026", mine: true }].concat(l.reviews || []);
+            const avg = Math.round((revs.reduce((a, r) => a + r.rating, 0) / revs.length) * 10) / 10;
+            return Object.assign({}, l, { reviews: revs, rating: avg, reviewCount: revs.length });
+          }),
+          revFormOpen: false, revRating: 0, revText: "",
+        });
+      },
       ackLabel: "I confirm the practice is authorised to share this data with " + (sel.name || "this vendor") + ".",
       // add to register
-      addOpen: !!s.addOpen, addTitle: "Add " + (sel.name || "") + " to your Vendor register",
+      addOpen: !!s.addOpen,
+      addTitle: (M.vs === "under_review" || M.vs === "authorised") ? (sel.name || "") + " is in your Vendor register" : "Add " + (sel.name || "") + " to your Vendor register",
+      amAddMode: M.vs !== "under_review" && M.vs !== "authorised",
+      amStatusMode: M.vs === "under_review" || M.vs === "authorised",
+      amStatusLabel: M.badge ? M.badge[0] : "", amStatusColor: M.badge ? M.badge[1] : "gray",
+      amStatusMeta: this.statusMeta(sel),
+      amBody: M.vs === "under_review"
+        ? (sel.owner || "The owner") + " is completing due diligence. You'll be able to use it once an approver signs it off."
+        : M.vs === "authorised"
+          ? "This vendor is authorised for your practice. Manage its review dates and access in the Vendor register."
+          : "This vendor will be added to your Vendor register with the status Under review. The assigned owner can then carry out due diligence before the vendor is approved for use.",
+      amCancelLabel: (M.vs === "under_review" || M.vs === "authorised") ? "Close" : "Cancel",
+      amPrimaryLabel: (M.vs === "under_review" || M.vs === "authorised") ? "Continue in Vendor register" : "Add to register",
+      amPrimaryClick: (M.vs === "under_review" || M.vs === "authorised") ? goRegister : doConfirmAdd,
       closeAdd: () => this.setState({ addOpen: false }),
-      confirmAdd: () => {
-        if (sel.id === 1) this.saveAkeSign({ status: "Draft", connection: "none", pendingScopes: [], reauthRequired: false });
-        else { this.patchSel({ vendorStatus: "draft", connection: "none" }); this.pushVendorDraft(sel); }
-        this.patchSel({ requested: false });
-        this.setState({ addOpen: false });
-        this.showToast(sel.name + " added to your Vendor register as a Draft", "Finish due diligence", registerHref);
-      },
+      confirmAdd: doConfirmAdd,
       // authorise (state D)
       authOpen: !!s.authOpen, authTitle: "Authorise " + (sel.name || ""),
+      authShowRegisterNote: sel.partner !== "AccountKit Pty Ltd",
       authAck: !!s.authAck, toggleAuthAck: () => this.setState({ authAck: !s.authAck }), authDisabled: !s.authAck,
       closeAuth: () => this.setState({ authOpen: false }),
       confirmAuthorise: () => {
@@ -847,10 +1137,11 @@ class Component extends DCLogic {
       confirmRevoke: () => {
         if (!s.revokeAck) return;
         if (sel.id === 1) this.saveAkeSign({ connection: "revoked" });
-        else this.patchSel({ connection: "none" });
+        else this.patchSel({ vendorStatus: "authorised", connection: "none", revokedOn: this.todayStr() });
         this.setState({ revokeOpen: false, revokeAck: false });
         this.showToast("Access revoked — " + sel.name + " is no longer connected");
       },
+      reportApp: () => this.showToast("Thanks \u2014 we'll review " + (sel.name || "this app") + " and follow up with the partner"),
       partnerToast: () => this.showToast("Partner registration is curated for now — we'll be in touch"),
       toast: s.toast, toastLink: s.toastLink, toastLinkHref: s.toastLinkHref,
     };

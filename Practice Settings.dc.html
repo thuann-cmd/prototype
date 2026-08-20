@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<style>
+a{color:var(--violet-600);text-decoration:none} a:hover{color:var(--purple-500);text-decoration:underline}
+body{margin:0}
+</style>
+</helmet>
+<div style="height:100vh;width:100%;display:flex;flex-direction:column;background:var(--gradient-brand);box-sizing:border-box;overflow:hidden;font-family:var(--font-sans);">
+  <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.TopBar" variant="transparent" user-name="Sam Lee" on-logo-click="{{ goHub }}" hint-size="100%,64px"></x-import>
+  <div style="flex:1;display:flex;min-height:0;padding:0 8px 8px 8px;box-sizing:border-box;">
+    <div style="position:relative;display:flex;align-items:flex-start;">
+      <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.SideNav" collapsed="{{ navCollapsed }}" groups="{{ navGroups }}" active-item="Practice settings" dropdown="{{ true }}" on-select="{{ navTo }}" hint-size="280px,100%"></x-import>
+      <button onClick="{{ toggleNav }}" title="{{ navToggleTitle }}" style="position:absolute;bottom:16px;left:16px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;font-size:15px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;padding:0;" style-hover="background:rgba(255,255,255,.22);">{{ navToggleGlyph }}</button>
+    </div>
+    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.AppContent" hint-size="100%,100%" style="min-width:0;">
+
+      <sc-if value="{{ listView }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px;width:100%;min-width:0;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:20px;font-weight:600;color:var(--gray-950);">Practice settings</div>
+            <div style="font-size:14px;color:var(--gray-500);">Vendor management</div>
+          </div>
+          <div style="display:flex;gap:2px;border-bottom:1px solid var(--gray-200);">
+            <button onClick="{{ goTplTab }}" style="{{ tplTabStyle }}">Due diligence templates</button>
+            <button onClick="{{ goTypesTab }}" style="{{ typesTabStyle }}">Vendor types</button>
+          </div>
+          <sc-if value="{{ tplTab }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="font-size:14px;color:var(--gray-600);text-wrap:pretty;max-width:760px;line-height:1.5;">Templates set the due diligence and risk questions a reviewer answers when onboarding a vendor in the Vendor register. Customise them to suit your practice — publishing creates a new version, and onboarding already in progress stays on the version it started on.</div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;">
+            <div data-dd="1" style="position:relative;flex:none;">
+              <button onClick="{{ toggleTypeMenu }}" style="height:36px;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--gray-200);border-radius:8px;background:white;font-family:inherit;font-size:13px;font-weight:500;color:var(--gray-700);cursor:pointer;">
+                Vendor type: {{ filterType }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--gray-500);transform:{{ typeMenuChev }};transition:transform 180ms ease;"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <sc-if value="{{ typeMenuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:42px;z-index:30;min-width:200px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                  <sc-for list="{{ typeOptions }}" as="to" hint-placeholder-count="4">
+                    <button onClick="{{ to.pick }}" style="{{ to.style }}">{{ to.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ newTemplate }}" hint-size="auto,36px">New template</x-import>
+          </div>
+
+          <div style="width:100%;overflow-x:auto;border:1px solid var(--border-default);border-radius:12px;background:white;">
+            <div style="min-width:1140px;display:flex;flex-direction:column;">
+              <div style="display:grid;grid-template-columns:minmax(0,2fr) 126px 80px 104px 80px 116px 126px 120px 44px;height:40px;align-items:center;background:var(--gray-50);">
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Template name</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Vendor type</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Region</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Status</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Version</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Vendors using</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Created by</div>
+                <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Last updated</div>
+                <div></div>
+              </div>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:minmax(0,2fr) 126px 80px 104px 80px 116px 126px 120px 44px;border-bottom:1px solid var(--gray-100);align-items:center;" style-hover="background:var(--gray-50);">
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0;padding:12px 16px;">
+                    <button onClick="{{ r.edit }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--gray-950);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" style-hover="color:var(--violet-600);">{{ r.name }}</button>
+                    <sc-if value="{{ r.isDefault }}" hint-placeholder-val="{{ false }}">
+                      <span style="flex:none;font-size:10px;font-weight:700;color:var(--violet-600);background:var(--violet-50);border-radius:999px;padding:2px 8px;">Default</span>
+                    </sc-if>
+                  </div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-950);">{{ r.type }}</div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-700);">{{ r.region }}</div>
+                  <div style="padding:12px 16px;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ r.statusColor }}" type="soft" hint-size="auto,22px">{{ r.status }}</x-import></div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-950);">{{ r.version }}</div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-950);">{{ r.usage }}</div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-950);">{{ r.creator }}</div>
+                  <div style="padding:12px 16px;font-size:14px;color:var(--gray-700);">{{ r.updated }}</div>
+                  <div data-dd="1" style="position:relative;">
+                    <button onClick="{{ r.toggleMenu }}" title="Row actions" style="height:32px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;font-size:16px;color:var(--gray-500);cursor:pointer;">⋮</button>
+                    <sc-if value="{{ r.menuOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:fixed;left:{{ r.menuLeft }};top:{{ r.menuTop }};z-index:1000;width:220px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                        <button onClick="{{ r.edit }}" style="text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--gray-700);cursor:pointer;" style-hover="background:var(--gray-50);">Edit</button>
+                        <button onClick="{{ r.duplicate }}" style="text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--gray-700);cursor:pointer;" style-hover="background:var(--gray-50);">Duplicate</button>
+                        <button onClick="{{ r.setDefault }}" style="text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--gray-700);cursor:pointer;" style-hover="background:var(--gray-50);">Set as default for type</button>
+                        <button onClick="{{ r.archive }}" disabled="{{ r.archiveDisabled }}" title="{{ r.archiveTitle }}" style="{{ r.archiveStyle }}">Archive</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);">One published template per vendor type per region — drafts are unlimited. A template can apply to many vendors, but each vendor follows a single template. Completed onboarding keeps a snapshot of the questions and answers with the version number.</div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ typesTab }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div style="font-size:14px;color:var(--gray-600);text-wrap:pretty;max-width:700px;line-height:1.5;">Types classify vendors and pick which due diligence template applies. Types without their own template fall back to the General template.</div>
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ newType }}" hint-size="auto,36px">New type</x-import>
+            </div>
+            <div style="width:100%;overflow-x:auto;border:1px solid var(--border-default);border-radius:12px;background:white;">
+              <div style="min-width:980px;display:flex;flex-direction:column;">
+                <div style="display:grid;grid-template-columns:160px minmax(0,2fr) minmax(0,1.4fr) 116px 100px 100px 44px;height:40px;align-items:center;background:var(--gray-50);">
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Type name</div>
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Description</div>
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Template</div>
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Vendors using</div>
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Source</div>
+                  <div style="padding:0 16px;font-size:13px;font-weight:500;color:var(--gray-700);">Status</div>
+                  <div></div>
+                </div>
+                <sc-for list="{{ typeRows }}" as="tr" hint-placeholder-count="6">
+                  <div style="display:grid;grid-template-columns:160px minmax(0,2fr) minmax(0,1.4fr) 116px 100px 100px 44px;border-bottom:1px solid var(--gray-100);align-items:center;" style-hover="background:var(--gray-50);">
+                    <div style="padding:12px 16px;font-size:14px;font-weight:500;color:var(--gray-950);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ tr.name }}</div>
+                    <div style="padding:12px 16px;font-size:14px;color:var(--gray-600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ tr.desc }}</div>
+                    <div style="min-width:0;padding:12px 16px;">
+                      <sc-if value="{{ tr.hasTpl }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ tr.openTpl }}" style="background:none;border:none;padding:0;font:inherit;font-size:13px;font-weight:500;color:var(--violet-600);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;" style-hover="text-decoration:underline;">{{ tr.tplName }}</button>
+                      </sc-if>
+                      <sc-if value="{{ tr.noTpl }}" hint-placeholder-val="{{ true }}">
+                        <span style="font-size:13px;color:var(--gray-500);">General template</span>
+                      </sc-if>
+                    </div>
+                    <div style="padding:12px 16px;font-size:14px;color:var(--gray-950);">{{ tr.usage }}</div>
+                    <div style="padding:12px 16px;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ tr.sourceColor }}" type="outline" hint-size="auto,22px">{{ tr.source }}</x-import></div>
+                    <div style="padding:12px 16px;"><x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ tr.statusColor }}" type="soft" hint-size="auto,22px">{{ tr.status }}</x-import></div>
+                    <div data-dd="1" style="position:relative;">
+                      <button onClick="{{ tr.toggleMenu }}" title="Row actions" style="height:32px;width:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;font-size:16px;color:var(--gray-500);cursor:pointer;">⋮</button>
+                      <sc-if value="{{ tr.menuOpen }}" hint-placeholder-val="{{ false }}">
+                        <div style="position:fixed;left:{{ tr.menuLeft }};top:{{ tr.menuTop }};z-index:1000;width:200px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                          <button onClick="{{ tr.edit }}" style="text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--gray-700);cursor:pointer;" style-hover="background:var(--gray-50);">Edit</button>
+                          <button onClick="{{ tr.archive }}" disabled="{{ tr.archiveDisabled }}" title="{{ tr.archiveTitle }}" style="{{ tr.archiveStyle }}">{{ tr.archiveLabel }}</button>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-500);">Standard types are seeded by AccountKit. Archiving hides a type from new vendors — it can't be deleted, and types in use can't be archived.</div>
+          </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ typeModalOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--gray-200);">
+              <span style="font-size:16px;font-weight:600;color:var(--gray-950);">{{ typeModalTitle }}</span>
+              <button onClick="{{ closeTypeModal }}" aria-label="Close" style="height:28px;width:28px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:var(--gray-500);cursor:pointer;font-size:16px;" style-hover="background:var(--gray-100);">✕</button>
+            </div>
+            <div style="padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;">
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Type name *</label>
+                <input value="{{ typeDraftName }}" onChange="{{ setTypeDraftName }}" placeholder="e.g. Payroll bureau" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Short description</label>
+                <input value="{{ typeDraftDesc }}" onChange="{{ setTypeDraftDesc }}" placeholder="What kind of vendors is this for?" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+              </div>
+              <sc-if value="{{ typeModalIsNew }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--gray-100);padding-top:14px;">
+                  <div style="font-size:12px;font-weight:600;color:var(--gray-500);">How should its due diligence template start?</div>
+                  <sc-for list="{{ typeStartChoices }}" as="tsc" hint-placeholder-count="3">
+                    <label style="{{ tsc.style }}">
+                      <input type="radio" checked="{{ tsc.on }}" onChange="{{ tsc.pick }}" style="width:15px;height:15px;accent-color:var(--violet-600);margin-top:1px;flex:none;">
+                      <span style="display:flex;flex-direction:column;gap:2px;">
+                        <span style="font-size:13px;font-weight:600;color:var(--gray-950);">{{ tsc.label }}</span>
+                        <span style="font-size:12px;color:var(--gray-500);">{{ tsc.sub }}</span>
+                      </span>
+                    </label>
+                  </sc-for>
+                  <sc-if value="{{ typeStartCopy }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:5px;padding-left:24px;">
+                      <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Copy from</label>
+                      <select value="{{ typeCopyFrom }}" onChange="{{ setTypeCopyFrom }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 8px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;">
+                        <sc-for list="{{ copyFromOptions }}" as="cfo" hint-placeholder-count="3">
+                          <option value="{{ cfo.id }}">{{ cfo.label }}</option>
+                        </sc-for>
+                      </select>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid var(--gray-200);">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ closeTypeModal }}" hint-size="auto,32px">Cancel</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" disabled="{{ typeModalSaveDisabled }}" on-click="{{ saveTypeModal }}" hint-size="auto,32px">{{ typeModalCta }}</x-import>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ editorView }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;width:100%;min-width:0;height:100%;">
+          <button onClick="{{ backToList }}" style="background:none;border:none;padding:0;font:inherit;font-size:14px;font-weight:500;color:var(--violet-600);cursor:pointer;text-align:left;width:fit-content;">← Due diligence templates</button>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:2px;min-width:0;">
+              <input id="ps-tpl-name" value="{{ tName }}" onChange="{{ setTName }}" style="font-size:20px;font-weight:600;color:var(--gray-950);border:1px solid transparent;border-radius:8px;padding:4px 8px;margin-left:-8px;font-family:inherit;background:transparent;min-width:280px;" style-hover="border-color:var(--gray-200);" style-focus="border-color:var(--violet-600);outline:none;background:white;">
+              <button onClick="{{ focusName }}" title="Rename template" style="height:28px;width:28px;display:flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:var(--gray-400);cursor:pointer;flex:none;" style-hover="color:var(--violet-600);background:var(--violet-50);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9a2.8 2.8 0 1 0-4-4L4 16v4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <div data-dd="1" style="position:relative;flex:none;">
+              <button onClick="{{ toggleTplTypeDd }}" title="Vendor type" style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:none;border-radius:999px;background:var(--violet-50);color:var(--violet-600);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;" style-hover="background:var(--violet-100,#EDE9FE);">
+                {{ tType }}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <sc-if value="{{ tplTypeDdOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:30px;z-index:40;width:260px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px;display:flex;flex-direction:column;gap:2px;max-height:340px;overflow-y:auto;">
+                  <input id="ps-type-search" value="{{ tplTypeSearch }}" onChange="{{ setTplTypeSearch }}" placeholder="Search types" style="height:32px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;margin-bottom:4px;outline:none;" style-focus="border-color:var(--violet-600);">
+                  <sc-for list="{{ tplTypeChoices }}" as="ttc" hint-placeholder-count="6">
+                    <button onClick="{{ ttc.pick }}" style="{{ ttc.style }}">
+                      <span style="flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ ttc.label }}</span>
+                      <sc-if value="{{ ttc.hasTpl }}" hint-placeholder-val="{{ false }}">
+                        <span style="flex:none;font-size:10px;font-weight:600;color:var(--gray-500);background:var(--gray-100);border-radius:999px;padding:1px 7px;">already has a template</span>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                  <button onClick="{{ newTypeFromEditor }}" style="width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--gray-100);margin-top:4px;padding:9px 10px 6px;font:inherit;font-size:13px;font-weight:600;color:var(--violet-600);cursor:pointer;">+ New type</button>
+                </div>
+              </sc-if>
+            </div>
+            <div data-dd="1" style="position:relative;flex:none;">
+              <button onClick="{{ toggleRegionDd }}" title="Change region" style="display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border:none;border-radius:999px;background:var(--gray-100);color:var(--gray-600);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;" style-hover="background:var(--gray-200);">
+                {{ tRegion }}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+              <sc-if value="{{ regionDdOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;left:0;top:30px;z-index:30;min-width:220px;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                  <sc-for list="{{ regionChoices }}" as="rg" hint-placeholder-count="4">
+                    <button onClick="{{ rg.pick }}" style="{{ rg.style }}">{{ rg.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ tStatusColor }}" type="soft" hint-size="auto,24px">{{ tStatus }}</x-import>
+            <span style="font-size:13px;color:var(--gray-500);">{{ tVersionLine }}</span>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="secondary" size="md" on-click="{{ saveDraft }}" hint-size="auto,36px">Save draft</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ publish }}" hint-size="auto,36px">Publish</x-import>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);text-wrap:pretty;">Publishing creates {{ tNextVersion }}. Reviews already in progress stay on {{ tVersion }} until they're completed.</div>
+
+          <div style="display:grid;grid-template-columns:{{ paneCols }};grid-auto-rows:minmax(280px,auto);gap:16px;align-items:stretch;flex:1;min-height:0;min-width:0;">
+            <div style="border:1px solid var(--gray-200);border-radius:12px;background:white;display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+              <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--gray-100);">
+                <span style="font-size:13px;font-weight:600;color:var(--gray-950);">Structure</span>
+                <button onClick="{{ addSection }}" style="background:none;border:none;padding:4px 8px;border-radius:8px;font:inherit;font-size:12px;font-weight:600;color:var(--violet-600);cursor:pointer;" style-hover="background:var(--violet-50);">+ Section</button>
+              </div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;">
+                <sc-if value="{{ treeEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:13px;color:var(--gray-500);padding:12px 10px;text-wrap:pretty;">No sections yet. Add your first section, then add questions to it.</div>
+                </sc-if>
+                <sc-for list="{{ tree }}" as="sec" hint-placeholder-count="4">
+                  <div draggable="{{ sec.draggable }}" onDragStart="{{ sec.onDragStart }}" onDragOver="{{ sec.onDragOver }}" onDrop="{{ sec.onDrop }}" onDragEnd="{{ sec.onDragEnd }}" style="display:flex;flex-direction:column;gap:2px;border-radius:8px;background:{{ sec.dropBg }};">
+                    <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;">
+                      <span title="Drag to reorder" style="color:var(--gray-400);cursor:grab;display:flex;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+                      <sc-if value="{{ sec.editing }}" hint-placeholder-val="{{ false }}">
+                        <input value="{{ sec.label }}" onChange="{{ sec.rename }}" onBlur="{{ sec.doneRename }}" onKeyDown="{{ sec.renameKey }}" data-sec-edit="{{ sec.id }}" style="flex:1;min-width:0;height:26px;border:1px solid var(--violet-600);border-radius:6px;padding:0 6px;font-family:inherit;font-size:13px;font-weight:600;color:var(--gray-950);background:white;box-sizing:border-box;outline:none;">
+                      </sc-if>
+                      <sc-if value="{{ sec.notEditing }}" hint-placeholder-val="{{ true }}">
+                        <span onClick="{{ sec.startRename }}" title="Click to rename" style="flex:1;font-size:13px;font-weight:600;color:var(--gray-950);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text;border-radius:6px;padding:2px 4px;margin:-2px -4px;" style-hover="background:var(--gray-100);">{{ sec.label }}</span>
+                      </sc-if>
+                      <button onClick="{{ sec.addQuestion }}" title="Add question" style="background:none;border:none;padding:2px 6px;border-radius:6px;font:inherit;font-size:13px;color:var(--violet-600);cursor:pointer;">+</button>
+                      <sc-if value="{{ sec.removable }}" hint-placeholder-val="{{ false }}">
+                        <button onClick="{{ sec.remove }}" title="Remove section" style="background:none;border:none;padding:2px 6px;border-radius:6px;font:inherit;font-size:13px;color:var(--gray-400);cursor:pointer;" style-hover="color:var(--red-600);">×</button>
+                      </sc-if>
+                      <sc-if value="{{ sec.locked }}" hint-placeholder-val="{{ false }}">
+                        <span title="Default section — can't be deleted" style="color:var(--gray-400);display:flex;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"></path></svg></span>
+                      </sc-if>
+                    </div>
+                    <sc-for list="{{ sec.questions }}" as="qq" hint-placeholder-count="3">
+                      <div draggable="{{ qq.draggable }}" onDragStart="{{ qq.onDragStart }}" onDragOver="{{ qq.onDragOver }}" onDrop="{{ qq.onDrop }}" onDragEnd="{{ qq.onDragEnd }}" onClick="{{ qq.select }}" style="{{ qq.rowStyle }}">
+                        <span title="Drag to reorder" style="color:var(--gray-300);cursor:grab;display:flex;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+                        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ qq.label }}</span>
+                        <sc-if value="{{ qq.risk }}" hint-placeholder-val="{{ false }}">
+                          <span title="Risk indicator" style="flex:none;font-size:10px;font-weight:700;color:var(--amber-700,#B45309);background:var(--amber-100,#FEF3C7);border-radius:999px;padding:1px 6px;">Risk</span>
+                        </sc-if>
+                        <sc-if value="{{ qq.system }}" hint-placeholder-val="{{ false }}">
+                          <span title="System field — reorder and edit help text, but it can't be deleted" style="color:var(--gray-400);display:flex;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"></path></svg></span>
+                        </sc-if>
+                        <sc-if value="{{ qq.removable }}" hint-placeholder-val="{{ true }}">
+                          <button onClick="{{ qq.remove }}" title="Remove question" style="background:none;border:none;padding:0 4px;font:inherit;font-size:13px;color:var(--gray-400);cursor:pointer;flex:none;" style-hover="color:var(--red-600);">×</button>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--gray-200);border-radius:12px;background:white;display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+              <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--gray-100);">
+                <span style="font-size:13px;font-weight:600;color:var(--gray-950);">Preview — what the reviewer sees during onboarding</span>
+                <span style="font-size:12px;color:var(--gray-500);">{{ tVersion }}</span>
+              </div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:24px;">
+                <sc-for list="{{ preview }}" as="ps" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="font-size:15px;font-weight:600;color:var(--gray-950);border-bottom:1px solid var(--gray-100);padding-bottom:8px;">{{ ps.label }}</div>
+                    <sc-for list="{{ ps.questions }}" as="pq" hint-placeholder-count="3">
+                      <div onClick="{{ pq.select }}" style="{{ pq.wrapStyle }}">
+                        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
+                          <span style="font-size:13px;font-weight:600;color:var(--gray-950);">{{ pq.label }}</span>
+                          <sc-if value="{{ pq.required }}" hint-placeholder-val="{{ false }}"><span style="color:var(--red-600);font-size:13px;">*</span></sc-if>
+                          <sc-if value="{{ pq.risk }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;color:var(--amber-700,#B45309);background:var(--amber-100,#FEF3C7);border-radius:999px;padding:1px 6px;">Risk indicator</span></sc-if>
+                        </div>
+                        <sc-if value="{{ pq.hasHelp }}" hint-placeholder-val="{{ false }}">
+                          <div style="font-size:12px;color:var(--gray-500);text-wrap:pretty;">{{ pq.help }}</div>
+                        </sc-if>
+                        <sc-if value="{{ pq.isChoice }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <sc-for list="{{ pq.choices }}" as="ch" hint-placeholder-count="3">
+                              <button onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                        <sc-if value="{{ pq.isDate }}" hint-placeholder-val="{{ false }}">
+                          <input type="date" value="{{ pq.value }}" onChange="{{ pq.setValue }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:200px;box-sizing:border-box;">
+                        </sc-if>
+                        <sc-if value="{{ pq.isText }}" hint-placeholder-val="{{ false }}">
+                          <input value="{{ pq.value }}" onChange="{{ pq.setValue }}" placeholder="{{ pq.placeholder }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:100%;max-width:420px;box-sizing:border-box;">
+                        </sc-if>
+                        <sc-if value="{{ pq.isRich }}" hint-placeholder-val="{{ false }}">
+                          <textarea value="{{ pq.value }}" onChange="{{ pq.setValue }}" rows="3" placeholder="{{ pq.placeholder }}" style="border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;width:100%;max-width:520px;box-sizing:border-box;resize:vertical;"></textarea>
+                        </sc-if>
+                        <sc-if value="{{ pq.isFile }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:8px;max-width:420px;">
+                            <sc-if value="{{ pq.hasDocs }}" hint-placeholder-val="{{ false }}">
+                              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                <sc-for list="{{ pq.docs }}" as="fd" hint-placeholder-count="1">
+                                  <span style="display:inline-flex;align-items:center;gap:6px;background:var(--violet-50);color:var(--violet-700);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;">{{ fd.name }}<button onClick="{{ fd.onRemove }}" aria-label="Remove" style="background:none;border:none;padding:0;font:inherit;font-size:12px;color:var(--violet-700);cursor:pointer;">✕</button></span>
+                                </sc-for>
+                              </div>
+                            </sc-if>
+                            <button onClick="{{ pq.togglePicker }}" style="align-self:flex-start;background:none;border:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--violet-600);cursor:pointer;">Link document</button>
+                            <sc-if value="{{ pq.pickerOpen }}" hint-placeholder-val="{{ false }}">
+                              <div style="border:1px solid var(--gray-200);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--background-secondary);">
+                                <span style="font-size:12px;font-weight:600;color:var(--gray-500);">Documents in SharePoint</span>
+                                <sc-for list="{{ pq.dmsDocs }}" as="fdd" hint-placeholder-count="2">
+                                  <button onClick="{{ fdd.onClick }}" style="text-align:left;background:none;border:none;padding:6px 0;font:inherit;font-size:13px;color:var(--violet-600);cursor:pointer;">{{ fdd.name }}</button>
+                                </sc-for>
+                              </div>
+                            </sc-if>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ hasRiskQuestions }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid var(--gray-200);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--gray-50);">
+                  <div style="font-size:13px;font-weight:600;color:var(--gray-950);">Risk rating</div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Badge" color="{{ riskColor }}" type="soft" hint-size="auto,24px">{{ riskLevel }}</x-import>
+                    <span style="font-size:12px;color:var(--gray-500);">{{ riskExplain }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <sc-for list="{{ overrideChoices }}" as="oc" hint-placeholder-count="3">
+                      <button onClick="{{ oc.pick }}" style="{{ oc.style }}">{{ oc.label }}</button>
+                    </sc-for>
+                    <input value="{{ overrideReason }}" onChange="{{ setOverrideReason }}" placeholder="Reason for override" style="height:32px;flex:1;min-width:200px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+                  </div>
+                </div>
+                </sc-if>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--gray-200);border-radius:12px;background:white;display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+              <div style="flex:none;padding:12px 14px;border-bottom:1px solid var(--gray-100);font-size:13px;font-weight:600;color:var(--gray-950);">Properties</div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:14px;">
+                <sc-if value="{{ noSelection }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:13px;color:var(--gray-500);text-wrap:pretty;">Select a question in the structure or the preview to edit its label, type, help text and risk mapping.</div>
+                </sc-if>
+                <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <sc-if value="{{ qIsSystem }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-600);background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;text-wrap:pretty;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:none;"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"></path></svg>
+                        System field — reorder it and edit the help text, but it can't be deleted or retyped.
+                      </div>
+                    </sc-if>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Label</label>
+                      <input value="{{ qLabel }}" onChange="{{ setQLabel }}" style="height:36px;border:1px solid var(--gray-200);border-radius:8px;padding:0 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;">
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Field type</label>
+                      <div data-dd="1" style="position:relative;">
+                        <button onClick="{{ toggleTypeDd }}" disabled="{{ qIsSystem }}" style="{{ qTypeBtnStyle }}">
+                          {{ qType }}
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--gray-500);"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        </button>
+                        <sc-if value="{{ typeDdOpen }}" hint-placeholder-val="{{ false }}">
+                          <div style="position:absolute;left:0;right:0;top:40px;z-index:30;background:white;border:1px solid var(--gray-200);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:flex;flex-direction:column;">
+                            <sc-for list="{{ typeChoices }}" as="tc" hint-placeholder-count="6">
+                              <button onClick="{{ tc.pick }}" style="{{ tc.style }}">{{ tc.label }}</button>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </div>
+                    <sc-if value="{{ qHasOptions }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:5px;">
+                        <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Options (one per line)</label>
+                        <textarea value="{{ qOptionsText }}" onChange="{{ setQOptions }}" rows="4" style="border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;resize:vertical;"></textarea>
+                      </div>
+                    </sc-if>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <label style="font-size:12px;font-weight:600;color:var(--gray-500);">Help text</label>
+                      <textarea value="{{ qHelp }}" onChange="{{ setQHelp }}" rows="2" placeholder="Shown under the question" style="border:1px solid var(--gray-200);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--gray-950);background:white;box-sizing:border-box;resize:vertical;"></textarea>
+                    </div>
+                    <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--gray-950);cursor:pointer;">
+                      Required
+                      <input type="checkbox" checked="{{ qRequired }}" onChange="{{ toggleRequired }}" style="width:16px;height:16px;accent-color:var(--violet-600);">
+                    </label>
+                    <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--gray-950);cursor:pointer;">
+                      Risk indicator
+                      <input type="checkbox" checked="{{ qRisk }}" onChange="{{ toggleRisk }}" style="width:16px;height:16px;accent-color:var(--violet-600);">
+                    </label>
+                    <sc-if value="{{ qRisk }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--gray-100);padding-top:12px;">
+                        <div style="font-size:12px;font-weight:600;color:var(--gray-500);">Map answers to a risk level</div>
+                        <sc-for list="{{ riskRows }}" as="rr" hint-placeholder-count="3">
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                            <span style="font-size:13px;color:var(--gray-700);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ rr.label }}</span>
+                            <div style="display:flex;gap:4px;flex:none;">
+                              <sc-for list="{{ rr.levels }}" as="lv" hint-placeholder-count="3">
+                                <button onClick="{{ lv.pick }}" style="{{ lv.style }}">{{ lv.label }}</button>
+                              </sc-for>
+                            </div>
+                          </div>
+                        </sc-for>
+                        <div style="font-size:12px;color:var(--gray-500);text-wrap:pretty;">The vendor's risk rating takes the highest flagged answer. A reviewer can override it with a reason.</div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ confirmLeaveOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(3,7,18,.45);z-index:9500;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+          <div style="background:white;border-radius:16px;box-shadow:var(--shadow-lg);width:100%;max-width:480px;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:20px 24px 0;font-size:16px;font-weight:600;color:var(--gray-950);">Save your changes?</div>
+            <div style="padding:10px 24px 20px;font-size:14px;line-height:1.5;color:var(--gray-600);text-wrap:pretty;">{{ confirmLeaveText }}</div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--gray-200);flex-wrap:wrap;">
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="ghost" hierarchy="secondary" size="md" on-click="{{ cancelLeave }}" hint-size="auto,32px">Cancel</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="outline" hierarchy="destructive" size="md" on-click="{{ discardLeave }}" hint-size="auto,32px">Discard changes</x-import>
+              <x-import component-from-global-scope="AccountKitDesignSystem_3ca8c7.Button" type="filled" hierarchy="primary" size="md" on-click="{{ saveLeave }}" hint-size="auto,32px">Save as draft</x-import>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gray-950);color:white;font-size:14px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-lg);z-index:10000;">{{ toast }}</div>
+      </sc-if>
+    </x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+const TYPES = ["Yes / No / N/A", "Date", "Single select", "Multi-select", "Short text", "Rich-text paragraph", "File upload"];
+const DMS_DOCS = ["ISO 27001 certificate.pdf", "SOC 2 Type II report.pdf", "Insurance certificate 2026.pdf", "Master services agreement.pdf"];
+const LEVELS = ["Low", "Medium", "High"];
+const uid = () => "x" + Math.random().toString(36).slice(2, 8);
+
+const q = (label, type, o) => Object.assign({ id: uid(), label, type, help: "", required: false, system: false, risk: false, options: [], riskMap: {} }, o || {});
+const YN = ["Yes", "No", "N/A"];
+
+const riskSel = (label) => q(label, "Single select", { options: ["Low", "Medium", "High"], risk: true, riskMap: { Low: "Low", Medium: "Medium", High: "High" } });
+
+function softwareAU() {
+  return [
+    { id: uid(), label: "Vendor details", locked: true, questions: [
+      q("Vendor name", "Short text", { system: true, required: true }),
+      q("Website", "Short text", { system: true, help: "Used to pull the vendor's logo into the register." }),
+      q("Primary contact", "Short text", { system: true }),
+      q("What do we use them for?", "Rich-text paragraph", { help: "One or two lines a reviewer can scan." }),
+    ] },
+    { id: uid(), label: "Due diligence", locked: true, questions: [
+      q("Contract or engagement terms in place?", "Yes / No / N/A", { system: true, required: true, risk: true, riskMap: { Yes: "Low", No: "High", "N/A": "Medium" } }),
+      q("Where is our data stored?", "Short text", { system: true, required: true, help: "Country and region, e.g. Sydney, Australia (AWS ap-southeast-2)." }),
+      q("Sub-processors used", "Multi-select", { options: ["AWS", "Azure", "Google Cloud", "Stripe", "Twilio", "None declared"] }),
+      q("Do they access client data?", "Yes / No / N/A", { risk: true, riskMap: { Yes: "Medium", No: "Low", "N/A": "Medium" } }),
+      q("Documented breach notification process?", "Yes / No / N/A", { help: "Ask for the timeframe they commit to." }),
+      q("Uptime or service-level commitment", "Short text"),
+      q("Access removed on offboarding?", "Yes / No / N/A"),
+      q("Certification evidence", "File upload", { help: "Link the current certificate or report from your document store." }),
+    ] },
+    { id: uid(), label: "Risk assessment", locked: true, questions: [
+      riskSel("Sensitivity of the data this vendor can reach"),
+      riskSel("Business impact if the vendor fails or is unavailable"),
+      riskSel("Security posture and certifications held"),
+      riskSel("Concentration or lock-in risk"),
+      riskSel("Regulatory or client-confidentiality exposure"),
+      q("Reviewer notes", "Rich-text paragraph"),
+    ] },
+    { id: uid(), label: "Review settings", locked: true, questions: [
+      q("Default review cadence", "Single select", { options: ["6 monthly", "Annual", "2 yearly"], required: true }),
+      q("Default owner", "Single select", { options: ["Sam Lee", "Priya Nair", "Cuong Tran", "Trinh Vo"], required: true }),
+      q("Next review date", "Date", { system: true, required: true, help: "Calculated from the cadence — reviewers can adjust it." }),
+    ] },
+  ];
+}
+
+function itServicesAU() {
+  const secs = softwareAU();
+  secs[1].questions.splice(3, 1,
+    q("Do their staff have admin access to our systems?", "Yes / No / N/A", { risk: true, riskMap: { Yes: "High", No: "Low", "N/A": "Medium" } }),
+    q("Background checks completed on their staff?", "Yes / No / N/A", { risk: true, riskMap: { Yes: "Low", No: "High", "N/A": "Medium" } }));
+  return secs;
+}
+
+function bookkeepingDraft() {
+  const secs = softwareAU();
+  secs[1].questions = [
+    q("Contract or engagement terms in place?", "Yes / No / N/A", { system: true, required: true, risk: true, riskMap: { Yes: "Low", No: "High", "N/A": "Medium" } }),
+    q("Where is our data stored?", "Short text", { system: true, required: true }),
+    q("Client files held outside our systems?", "Yes / No / N/A", { risk: true, riskMap: { Yes: "High", No: "Low", "N/A": "Medium" } }),
+  ];
+  secs[2].questions = [q("Reviewer notes", "Rich-text paragraph")];
+  return secs;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      navCollapsed: false, view: "list", filterType: "All", typeMenuOpen: false, rowMenu: null, winW: 1400,
+      editId: null, selQId: null, typeDdOpen: false, toast: null,
+      dirty: false, editSnapshot: null, confirmLeave: null, fileDocs: {}, docPickerQ: null,
+      answers: {}, overrideLevel: "", overrideReason: "",
+      dragKind: null, dragId: null, dragOverId: null,
+      tab: "templates",
+      typeMenu: null, typeMenuPos: null, typeModalOpen: false, typeModalMode: "new", typeDraft: {},
+      tplTypeDdOpen: false, tplTypeSearch: "",
+      templates: [
+        { id: "tG", name: "General vendor", type: "General", region: "AU", status: "Published", version: "v5", usage: 10, updated: "12/05/2026", isDefault: false, isGeneral: true, creator: "AccountKit", sections: softwareAU() },
+        { id: "t1", name: "Software vendor", type: "Software", region: "AU", status: "Published", version: "v3", usage: 12, updated: "24/07/2026", isDefault: true, creator: "AccountKit", sections: softwareAU() },
+        { id: "t2", name: "IT services vendor", type: "IT", region: "AU", status: "Published", version: "v2", usage: 4, updated: "02/06/2026", isDefault: true, creator: "AccountKit", sections: itServicesAU() },
+        { id: "t3", name: "Bookkeeping vendor", type: "Bookkeeping", region: "AU", status: "Draft", version: "v0.2", usage: 0, updated: "05/08/2026", isDefault: false, creator: "Priya Nair", sections: bookkeepingDraft() },
+        { id: "t4", name: "Payroll bureau", type: "Payroll bureau", region: "AU", status: "Draft", version: "v0.3", usage: 0, updated: "08/08/2026", isDefault: false, creator: "Sam Lee", sections: bookkeepingDraft() },
+      ],
+      vendorTypes: [
+        { id: "vt1", name: "Software", desc: "SaaS and installed software that touches practice or client data", tplId: "t1", usage: 12, source: "Standard", status: "Active" },
+        { id: "vt2", name: "Legal", desc: "Law firms and legal counsel engaged by the practice", tplId: null, usage: 3, source: "Standard", status: "Active" },
+        { id: "vt3", name: "Bookkeeping", desc: "Outsourced bookkeeping and data-entry providers", tplId: "t3", usage: 2, source: "Standard", status: "Active" },
+        { id: "vt4", name: "Security", desc: "Security assessors, monitoring and pen-testing", tplId: null, usage: 1, source: "Standard", status: "Active" },
+        { id: "vt5", name: "Government", desc: "Government bodies and regulators we exchange data with", tplId: null, usage: 0, source: "Standard", status: "Active" },
+        { id: "vt6", name: "IT", desc: "Managed IT, helpdesk and infrastructure providers", tplId: "t2", usage: 4, source: "Standard", status: "Active" },
+        { id: "vt7", name: "Finance", desc: "Banks, lenders and payment providers", tplId: null, usage: 2, source: "Standard", status: "Active" },
+        { id: "vt8", name: "Consultant", desc: "Independent specialists and advisory engagements", tplId: null, usage: 1, source: "Standard", status: "Active" },
+        { id: "vt9", name: "Services", desc: "General service providers — cleaning, couriers, printing", tplId: null, usage: 2, source: "Standard", status: "Active" },
+        { id: "vt10", name: "Insurance", desc: "Insurers and brokers for the practice's policies", tplId: null, usage: 1, source: "Standard", status: "Active" },
+        { id: "vt11", name: "Other", desc: "Anything that doesn't fit the standard types", tplId: null, usage: 0, source: "Standard", status: "Active" },
+        { id: "vt12", name: "Payroll bureau", desc: "Outsourced payroll processing for our clients", tplId: "t4", usage: 1, source: "Custom", status: "Active" },
+      ],
+    };
+  }
+  componentDidMount() {
+    this._onDocDown = (e) => {
+      if (e.target && e.target.closest && e.target.closest("[data-dd]")) return;
+      if (this.state.typeMenuOpen || this.state.rowMenu || this.state.typeDdOpen || this.state.regionDdOpen || this.state.typeMenu || this.state.tplTypeDdOpen) this.setState({ typeMenuOpen: false, rowMenu: null, typeDdOpen: false, regionDdOpen: false, typeMenu: null, tplTypeDdOpen: false });
+    };
+    document.addEventListener("mousedown", this._onDocDown);
+    this._onWinResize = () => { if (window.innerWidth !== this.state.winW) this.setState({ winW: window.innerWidth }); };
+    window.addEventListener("resize", this._onWinResize);
+    this.setState({ winW: window.innerWidth });
+  }
+  componentWillUnmount() { document.removeEventListener("mousedown", this._onDocDown); window.removeEventListener("resize", this._onWinResize); clearTimeout(this._tt); }
+  showToast(m) { this.setState({ toast: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4200); }
+  today() { const d = new Date(); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
+  patchTpl(id, fn) {
+    this.setState((st) => ({
+      templates: st.templates.map((t) => (t.id === id ? Object.assign({}, fn(t), { updated: this.today() }) : t)),
+      dirty: st.dirty || (st.view === "editor" && st.editId === id),
+    }));
+  }
+  openEditor(id) {
+    const t = this.state.templates.find((x) => x.id === id);
+    this.setState({ view: "editor", editId: id, selQId: null, rowMenu: null, typeMenu: null, answers: {}, fileDocs: {}, docPickerQ: null, overrideLevel: "", overrideReason: "", dirty: false, editSnapshot: t ? JSON.parse(JSON.stringify(t)) : null });
+  }
+  requestLeave(action) {
+    if (this.state.view === "editor" && this.state.dirty) this.setState({ confirmLeave: action });
+    else this.doLeave(action);
+  }
+  doLeave(action) {
+    this.setState({ confirmLeave: null, dirty: false, editSnapshot: null });
+    if (action && action.kind === "nav") { window.location.href = action.href; return; }
+    this.setState({ view: "list", editId: null, selQId: null });
+  }
+  patchQ(tplId, qid, patch) {
+    this.patchTpl(tplId, (t) => Object.assign({}, t, {
+      sections: t.sections.map((sec) => Object.assign({}, sec, {
+        questions: sec.questions.map((qq) => (qq.id === qid ? Object.assign({}, qq, patch) : qq)),
+      })),
+    }));
+  }
+  optionsFor(qq) {
+    if (!qq) return [];
+    if (qq.type === "Yes / No / N/A") return YN;
+    return qq.options || [];
+  }
+  moveInList(list, fromId, toId) {
+    const from = list.findIndex((x) => x.id === fromId), to = list.findIndex((x) => x.id === toId);
+    if (from < 0 || to < 0 || from === to) return list;
+    const next = list.slice();
+    next.splice(to, 0, next.splice(from, 1)[0]);
+    return next;
+  }
+  renderVals() {
+    const s = this.state;
+    const tpl = s.templates.find((t) => t.id === s.editId) || null;
+    const chip = (on) => "height:28px;padding:0 10px;border-radius:8px;border:1px solid " + (on ? "var(--violet-600)" : "var(--gray-200)") + ";background:" + (on ? "var(--violet-50)" : "white") + ";color:" + (on ? "var(--violet-600)" : "var(--gray-700)") + ";font-family:inherit;font-size:12px;font-weight:" + (on ? 600 : 500) + ";cursor:pointer;";
+    const tabStyle = (on) => "background:none;border:none;border-bottom:2px solid " + (on ? "var(--violet-600)" : "transparent") + ";margin-bottom:-1px;padding:8px 14px;font:inherit;font-size:13px;font-weight:" + (on ? 600 : 500) + ";color:" + (on ? "var(--violet-600)" : "var(--gray-500)") + ";cursor:pointer;";
+    const menuItem = (on) => "width:100%;text-align:left;background:" + (on ? "var(--violet-50)" : "none") + ";border:none;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + (on ? "var(--violet-600)" : "var(--gray-700)") + ";font-weight:" + (on ? 600 : 400) + ";cursor:pointer;";
+
+    let selQ = null, selSec = null;
+    if (tpl) tpl.sections.forEach((sec) => sec.questions.forEach((qq) => { if (qq.id === s.selQId) { selQ = qq; selSec = sec; } }));
+
+    // risk rating from the preview answers
+    const rank = { Low: 1, Medium: 2, High: 3 };
+    let computed = "Low";
+    if (tpl) tpl.sections.forEach((sec) => sec.questions.forEach((qq) => {
+      if (!qq.risk) return;
+      const a = s.answers[qq.id];
+      const lvl = a && qq.riskMap ? qq.riskMap[a] : null;
+      if (lvl && rank[lvl] > rank[computed]) computed = lvl;
+    }));
+    const effective = s.overrideLevel || computed;
+    const nextVersion = tpl ? (tpl.status === "Draft" ? "v1" : "v" + (parseInt(String(tpl.version).replace(/[^0-9]/g, ""), 10) + 1)) : "";
+
+    const types = ["All"].concat(s.templates.map((t) => t.type).filter((v, i, a) => a.indexOf(v) === i));
+    const visible = s.templates.filter((t) => s.filterType === "All" || t.type === s.filterType);
+
+    return {
+      navCollapsed: s.navCollapsed,
+      paneCols: s.winW >= 1240 ? "280px minmax(0,1fr) 320px" : s.winW >= 920 ? "260px minmax(0,1fr)" : "minmax(0,1fr)",
+      toggleNav: () => this.setState((st) => ({ navCollapsed: !st.navCollapsed })),
+      navToggleTitle: s.navCollapsed ? "Expand menu" : "Collapse menu",
+      navToggleGlyph: s.navCollapsed ? "\u00BB" : "\u00AB",
+      navGroups: [
+        { label: "Workspaces", icon: "UserGroupTeamClubMemberFriendsCommunity", items: [{ label: "People" }, { label: "Documents" }] },
+        { label: "Prototypes", icon: "TestTube2TestLabFilter", items: [{ label: "Vendor register" }, { label: "Marketplace" }, { label: "E-signing app" }] },
+      ],
+      navTo: (item) => {
+        const map = { "Vendor register": "Vendor Register.dc.html", Marketplace: "Marketplace.dc.html", "E-signing app": "E-Signing.dc.html", "Practice settings": "Practice Settings.dc.html" };
+        if (map[item]) this.requestLeave({ kind: "nav", href: map[item] });
+      },
+      goHub: () => this.requestLeave({ kind: "nav", href: "AppShell.dc.html" }),
+      toast: s.toast,
+      confirmLeaveOpen: !!s.confirmLeave,
+      confirmLeaveText: "You've made changes to \u201C" + (tpl ? tpl.name : "this template") + "\u201D that haven't been saved. Save them as a draft, or discard them?",
+      cancelLeave: () => this.setState({ confirmLeave: null }),
+      discardLeave: () => {
+        const snap = s.editSnapshot;
+        this.setState((st) => ({ templates: snap ? st.templates.map((t) => (t.id === st.editId ? snap : t)) : st.templates.filter((t) => t.id !== st.editId) }));
+        this.showToast(snap ? "Changes discarded" : "Draft discarded");
+        this.doLeave(s.confirmLeave);
+      },
+      saveLeave: () => {
+        this.showToast(tpl && tpl.status === "Published" ? "Changes to " + tpl.name + " saved as a draft" : "Saved as draft");
+        this.doLeave(s.confirmLeave);
+      },
+
+      listView: s.view === "list", editorView: s.view === "editor",
+      tplTab: s.tab === "templates", typesTab: s.tab === "types",
+      goTplTab: () => this.setState({ tab: "templates" }),
+      goTypesTab: () => this.setState({ tab: "types" }),
+      tplTabStyle: tabStyle(s.tab === "templates"),
+      typesTabStyle: tabStyle(s.tab === "types"),
+      typeRows: s.vendorTypes.map((vt) => {
+        const linked = s.templates.find((t) => t.id === vt.tplId) || null;
+        const inUse = vt.usage > 0;
+        const archived = vt.status === "Archived";
+        return {
+          name: vt.name, desc: vt.desc || "\u2014",
+          hasTpl: !!linked, noTpl: !linked, tplName: linked ? linked.name + " (" + linked.status + " " + linked.version + ")" : "",
+          openTpl: () => { if (linked) this.openEditor(linked.id); },
+          usage: vt.usage === 0 ? "None" : vt.usage + (vt.usage === 1 ? " vendor" : " vendors"),
+          source: vt.source, sourceColor: vt.source === "Custom" ? "violet" : "gray",
+          status: vt.status, statusColor: archived ? "gray" : "green",
+          menuOpen: s.typeMenu === vt.id,
+          menuLeft: (s.typeMenuPos ? Math.max(8, s.typeMenuPos.right - 200) : 0) + "px",
+          menuTop: (s.typeMenuPos ? Math.min(s.typeMenuPos.bottom + 4, (typeof window !== "undefined" ? window.innerHeight : 800) - 140) : 0) + "px",
+          toggleMenu: (e) => {
+            e.stopPropagation();
+            const rect = e.currentTarget.getBoundingClientRect();
+            this.setState({ typeMenu: s.typeMenu === vt.id ? null : vt.id, typeMenuPos: { right: rect.right, bottom: rect.bottom } });
+          },
+          edit: () => this.setState({ typeModalOpen: true, typeModalMode: "edit", typeDraft: { id: vt.id, name: vt.name, desc: vt.desc }, typeMenu: null }),
+          archiveDisabled: inUse && !archived,
+          archiveTitle: archived ? "Restore this type" : inUse ? vt.usage + " vendors still use this type" : "Hide this type from new vendors",
+          archiveLabel: archived ? "Restore" : "Archive",
+          archiveStyle: "text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:" + (inUse && !archived ? "var(--gray-400)" : archived ? "var(--gray-700)" : "var(--red-600)") + ";cursor:" + (inUse && !archived ? "default" : "pointer") + ";",
+          archive: () => {
+            if (inUse && !archived) return;
+            this.setState((st) => ({ vendorTypes: st.vendorTypes.map((x) => (x.id === vt.id ? Object.assign({}, x, { status: archived ? "Active" : "Archived" }) : x)), typeMenu: null }));
+            this.showToast(vt.name + (archived ? " restored" : " archived \u2014 hidden from new vendors"));
+          },
+        };
+      }),
+      newType: () => this.setState({ typeModalOpen: true, typeModalMode: "new", typeDraft: { name: "", desc: "", start: "general", copyFrom: "tG" } }),
+      typeModalOpen: !!s.typeModalOpen,
+      typeModalIsNew: s.typeModalMode === "new",
+      typeModalTitle: s.typeModalMode === "new" ? "New vendor type" : "Edit vendor type",
+      typeModalCta: s.typeModalMode === "new" ? "Create type" : "Save changes",
+      typeModalSaveDisabled: !(s.typeDraft.name || "").trim(),
+      closeTypeModal: () => this.setState({ typeModalOpen: false }),
+      typeDraftName: s.typeDraft.name || "",
+      setTypeDraftName: (e) => this.setState({ typeDraft: Object.assign({}, s.typeDraft, { name: e.target.value }) }),
+      typeDraftDesc: s.typeDraft.desc || "",
+      setTypeDraftDesc: (e) => this.setState({ typeDraft: Object.assign({}, s.typeDraft, { desc: e.target.value }) }),
+      typeStartChoices: [
+        { key: "copy", label: "Copy an existing template", sub: "Start from a template you already have and adjust it" },
+        { key: "general", label: "Use the General template", sub: "No template of its own \u2014 vendors fall back to General" },
+        { key: "blank", label: "Start blank", sub: "An empty draft template you build from scratch" },
+      ].map((c) => ({
+        label: c.label, sub: c.sub, on: (s.typeDraft.start || "general") === c.key,
+        pick: () => this.setState({ typeDraft: Object.assign({}, s.typeDraft, { start: c.key }) }),
+        style: "display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid " + ((s.typeDraft.start || "general") === c.key ? "var(--violet-600)" : "var(--gray-200)") + ";border-radius:10px;background:" + ((s.typeDraft.start || "general") === c.key ? "var(--violet-50)" : "white") + ";cursor:pointer;",
+      })),
+      typeStartCopy: s.typeDraft.start === "copy",
+      typeCopyFrom: s.typeDraft.copyFrom || "tG",
+      setTypeCopyFrom: (e) => this.setState({ typeDraft: Object.assign({}, s.typeDraft, { copyFrom: e.target.value }) }),
+      copyFromOptions: s.templates.map((t) => ({ id: t.id, label: t.name + " (" + t.status + " " + t.version + ")" })),
+      saveTypeModal: () => {
+        const d = s.typeDraft;
+        const name = (d.name || "").trim();
+        if (!name) return;
+        if (s.typeModalMode === "edit") {
+          this.setState((st) => ({ vendorTypes: st.vendorTypes.map((x) => (x.id === d.id ? Object.assign({}, x, { name, desc: d.desc || "" }) : x)), typeModalOpen: false }));
+          this.showToast("Type updated");
+          return;
+        }
+        const vtId = uid();
+        let tplId = null;
+        const extra = {};
+        if (d.start === "copy" || d.start === "blank") {
+          const src = s.templates.find((t) => t.id === d.copyFrom);
+          tplId = uid();
+          extra.newTpl = { id: tplId, name: name, type: name, region: "AU", status: "Draft", version: "v0.1", usage: 0, updated: this.today(), isDefault: false, creator: "Sam Lee", sections: d.start === "copy" && src ? JSON.parse(JSON.stringify(src.sections)) : [] };
+        }
+        this.setState((st) => ({
+          vendorTypes: st.vendorTypes.concat([{ id: vtId, name, desc: d.desc || "", tplId, usage: 0, source: "Custom", status: "Active" }]),
+          templates: extra.newTpl ? st.templates.concat([extra.newTpl]) : st.templates,
+          typeModalOpen: false,
+        }));
+        this.showToast(tplId ? name + " created with a draft template" : name + " created \u2014 vendors will use the General template");
+      },
+      tType: tpl ? tpl.type : "",
+      tplTypeDdOpen: !!s.tplTypeDdOpen,
+      toggleTplTypeDd: () => {
+        const opening = !s.tplTypeDdOpen;
+        this.setState({ tplTypeDdOpen: opening, tplTypeSearch: "" }, () => {
+          if (opening) { const el2 = document.getElementById("ps-type-search"); if (el2) el2.focus(); }
+        });
+      },
+      tplTypeSearch: s.tplTypeSearch,
+      setTplTypeSearch: (e) => this.setState({ tplTypeSearch: e.target.value }),
+      tplTypeChoices: s.vendorTypes.filter((vt) => vt.status === "Active" && (!s.tplTypeSearch || vt.name.toLowerCase().includes(s.tplTypeSearch.toLowerCase()))).map((vt) => {
+        const hasPublished = s.templates.some((t) => tpl && t.id !== tpl.id && t.type === vt.name && t.region === tpl.region && t.status === "Published");
+        return {
+          label: vt.name, hasTpl: hasPublished,
+          style: "width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:" + (tpl && tpl.type === vt.name ? "var(--violet-50)" : "none") + ";border:none;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px;color:" + (tpl && tpl.type === vt.name ? "var(--violet-600)" : "var(--gray-700)") + ";font-weight:" + (tpl && tpl.type === vt.name ? 600 : 400) + ";cursor:pointer;",
+          pick: () => { if (tpl) this.patchTpl(tpl.id, (t) => Object.assign({}, t, { type: vt.name })); this.setState({ tplTypeDdOpen: false }); },
+        };
+      }),
+      newTypeFromEditor: () => this.setState({ tplTypeDdOpen: false, typeModalOpen: true, typeModalMode: "new", typeDraft: { name: s.tplTypeSearch || "", desc: "", start: "general", copyFrom: "tG" } }),
+      filterType: s.filterType,
+      typeMenuOpen: s.typeMenuOpen, typeMenuChev: s.typeMenuOpen ? "rotate(180deg)" : "none",
+      toggleTypeMenu: () => this.setState({ typeMenuOpen: !s.typeMenuOpen }),
+      typeOptions: types.map((t) => ({ label: t, style: menuItem(s.filterType === t), pick: () => this.setState({ filterType: t, typeMenuOpen: false }) })),
+      newTemplate: () => {
+        const id = uid();
+        this.setState((st) => ({
+          templates: st.templates.concat([{ id, name: "New template", type: "Software", region: "AU", status: "Draft", version: "v0.1", usage: 0, updated: this.today(), isDefault: false, creator: "Sam Lee", sections: [] }]),
+          view: "editor", editId: id, selQId: null, dirty: false, editSnapshot: null, answers: {}, fileDocs: {}, docPickerQ: null, overrideLevel: "", overrideReason: "",
+        }));
+        this.showToast("Draft template created — publish it when you're ready");
+      },
+      rows: visible.map((t) => ({
+        name: t.name, type: t.type, region: t.region, status: t.status, version: t.version,
+        usage: t.usage === 0 ? "None" : t.usage + (t.usage === 1 ? " vendor" : " vendors"),
+        updated: t.updated, isDefault: t.isDefault, creator: t.creator || "AccountKit",
+        statusColor: t.status === "Published" ? "green" : "orange",
+        menuOpen: s.rowMenu === t.id,
+        menuLeft: (s.rowMenuPos ? Math.max(8, s.rowMenuPos.right - 220) : 0) + "px",
+        menuTop: (s.rowMenuPos ? Math.min(s.rowMenuPos.bottom + 4, (typeof window !== "undefined" ? window.innerHeight : 800) - 200) : 0) + "px",
+        toggleMenu: (e) => {
+          e.stopPropagation();
+          const rect = e.currentTarget.getBoundingClientRect();
+          this.setState({ rowMenu: s.rowMenu === t.id ? null : t.id, rowMenuPos: { right: rect.right, bottom: rect.bottom } });
+        },
+        edit: () => this.openEditor(t.id),
+        duplicate: () => {
+          const id = uid();
+          this.setState((st) => ({ templates: st.templates.concat([Object.assign({}, t, { id, name: t.name + " copy", status: "Draft", version: "v0.1", usage: 0, isDefault: false, creator: "Sam Lee", updated: this.today() })]), rowMenu: null }));
+          this.showToast("Duplicated as a draft");
+        },
+        setDefault: () => {
+          this.setState((st) => ({ templates: st.templates.map((x) => (x.type === t.type && x.region === t.region ? Object.assign({}, x, { isDefault: x.id === t.id }) : x)), rowMenu: null }));
+          this.showToast(t.name + " is now the default for " + t.type + " in " + t.region);
+        },
+        archiveDisabled: t.usage > 0 || !!t.isGeneral,
+        archiveTitle: t.isGeneral ? "The General template is the fallback and can't be archived" : t.usage > 0 ? t.usage + " vendors still use this template" : "Archive this template",
+        archiveStyle: "text-align:left;background:none;border:none;padding:9px 12px;border-radius:8px;font:inherit;font-size:14px;color:" + (t.usage > 0 || t.isGeneral ? "var(--gray-400)" : "var(--red-600)") + ";cursor:" + (t.usage > 0 || t.isGeneral ? "default" : "pointer") + ";",
+        archive: () => {
+          if (t.usage > 0 || t.isGeneral) return;
+          this.setState((st) => ({ templates: st.templates.filter((x) => x.id !== t.id), rowMenu: null }));
+          this.showToast(t.name + " archived");
+        },
+      })),
+
+      backToList: () => this.requestLeave({ kind: "list" }),
+      tName: tpl ? tpl.name : "",
+      setTName: (e) => { const v = e.target.value; if (tpl) this.patchTpl(tpl.id, (t) => Object.assign({}, t, { name: v })); },
+      tRegion: tpl ? "Region " + tpl.region : "",
+      focusName: () => { const el2 = document.getElementById("ps-tpl-name"); if (el2) { el2.focus(); el2.select(); } },
+      regionDdOpen: !!s.regionDdOpen,
+      toggleRegionDd: () => this.setState({ regionDdOpen: !s.regionDdOpen }),
+      regionChoices: [["AU", "Australia"], ["NZ", "New Zealand"], ["UK", "United Kingdom"], ["US", "United States"]].map((rg) => ({
+        label: rg[0] + " \u2014 " + rg[1],
+        style: menuItem(tpl && tpl.region === rg[0]),
+        pick: () => { if (tpl) this.patchTpl(tpl.id, (t) => Object.assign({}, t, { region: rg[0] })); this.setState({ regionDdOpen: false }); },
+      })),
+      tStatus: tpl ? tpl.status : "", tStatusColor: tpl && tpl.status === "Published" ? "green" : "orange",
+      tVersion: tpl ? tpl.version : "", tNextVersion: nextVersion,
+      tVersionLine: tpl ? tpl.version + " · " + (tpl.usage === 0 ? "no vendors using it yet" : tpl.usage + " vendors using it") : "",
+      saveDraft: () => {
+        if (tpl) {
+          this.patchTpl(tpl.id, (t) => Object.assign({}, t, { status: t.status === "Published" ? "Published" : "Draft" }));
+          this.setState((st) => ({ dirty: false, editSnapshot: JSON.parse(JSON.stringify(st.templates.find((x) => x.id === tpl.id))) }));
+        }
+        this.showToast("Changes saved");
+      },
+      publish: () => {
+        if (!tpl) return;
+        const clash = s.templates.find((t) => t.id !== tpl.id && t.type === tpl.type && t.region === tpl.region && t.status === "Published");
+        if (clash) { this.showToast("Can't publish \u2014 \u201C" + clash.name + "\u201D is already the published " + tpl.type + " template for " + tpl.region); return; }
+        this.patchTpl(tpl.id, (t) => Object.assign({}, t, { status: "Published", version: nextVersion }));
+        this.setState((st) => ({ dirty: false, editSnapshot: JSON.parse(JSON.stringify(st.templates.find((x) => x.id === tpl.id))) }));
+        this.showToast("Published " + nextVersion + " — reviews in progress stay on " + tpl.version);
+      },
+
+      treeEmpty: !tpl || tpl.sections.length === 0,
+      tree: (tpl ? tpl.sections : []).map((sec) => ({
+        label: sec.label, locked: !!sec.locked, removable: !sec.locked, id: sec.id,
+        editing: s.editingSecId === sec.id, notEditing: s.editingSecId !== sec.id,
+        startRename: (e) => {
+          e.stopPropagation();
+          this.setState({ editingSecId: sec.id }, () => {
+            const el2 = document.querySelector('[data-sec-edit="' + sec.id + '"]');
+            if (el2) { el2.focus(); el2.select(); }
+          });
+        },
+        rename: (e) => { const v = e.target.value; this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: t.sections.map((x) => (x.id === sec.id ? Object.assign({}, x, { label: v }) : x)) })); },
+        doneRename: () => this.setState({ editingSecId: null }),
+        renameKey: (e) => { if (e.key === "Enter" || e.key === "Escape") this.setState({ editingSecId: null }); },
+        draggable: s.editingSecId !== sec.id,
+        dropBg: s.dragKind === "section" && s.dragOverId === sec.id ? "var(--violet-50)" : "transparent",
+        onDragStart: () => this.setState({ dragKind: "section", dragId: sec.id }),
+        onDragOver: (e) => { e.preventDefault(); if (s.dragKind === "section" && s.dragOverId !== sec.id) this.setState({ dragOverId: sec.id }); },
+        onDrop: (e) => {
+          e.preventDefault();
+          if (s.dragKind !== "section") return;
+          const from = s.dragId;
+          this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: this.moveInList(t.sections, from, sec.id) }));
+          this.setState({ dragKind: null, dragId: null, dragOverId: null });
+        },
+        onDragEnd: () => this.setState({ dragKind: null, dragId: null, dragOverId: null }),
+        addQuestion: (e) => {
+          e.stopPropagation();
+          const nq = q("New question", "Yes / No / N/A");
+          this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: t.sections.map((x) => (x.id === sec.id ? Object.assign({}, x, { questions: x.questions.concat([nq]) }) : x)) }));
+          this.setState({ selQId: nq.id });
+        },
+        remove: (e) => { e.stopPropagation(); this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: t.sections.filter((x) => x.id !== sec.id) })); },
+        questions: sec.questions.map((qq) => ({
+          label: qq.label, risk: !!qq.risk, system: !!qq.system, removable: !qq.system,
+          draggable: true,
+          rowStyle: "display:flex;align-items:center;gap:6px;padding:5px 8px 5px 22px;border-radius:8px;font-size:12px;cursor:pointer;background:"
+            + (s.selQId === qq.id ? "var(--violet-50)" : (s.dragKind === "question" && s.dragOverId === qq.id ? "var(--gray-100)" : "transparent"))
+            + ";color:" + (s.selQId === qq.id ? "var(--violet-600)" : "var(--gray-700)") + ";font-weight:" + (s.selQId === qq.id ? 600 : 400) + ";",
+          select: () => this.setState({ selQId: qq.id }),
+          onDragStart: (e) => { e.stopPropagation(); this.setState({ dragKind: "question", dragId: qq.id }); },
+          onDragOver: (e) => { e.preventDefault(); e.stopPropagation(); if (s.dragKind === "question" && s.dragOverId !== qq.id) this.setState({ dragOverId: qq.id }); },
+          onDrop: (e) => {
+            e.preventDefault(); e.stopPropagation();
+            if (s.dragKind !== "question") return;
+            const from = s.dragId;
+            this.patchTpl(tpl.id, (t) => Object.assign({}, t, {
+              sections: t.sections.map((x) => {
+                const hasFrom = x.questions.some((y) => y.id === from), hasTo = x.questions.some((y) => y.id === qq.id);
+                if (hasFrom && hasTo) return Object.assign({}, x, { questions: this.moveInList(x.questions, from, qq.id) });
+                if (hasFrom) return Object.assign({}, x, { questions: x.questions.filter((y) => y.id !== from) });
+                if (hasTo) {
+                  const moved = t.sections.reduce((acc, sx) => acc || sx.questions.find((y) => y.id === from), null);
+                  if (!moved) return x;
+                  const ix = x.questions.findIndex((y) => y.id === qq.id);
+                  const next = x.questions.slice();
+                  next.splice(ix, 0, moved);
+                  return Object.assign({}, x, { questions: next });
+                }
+                return x;
+              }),
+            }));
+            this.setState({ dragKind: null, dragId: null, dragOverId: null });
+          },
+          onDragEnd: () => this.setState({ dragKind: null, dragId: null, dragOverId: null }),
+          remove: (e) => {
+            e.stopPropagation();
+            if (qq.system) return;
+            this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: t.sections.map((x) => Object.assign({}, x, { questions: x.questions.filter((y) => y.id !== qq.id) })) }));
+            if (s.selQId === qq.id) this.setState({ selQId: null });
+          },
+        })),
+      })),
+      addSection: () => {
+        if (!tpl) return;
+        const sec = { id: uid(), label: "New section", locked: false, questions: [] };
+        this.patchTpl(tpl.id, (t) => Object.assign({}, t, { sections: t.sections.concat([sec]) }));
+      },
+
+      preview: (tpl ? tpl.sections : []).map((sec) => ({
+        label: sec.label,
+        questions: sec.questions.map((qq) => {
+          const opts = this.optionsFor(qq);
+          const isChoice = qq.type === "Yes / No / N/A" || qq.type === "Single select" || qq.type === "Multi-select";
+          const val = s.answers[qq.id] || "";
+          return {
+            label: qq.label, required: !!qq.required, risk: !!qq.risk, help: qq.help, hasHelp: !!qq.help,
+            wrapStyle: "display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin:0 -12px;border-radius:10px;cursor:pointer;background:" + (s.selQId === qq.id ? "var(--violet-50)" : "transparent") + ";",
+            select: () => this.setState({ selQId: qq.id }),
+            isChoice, isDate: qq.type === "Date", isText: qq.type === "Short text", isRich: qq.type === "Rich-text paragraph", isFile: qq.type === "File upload",
+            docs: (s.fileDocs[qq.id] || []).map((n) => ({ name: n, onRemove: (e) => { e.stopPropagation(); this.setState((st) => ({ fileDocs: Object.assign({}, st.fileDocs, { [qq.id]: (st.fileDocs[qq.id] || []).filter((x) => x !== n) }) })); } })),
+            hasDocs: (s.fileDocs[qq.id] || []).length > 0,
+            pickerOpen: s.docPickerQ === qq.id,
+            togglePicker: (e) => { e.stopPropagation(); this.setState({ docPickerQ: s.docPickerQ === qq.id ? null : qq.id }); },
+            dmsDocs: DMS_DOCS.filter((n) => (s.fileDocs[qq.id] || []).indexOf(n) < 0).map((n) => ({ name: n, onClick: (e) => { e.stopPropagation(); this.setState((st) => ({ fileDocs: Object.assign({}, st.fileDocs, { [qq.id]: (st.fileDocs[qq.id] || []).concat([n]) }), docPickerQ: null })); } })),
+            placeholder: qq.type === "Rich-text paragraph" ? "Reviewer's answer" : "Type an answer",
+            value: val,
+            setValue: (e) => { const v = e.target.value; this.setState((st) => ({ answers: Object.assign({}, st.answers, { [qq.id]: v }) })); },
+            choices: opts.map((o) => ({
+              label: o, style: chip(val === o),
+              pick: (e) => { e.stopPropagation(); this.setState((st) => ({ answers: Object.assign({}, st.answers, { [qq.id]: st.answers[qq.id] === o ? "" : o }) })); },
+            })),
+          };
+        }),
+      })),
+      hasRiskQuestions: !!tpl && tpl.sections.some((sec) => sec.questions.some((qq) => qq.risk)),
+      riskLevel: effective,
+      riskColor: effective === "High" ? "red" : effective === "Medium" ? "amber" : "green",
+      riskExplain: s.overrideLevel ? "Overridden by the reviewer — highest flagged answer was " + computed : "Highest flagged answer across the risk-indicator questions",
+      overrideChoices: LEVELS.map((l) => ({
+        label: "Override: " + l, style: chip(s.overrideLevel === l),
+        pick: () => this.setState({ overrideLevel: s.overrideLevel === l ? "" : l }),
+      })),
+      overrideReason: s.overrideReason,
+      setOverrideReason: (e) => this.setState({ overrideReason: e.target.value }),
+
+      hasSelection: !!selQ, noSelection: !selQ,
+      qIsSystem: !!(selQ && selQ.system),
+      qLabel: selQ ? selQ.label : "",
+      setQLabel: (e) => { const v = e.target.value; if (selQ) this.patchQ(tpl.id, selQ.id, { label: v }); },
+      qType: selQ ? selQ.type : "",
+      qTypeBtnStyle: "width:100%;height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;border:1px solid var(--gray-200);border-radius:8px;background:" + (selQ && selQ.system ? "var(--gray-50)" : "white") + ";font-family:inherit;font-size:13px;color:" + (selQ && selQ.system ? "var(--gray-500)" : "var(--gray-950)") + ";cursor:" + (selQ && selQ.system ? "default" : "pointer") + ";",
+      typeDdOpen: !!s.typeDdOpen,
+      toggleTypeDd: () => { if (selQ && selQ.system) return; this.setState({ typeDdOpen: !s.typeDdOpen }); },
+      typeChoices: TYPES.map((t) => ({
+        label: t, style: menuItem(selQ && selQ.type === t),
+        pick: () => { if (selQ) this.patchQ(tpl.id, selQ.id, { type: t, riskMap: {} }); this.setState({ typeDdOpen: false }); },
+      })),
+      qHasOptions: !!(selQ && (selQ.type === "Single select" || selQ.type === "Multi-select")),
+      qOptionsText: selQ ? (selQ.options || []).join("\n") : "",
+      setQOptions: (e) => { const v = e.target.value; if (selQ) this.patchQ(tpl.id, selQ.id, { options: v.split("\n").filter((x) => x.trim()) }); },
+      qHelp: selQ ? selQ.help : "",
+      setQHelp: (e) => { const v = e.target.value; if (selQ) this.patchQ(tpl.id, selQ.id, { help: v }); },
+      qRequired: !!(selQ && selQ.required),
+      toggleRequired: () => { if (selQ) this.patchQ(tpl.id, selQ.id, { required: !selQ.required }); },
+      qRisk: !!(selQ && selQ.risk),
+      toggleRisk: () => { if (selQ) this.patchQ(tpl.id, selQ.id, { risk: !selQ.risk }); },
+      riskRows: this.optionsFor(selQ).map((o) => ({
+        label: o,
+        levels: LEVELS.map((l) => ({
+          label: l.slice(0, 3),
+          style: "height:24px;padding:0 8px;border-radius:6px;border:1px solid " + ((selQ.riskMap || {})[o] === l ? "var(--violet-600)" : "var(--gray-200)") + ";background:" + ((selQ.riskMap || {})[o] === l ? "var(--violet-50)" : "white") + ";color:" + ((selQ.riskMap || {})[o] === l ? "var(--violet-600)" : "var(--gray-600)") + ";font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;",
+          pick: () => this.patchQ(tpl.id, selQ.id, { riskMap: Object.assign({}, selQ.riskMap, { [o]: l }) }),
+        })),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>
